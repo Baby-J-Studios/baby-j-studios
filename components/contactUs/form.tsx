@@ -17,10 +17,10 @@ export default function ContactForm() {
     const [responseMessage, setResponseMessage] = useState("");
     const [pending, setPending] = useState(false);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
-    };
+    }
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
