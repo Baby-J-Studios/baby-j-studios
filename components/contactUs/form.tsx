@@ -62,7 +62,9 @@ export default function ContactForm() {
             setResponseMessage("There was an error sending your message. Please try again later.");
         }
         setPending(false);
-        resetForm();
+        if (response.ok) {
+            resetForm();
+        }
     }
     
     return (
