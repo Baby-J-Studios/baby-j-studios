@@ -21,6 +21,15 @@ export default function ContactForm() {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     }
+    
+    function resetForm() {
+        setFormData({
+            name: "",
+            email: "",
+            company: "",
+            message: ""
+        });
+    }
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
@@ -53,6 +62,7 @@ export default function ContactForm() {
             setResponseMessage("There was an error sending your message. Please try again later.");
         }
         setPending(false);
+        resetForm();
     }
     
     return (
