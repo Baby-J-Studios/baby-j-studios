@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight} from "lucide-react";
 import ScrollScene from "@/components/utils/ScrollScene";
 import ServiceStack from "@/components/utils/serviceStack";
 import BabyJCredits from "@/components/utils/BabyJCredits";
