@@ -21,14 +21,14 @@ export default function BabyJCredits() {
 	const y = useTransform(
 		scrollYProgress,
 		[0, 1],
-		["35vh", "-100%"]
+		["calc(0% + 35vh + 0svh)", "calc(-100% + 0vh + 100svh)"]
 	);
 
 	return (
 		<section
 			ref={ref}
 			className={`relative ${
-				reduceMotion ? "" : "h-[350svh]"
+				reduceMotion ? "" : "h-[300svh]"
 			}`}
 		>
 			<div
@@ -79,7 +79,7 @@ export default function BabyJCredits() {
 						<p>Unpaid emotional support</p>
 					</div>
 
-					<div className="space-y-3 pb-20 text-xl font-semibold text-marigold">
+					<div className="space-y-3 text-xl pb-40 font-semibold text-marigold ">
 						<p>Technical contributions: zero.</p>
 						<p>Moral support: immeasurable.</p>
 					</div>
