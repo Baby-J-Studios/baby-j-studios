@@ -88,7 +88,7 @@ export default function AboutPage() {
 			<ScrollScene>
 				<div className="flex flex-col gap-4">
 					<h2 className="text-5xl font-bold md:text-8xl"> Tech we Work With</h2>
-					<p className="text-lg w-[80vw] text-muted-foreground">I work with a wide range of technologies, and my toolkit is always growing. Don't see what you're looking for? Just ask! I'm always open to exploring new tools and finding the right solution for your project.</p>
+					<p className="text-lg w-[80vw] text-muted-foreground">I work with a wide range of technologies, and my toolkit is always growing. Don&apos;t see what you&apos;re looking for? Just ask! I&apos;m always open to exploring new tools and finding the right solution for your project.</p>
 					<SkillsMarquee skills={skills} />
 				</div>
 			</ScrollScene>
@@ -98,12 +98,12 @@ export default function AboutPage() {
 				</p>
 
 				<h2 className="mt-4 text-5xl font-bold md:text-8xl">
-					Let's work together.
+					Let&apos;s work together.
 				</h2>
 
 				<p className="mt-6 max-w-xl text-lg">
 					Whether you have a fully planned project
-					or just an idea, I'd love to hear what
+					or just an idea, I&apos;d love to hear what
 					you have in mind.
 				</p>
 
