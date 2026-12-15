@@ -27,7 +27,7 @@ export default function HomePage() {
 				<span className="text-sm text-muted-foreground">We believe in transparency and quality in every line of code.</span>
 			</div>
 			<div>
-				<button className="mt-4 py-2 bg-logo-blue text-background rounded-lg hover:bg-logo-blue/80 transition px-7 py-2">
+				<button className="mt-4 px-7 py-2 bg-logo-blue text-background rounded-lg hover:bg-logo-blue/80 transition">
 					Contact Us
 				</button>
 			</div>
