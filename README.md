@@ -1,36 +1,359 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Baby J Studios
+
+**Where your software is crafted, not generated.**
+
+Baby J Studios is an independent software development studio specializing in custom websites, web applications, and tailored software solutions.
+
+Built around human craftsmanship, technical understanding, and maintainable software, Baby J Studios provides personalized development services to small businesses and independent professionals.
+
+**No Black Box. No Shortcuts. No BS.**
+
+[Visit Baby J Studios](https://babyjstudios.com)
+
+---
+
+## Overview
+
+This repository contains the official Baby J Studios website, including its project portfolio, service offerings, business information, and client inquiry system.
+
+The application uses the Next.js App Router and combines reusable UI components, custom scroll-driven animations, responsive layouts, and server-side email functionality.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 | Full-stack application framework |
+| React 19 | User interface development |
+| TypeScript 5 | Static typing |
+| Tailwind CSS 4 | Styling and responsive design |
+| shadcn/ui | Reusable UI components |
+| Base UI | Headless UI primitives |
+| Motion | Animations and interactive experiences |
+| Lucide React | Iconography |
+| Next Themes | Light and dark mode |
+| Resend | Transactional email delivery |
+| Shiki | Syntax highlighting |
+| ESLint 9 | Code quality and linting |
+| pnpm | Package management |
+| Netlify | Hosting and deployment |
+
+## Features
+
+- Responsive website design
+- Light and dark mode support
+- Scroll-driven animations
+- Interactive service presentations
+- Animated skills marquee
+- Project portfolio
+- Client inquiry form
+- Automated client email confirmations
+- Internal inquiry notifications
+- Reusable UI component library
+- Server-side email integration
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22 or later (recommended)
+- pnpm
+- Git
+- Resend API credentials for email functionality
+
+### Installation
+
+Clone the repository and navigate to the project directory.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd baby-j-studios
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Install dependencies:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment Configuration
 
-## Learn More
+Create a `.env.local` file in the project root.
 
-To learn more about Next.js, take a look at the following resources:
+Configure the environment variables required by the Resend integration and contact API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Never commit environment files containing credentials or other sensitive information to version control.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Local Development
 
-## Deploy on Vercel
+Start the development server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Generate a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+
+## Project Structure
+
+```text
+baby-j-studios/
+├── app/
+│   ├── _data/
+│   │   └── projects.json
+│   ├── about/
+│   │   └── page.tsx
+│   ├── api/
+│   │   └── contact/
+│   ├── contact/
+│   │   └── page.tsx
+│   ├── projects/
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── contactUs/
+│   │   └── form.tsx
+│   ├── projects/
+│   │   ├── pill.tsx
+│   │   └── projectsCard.tsx
+│   ├── ui/
+│   ├── utils/
+│   │   ├── BabyJCredits.tsx
+│   │   ├── ScrollScene.tsx
+│   │   ├── SkillsMarquee.css
+│   │   ├── SkillsMarquee.tsx
+│   │   └── serviceStack.tsx
+│   ├── site-header.tsx
+│   └── theme-toggle.tsx
+├── hooks/
+│   ├── use-highlighted-code.ts
+│   └── use-mobile.ts
+├── lib/
+│   ├── highlighter.tsx
+│   ├── resend.ts
+│   └── utils.ts
+├── public/
+│   └── images/
+├── AGENTS.md
+├── components.json
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+└── tsconfig.json
+```
+
+### Directory Responsibilities
+
+| Directory | Responsibility |
+| --- | --- |
+| `app/` | Application routes, layouts, global styling, and API endpoints |
+| `app/_data/` | Static project portfolio data |
+| `app/api/` | Server-side API functionality |
+| `components/contactUs/` | Client inquiry form components |
+| `components/projects/` | Portfolio cards and technology pills |
+| `components/ui/` | Shared UI component library |
+| `components/utils/` | Custom animations and presentation components |
+| `hooks/` | Reusable React hooks |
+| `lib/` | Service integrations and shared utilities |
+| `public/images/` | Branding, photography, and visual assets |
+
+## Application Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage and introduction to Baby J Studios |
+| `/about` | Studio information, services, and development philosophy |
+| `/projects` | Project portfolio |
+| `/contact` | Client inquiry page |
+| `/api/contact` | Server-side contact form processing |
+
+## Custom Components
+
+### ScrollScene
+
+Reusable component for scroll-driven visual transitions and content presentation.
+
+### SkillsMarquee
+
+Animated presentation of technical skills and technologies, with dedicated component styling.
+
+### ServiceStack
+
+Interactive presentation of the studio's service offerings.
+
+### BabyJCredits
+
+A custom credits-style presentation introducing Baby J Studios and its honorary CEO.
+
+### Project Components
+
+Reusable portfolio cards and technology pills used to present projects and their associated technologies.
+
+## Project Portfolio
+
+Portfolio data is maintained in:
+
+```text
+app/_data/projects.json
+```
+
+Project presentation is handled by components within:
+
+```text
+components/projects/
+```
+
+This separation allows portfolio content to be maintained independently of its presentation.
+
+## Styling and Branding
+
+The application uses Tailwind CSS 4, shared UI components, and custom global styles.
+
+Global styling is maintained in:
+
+```text
+app/globals.css
+```
+
+Branding and visual assets are stored in:
+
+```text
+public/images/
+```
+
+The website supports both light and dark themes through Next Themes.
+
+Original branding assets include:
+
+- Baby J Studios logo
+- Custom studio typography
+- Light and dark welcome graphics
+- Photography of Jimin, the honorary CEO
+
+## Email Integration
+
+Baby J Studios uses Resend for transactional email delivery.
+
+The contact system consists of:
+
+- Client inquiry form
+- Server-side contact API
+- Resend service integration
+- Automated client confirmation emails
+- Internal inquiry notifications
+
+The relevant application directories and files are:
+
+```text
+components/contactUs/form.tsx
+app/api/contact/
+lib/resend.ts
+```
+
+Email credentials must remain server-side and must not be exposed to the client.
+
+## Development Philosophy
+
+Baby J Studios believes that quality software begins with understanding the code being written.
+
+Our engineering principles include:
+
+- Human-led software development
+- Thoughtful and maintainable architecture
+- Reusable and modular components
+- Clear technical documentation
+- Accessibility-conscious development
+- Responsive and intuitive user experiences
+- Responsible use of AI-assisted development tools
+- Human review and accountability for production code
+
+AI is a development tool, not a substitute for engineering knowledge, critical thinking, or craftsmanship.
+
+Developers should understand the code they introduce and be able to explain its purpose, behavior, and architectural decisions.
+
+## Code Quality
+
+Before submitting changes:
+
+- Run ESLint.
+- Verify that the production build succeeds.
+- Test affected functionality.
+- Verify responsive layouts.
+- Verify light and dark mode compatibility.
+- Consider accessibility and reduced-motion preferences.
+- Review changes for unnecessary complexity.
+- Ensure credentials and sensitive information are not exposed.
+
+```bash
+pnpm lint
+pnpm build
+```
+
+## Deployment
+
+The official Baby J Studios website is hosted on Netlify.
+
+Production environment variables should be configured securely through the hosting platform.
+
+Production builds can be verified locally using:
+
+```bash
+pnpm build
+pnpm start
+```
+
+## Professional Collaborations
+
+Baby J Studios welcomes opportunities for:
+
+- Project-based collaborations
+- Reciprocal referrals
+- White-label software development
+- Independent development partnerships
+- UI/UX design partnerships
+- Business development partnerships
+
+The studio focuses on building relationships with US-based independent professionals who share its commitment to thoughtful, human-led work.
+
+For business inquiries:
+
+- Website: https://babyjstudios.com
+- Email: alex@babyjstudios.com
+
+## Meet the Team
+
+### Alex — Founder & Software Developer
+
+Responsible for software engineering, application architecture, development, and business operations.
+
+### Jimin — Honorary CEO
+
+Responsible for:
+
+- Executive supervision
+- Employee morale
+- Quality assurance naps
+- Unauthorized keyboard inspections
+- Enforcing mandatory petting breaks
+
+Compensation is provided in kibble and affection.
+
+---
+
+**Baby J Studios**
+
+Custom software. Built by humans, for humans.
