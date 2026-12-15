@@ -230,6 +230,19 @@
 	}
 }
 
+html:has(.services-deck) {
+	scroll-snap-type: y proximity;
+}
+
+.service-snap-stop {
+	position: absolute;
+	inset-inline: 0;
+	height: 1px;
+	pointer-events: none;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
 /* =========================================
    Base Styles
    ========================================= */
