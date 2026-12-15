@@ -8,13 +8,13 @@ export default function SkillsMarquee({
 	return (
 		<div
 			className="
-				w-full overflow-hidden
+				w-[80vw] overflow-hidden
 				mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]
 				motion-reduce:overflow-x-auto
 				motion-reduce:mask-none
 			"
 		>
-			<div className="skills-marquee-track flex w-[80vw]">
+			<div className="skills-marquee-track flex w-max">
 				{[0, 1].map((group) => (
 					<div
 						key={group}
