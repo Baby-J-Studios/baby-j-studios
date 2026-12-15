@@ -1,7 +1,7 @@
 import Image from "next/image";
 import welcome from "@/public/images/welcome.png";
 import welcomeDark from "@/public/images/Welcome_Dark.png";
-import logo from "@/public/images/Baby_J.png";
+import Link from "next/link";
 
 export default function HomePage() {
 	return (
@@ -26,10 +26,10 @@ export default function HomePage() {
 				<span className="text-lg text-logo-blue">No Black Box, No Shortcuts, No BS</span>
 				<span className="text-sm text-muted-foreground">We believe in transparency and quality in every line of code.</span>
 			</div>
-			<div>
-				<button className="mt-4 px-7 py-2 bg-logo-blue text-background rounded-lg hover:bg-logo-blue/80 transition">
+			<div className="mt-4">
+				<Link href="/contact" className="inline-block px-7 py-2 bg-logo-blue text-background rounded-lg hover:bg-logo-blue/80 transition">
 					Contact Us
-				</button>
+				</Link>
 			</div>
 		
 			
