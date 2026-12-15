@@ -1,0 +1,19 @@
+.skills-marquee-track {
+	animation: skills-marquee 30s linear infinite;
+}
+
+.skills-marquee-track:hover {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skills-marquee-track {
+		animation: none;
+	}
+}
+
+@keyframes skills-marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
