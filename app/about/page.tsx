@@ -92,6 +92,21 @@ export default function AboutPage() {
 					<SkillsMarquee skills={skills} />
 				</div>
 			</ScrollScene>
+
+			<ScrollScene>
+				<h2 className="text-5xl font-bold md:text-8xl">
+					See what we have built
+				</h2>
+				<h2 className="text-lg text-muted-foreground mt-2">Ideas brought to life through thoughtful design and development</h2>
+				<h2 className="text-lg text-blush-pink md:mt-2">Like what you see? We are just getting started.</h2>
+				<Link
+						href="/projects"
+						className="md:mt-8 mt-4 flex items-center gap-3 rounded-full bg-logo-blue px-8 py-4 text-ink-navy"
+					>
+						Explore our Projects
+				</Link>
+			</ScrollScene>
+
 			<ScrollScene>
 				<p className="text-xl text-blush-pink italic">
 					Your idea. My expertise.
@@ -107,12 +122,15 @@ export default function AboutPage() {
 					you have in mind.
 				</p>
 
-				<Link
-				href="/contact"
-				className="mt-8 flex items-center gap-3 rounded-full bg-logo-blue px-8 py-4 text-ink-navy"
-				>
-					Tell me about your project
-				</Link>
+				<div className="flex gap-4">
+					<Link
+						href="/contact"
+						className="mt-8 flex items-center gap-3 rounded-full bg-logo-blue px-8 py-4 text-ink-navy"
+					>
+						Tell me about your project
+					</Link>
+				</div>
+				
 			</ScrollScene>
 
 		</main>
