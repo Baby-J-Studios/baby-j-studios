@@ -148,7 +148,6 @@ export default function AboutPage() {
 				className="mt-8 flex items-center gap-3 rounded-full bg-logo-blue px-8 py-4 text-ink-navy"
 				>
 					Tell me about your project
-				<ArrowRight size={20} />
 				</Link>
 			</ScrollScene>
 
