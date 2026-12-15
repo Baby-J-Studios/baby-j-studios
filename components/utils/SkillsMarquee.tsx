@@ -14,7 +14,7 @@ export default function SkillsMarquee({
 				motion-reduce:mask-none
 			"
 		>
-			<div className="skills-marquee-track flex w-max">
+			<div className="skills-marquee-track flex w-[80vw]">
 				{[0, 1].map((group) => (
 					<div
 						key={group}
