@@ -220,6 +220,28 @@
   /* Typography */
   --font-heading: var(--font-geist-sans, Arial, sans-serif);
   --font-sans: var(--font-geist-sans, Arial, sans-serif);
+  --font-accent: var(--font-pacifico, cursive);
+  --font-arimo: var(--font-arimo-variable, Arial, sans-serif);
+
+}
+
+@layer utilities {
+	.font-arimo {
+		font-optical-sizing: auto;
+	}
+}
+
+html:has(.services-deck) {
+	scroll-snap-type: y proximity;
+}
+
+.service-snap-stop {
+	position: absolute;
+	inset-inline: 0;
+	height: 1px;
+	pointer-events: none;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
 }
 
 /* =========================================

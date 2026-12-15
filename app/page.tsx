@@ -1,36 +1,38 @@
+import Image from "next/image";
+import welcome from "@/public/images/welcome.png";
+import welcomeDark from "@/public/images/Welcome_Dark.png";
 import Link from "next/link";
-import { ArrowRight, SendHorizontal } from "lucide-react";
 
-// CI/CD test: no behavior change.
 export default function HomePage() {
 	return (
-		<main className="flex flex-1 items-center px-6 py-24 sm:px-10">
-			<div className="mx-auto w-full max-w-6xl">
-				<p className="mb-6 text-xs font-semibold tracking-[0.22em] text-logo-blue uppercase">
-					Welcome to Baby J Studios
-				</p>
-				<h1 className="max-w-3xl text-5xl leading-[1.05] font-semibold tracking-tight sm:text-7xl">
-					Custom Human-Built Software<span className="text-logo-blue">.</span>
-				</h1>
-				<p className="mt-7 max-w-lg text-lg leading-8 text-muted-foreground">
-					Made by humans, For humans.
-				</p>
-
-				<div className="flex flex-row gap-3">
-					<Link
-						href="/about"
-						className="mt-10 inline-flex items-center gap-3 rounded-full bg-dusty-periwinkle px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-blush-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-					>
-						Get to know us <ArrowRight aria-hidden="true" className="size-4" />
-					</Link>
-					<Link
-						href="/contact"
-						className="mt-10 inline-flex items-center gap-3 rounded-full bg-logo-blue px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-blush-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-					>
-						Contact us <SendHorizontal aria-hidden="true" className="size-4" />
-					</Link>
-				</div>
+		<main className="flex w-full flex-1 items-center self-center py-24 flex-col">
+			
+				<Image
+					src={welcome}
+					alt="Welcome to Baby J Studios"
+					sizes="(min-width: 1152px) 1152px, 100vw"
+					className="h-auto w-full dark:hidden"
+				/>
+				<Image
+					src={welcomeDark}
+					alt="Welcome to Baby J Studios"
+					sizes="(min-width: 1152px) 1152px, 100vw"
+					className="hidden h-auto w-full dark:block"
+				/>
+			
+			
+			<div className="mt-8 text-center flex flex-col gap-2">
+				<h1 className="text-3xl font-semibold">Where your software is crafted, not generated</h1>
+				<span className="text-lg text-logo-blue">No Black Box, No Shortcuts, No BS</span>
+				<span className="text-sm text-muted-foreground">We believe in transparency and quality in every line of code.</span>
 			</div>
+			<div className="mt-4">
+				<Link href="/contact" className="inline-block px-7 py-2 bg-logo-blue text-background rounded-lg hover:bg-logo-blue/80 transition">
+					Contact Us
+				</Link>
+			</div>
+		
+			
 		</main>
 	);
 }
