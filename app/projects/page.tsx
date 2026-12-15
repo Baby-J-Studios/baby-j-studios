@@ -1,6 +1,6 @@
 import ProjectsCard from "@/components/projects/projectsCard";
 import projects from "../_data/projects.json";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { SendHorizontal } from "lucide-react";
 
@@ -41,22 +41,59 @@ export default function WorkPage() {
 					))}
 				</div>
 			</div>
-			<Card className="items-center gap-3 border-2 border-marigold bg-marigold-light/30 p-8 text-center">
-				<p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-					Interested in collaborating?
-				</p>
-				<CardTitle className="text-3xl font-bold tracking-tight">Send us a message</CardTitle>
-				<p className="leading-relaxed text-muted-foreground">
-					Let&apos;s work together to bring your ideas to life.
-				</p>
-				<Link
-					href="/contact"
-					className="inline-flex w-fit items-center gap-2 rounded-full bg-marigold-light px-5 py-3 font-semibold text-ink-navy shadow-sm transition-colors hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-				>
-					<span>Contact Us</span>
-					<SendHorizontal aria-hidden="true" className="size-4" />
-				</Link>
-			</Card>
+			
+			<div className="">
+				<section className="
+					relative flex flex-col items-center
+					justify-center gap-6 px-6 py-16 md:py-24
+
+					before:absolute before:top-0 before:left-0
+					before:h-16 before:w-24
+					before:bg-[linear-gradient(to_right,var(--color-marigold),transparent),linear-gradient(to_bottom,var(--color-marigold),transparent)]
+					before:bg-size-[100%_2px,2px_100%]
+					before:bg-no-repeat
+					before:pointer-events-none
+
+					after:absolute after:bottom-0 after:right-0
+					after:h-16 after:w-24
+					after:bg-[linear-gradient(to_left,var(--color-marigold),transparent),linear-gradient(to_top,var(--color-marigold),transparent)]
+					after:bg-size-[100%_2px,2px_100%]
+					after:bg-position-[bottom_right]
+					after:bg-no-repeat
+					after:pointer-events-none
+				">
+					<h2 className="text-center text-3xl md:text-4xl font-semibold">
+						Interested in collaborating?
+					</h2>
+					<p className="text-muted-foreground text-center text-lg">
+						Let&apos;s work together to bring your ideas to life.
+					</p>
+					<Link
+						href="/contact"
+						className="
+					rounded-lg px-7 py-3
+							bg-linear-to-r
+							from-blush-pink/70
+							via-logo-blue/70
+							to-blush-pink/70
+							bg-size-[200%_100%]
+							bg-left
+							hover:bg-right
+							active:bg-right
+							transition-[background-position]
+							duration-500
+							ease-in-out
+					motion-reduce:transition-none
+					flex
+					items-center gap-2
+				"
+					>
+						<span>Contact Us</span>
+						<SendHorizontal aria-hidden="true" className="size-4" />
+					</Link>
+				</section>
+			</div>
+			
 		</div>
 	)
 }
