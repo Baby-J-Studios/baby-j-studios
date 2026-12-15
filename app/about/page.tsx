@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, SendHorizontal } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { ArrowRight} from "lucide-react";
 import ScrollScene from "@/components/utils/ScrollScene";
 import ServiceStack from "@/components/utils/serviceStack";
 import BabyJCredits from "@/components/utils/BabyJCredits";
