@@ -47,41 +47,6 @@ const skills = [
 	"APIs",
 ];
 
-const aboutStudio = [
-	"Baby J Studios is an independent software development studio focused on creating custom websites and web applications that are practical, reliable, and built with care.",
-	"Good software starts with understanding the problem you're trying to solve.",
-	"We believe in writing code we understand, making thoughtful technical decisions, and being honest about what we can deliver.",
-];
-
-const aboutMe = [
-	"I'm Alex, the developer behind Baby J Studios.",
-	"My background is in mathematics and statistics, but my career led me into software development, where I've worked on web applications, user interfaces, and backend integrations.",
-	"I enjoy taking an idea, figuring out how the pieces fit together, and turning it into something people can actually use.",
-	"I started Baby J Studios to focus on building useful software, solving problems, and working directly with the people who need something made.",
-];
-
-const philosophy = [
-	"No black boxes.",
-	"No shortcuts.",
-	"No BS.",
-];
-
-const aboutBabyJ = {
-	name: "Jimin",
-	nickname: "Baby J",
-	title: "Chief Supervising Officer",
-	image: "/images/Baby_J.png",
-	description: [
-		"Baby J Studios is named after my cat, Jimin, affectionately known as Baby J.",
-		"She's the inspiration behind our name and mascot, and a very dedicated supervisor of day-to-day operations.",
-		"Her technical contributions are limited, but her enthusiasm is appreciated.",
-	],
-};
-
-
-
-
-
 export default function AboutPage() {
 	return (
 		<main>
