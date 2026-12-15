@@ -22,7 +22,7 @@ export default function HomePage() {
 			
 			
 			<div className="mt-8 text-center flex flex-col gap-2">
-				<span className="text-3xl font-semibold">Where your software is crafted, not generated</span>
+				<h1 className="text-3xl font-semibold">Where your software is crafted, not generated</h1>
 				<span className="text-lg text-logo-blue">No Black Box, No Shortcuts, No BS</span>
 				<span className="text-sm text-muted-foreground">We believe in transparency and quality in every line of code.</span>
 			</div>
