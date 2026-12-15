@@ -222,6 +222,7 @@
   --font-sans: var(--font-geist-sans, Arial, sans-serif);
   --font-accent: var(--font-pacifico, cursive);
   --font-arimo: var(--font-arimo-variable, Arial, sans-serif);
+
 }
 
 @layer utilities {

@@ -54,7 +54,7 @@ export default function ScrollScene({
 						? undefined
 						: { opacity, y, scale }
 				}
-				className="sticky top-0 flex min-h-svh flex-col items-center justify-center px-6 text-center"
+				className="sticky top-0 flex min-h-svh flex-col items-center justify-center px-6 text-center mask-[linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]"
 			>
 				{children}
 			</motion.div>

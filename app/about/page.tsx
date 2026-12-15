@@ -4,6 +4,8 @@ import { ArrowRight, SendHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import ScrollScene from "@/components/utils/ScrollScene";
 import ServiceStack from "@/components/utils/serviceStack";
+import BabyJCredits from "@/components/utils/BabyJCredits";
+import SkillsMarquee from "@/components/utils/SkillsMarquee";
 
 const services = [
 	{
@@ -120,6 +122,12 @@ export default function AboutPage() {
 			</ScrollScene>
 
 			<ServiceStack services={services} />
+			<BabyJCredits />
+			<ScrollScene>
+				<h2> Tech we Work With</h2>
+				<SkillsMarquee skills={skills} />
+			</ScrollScene>
+
 		</main>
 	);
 }
