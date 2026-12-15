@@ -19,8 +19,7 @@ const colors = [
 	"bg-logo-blue",
 	"bg-blush-pink",
 	"bg-marigold-light",
-	"bg-dusty-periwinkle",
-	"bg-frosted-pearl",
+
 ];
 
 function ServiceCard({
