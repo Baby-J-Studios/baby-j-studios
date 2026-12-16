@@ -78,7 +78,7 @@ export default function SiteFooter() {
 
             <div className="flex flex-col gap-2 border-t border-sidebar-accent-foreground pt-2 sm:flex-row sm:items-center sm:justify-between">
                 <span>
-                    &copy; {new Date().getFullYear()} Baby J Studios
+                    &copy; 2026 Baby J Studios
                 </span>
                 <div className="flex items-center">
                     <span>Built with Care</span>
