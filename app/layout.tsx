@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Arimo, Geist, Geist_Mono, Pacifico } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { SiteHeader } from "@/components/site-header";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
-import SiteFooter from "@/components/footer/siteFooter";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -45,9 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			<body className="min-h-full flex flex-col">
 				<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 					<TooltipProvider>
-						<SiteHeader />
 						{children}
-						<SiteFooter />
 					</TooltipProvider>
 				</ThemeProvider>
 			</body>
