@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function HomePage() {
 	return (
-		<main className="flex w-full flex-1 flex-col items-center justify-center px-4 py-8 md:py-24">
+		<main className="flex min-h-dvh flex-col w-full flex-1 items-center justify-center px-4 py-8 md:py-24">
 			<div className="flex w-full flex-col items-center justify-center gap-10 md:gap-7">
 
 				<Image
@@ -39,7 +39,7 @@ export default function HomePage() {
 
 				</div>
 
-				<div className="flex w-full justify-center md:mt-4">
+				<div className="flex w-full justify-center  md:mt-4">
 					<Link
 						href="/contact"
 						className="w-full max-w-xs rounded-lg bg-logo-blue px-7 py-3 text-center text-background transition hover:bg-logo-blue/80 md:w-fit md:py-2"
@@ -49,6 +49,7 @@ export default function HomePage() {
 				</div>
 
 			</div>
+			
 		</main>
 	);
 }
