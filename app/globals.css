@@ -218,8 +218,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Typography */
-  --font-heading: var(--font-geist-sans, Arial, sans-serif);
-  --font-sans: var(--font-geist-sans, Arial, sans-serif);
+  --font-heading: var(--font-arimo-variable, Arial, sans-serif);
+  --font-sans: var(--font-arimo-variable, Arial, sans-serif);
   --font-accent: var(--font-pacifico, cursive);
   --font-arimo: var(--font-arimo-variable, Arial, sans-serif);
 
