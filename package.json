@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:start": "supabase start && pnpm db:seed",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset --no-seed && pnpm db:seed",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/seed-local.mjs",
+    "db:status": "supabase status",
+    "db:types": "supabase gen types --lang=typescript --schema public > lib/database.types.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -41,6 +47,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "supabase": "3.6.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

@@ -80,9 +80,46 @@ pnpm install
 
 Create a `.env.local` file in the project root.
 
-Configure the environment variables required by the Resend integration and contact API.
+Add the variables from `.env.example` to `.env.local`, preserving any existing values. The test administrator uses the local-only password `test123` (Supabase Auth requires at least 6 characters). After starting Supabase, replace the publishable-key placeholder with the local `PUBLISHABLE_KEY` shown by `pnpm db:status`.
 
 Never commit environment files containing credentials or other sensitive information to version control.
+
+### Local Database (Supabase)
+
+The database foundation uses the Supabase CLI and Docker. Docker Desktop must be running before starting the local stack. The CLI version is pinned in the project dependencies and installed with `pnpm install`.
+
+Start PostgreSQL, Supabase Auth, the local API and Studio, then create the development administrator:
+
+```bash
+pnpm db:start
+```
+
+The local test administrator uses the email `admin@babyjstudios.test` and password `test123`. The seed script only accepts the local Supabase API at `127.0.0.1:54321`, `localhost:54321`, or `[::1]:54321`; this account and password are for local development only.
+
+Local services:
+
+| Service | Address |
+| --- | --- |
+| Supabase API and Auth | `http://127.0.0.1:54321` |
+| Supabase Studio | `http://127.0.0.1:54323` |
+| PostgreSQL | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
+
+Use the local publishable key in `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `pnpm db:status` also displays local secret key material; keep it private and never put it (or any hosted secret key) in a browser-visible variable.
+
+Migrations in `supabase/migrations/` define the schema. `public.profiles` references `auth.users`, enables RLS, allows an authenticated user to read only their own profile, and grants no client write access to profile roles. New public tables are not auto-exposed by the local API. Auth signup and anonymous sign-in are disabled.
+
+Available database commands:
+
+| Command | Description |
+| --- | --- |
+| `pnpm db:start` | Start the local stack and idempotently seed the test administrator |
+| `pnpm db:stop` | Stop the local stack |
+| `pnpm db:reset` | **Destructively** reset the local database, rerun migrations, and reseed the administrator |
+| `pnpm db:seed` | Create or update the local test administrator and profile |
+| `pnpm db:status` | Show local service URLs and keys |
+| `pnpm db:types` | Generate `lib/database.types.ts` from the local public schema |
+
+`pnpm db:reset` explicitly targets the local database and skips automatic SQL seeding; the administrator seed script independently verifies the local API address before using the local secret key. These development records are not included in migrations or remote database pushes.
 
 ### Local Development
 
@@ -102,6 +139,12 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 | `pnpm build` | Generate a production build |
 | `pnpm start` | Start the production server |
 | `pnpm lint` | Run ESLint |
+| `pnpm db:start` | Start local Supabase and seed the test administrator |
+| `pnpm db:stop` | Stop local Supabase |
+| `pnpm db:reset` | Reset local database, migrations, and seed data |
+| `pnpm db:seed` | Seed the local test administrator |
+| `pnpm db:status` | Show local Supabase status |
+| `pnpm db:types` | Generate local TypeScript database types |
 
 ## Project Structure
 
