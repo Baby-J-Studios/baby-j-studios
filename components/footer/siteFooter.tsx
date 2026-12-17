@@ -51,7 +51,7 @@ export default function SiteFooter() {
                     </span>
                     <div className="flex flex-wrap items-center gap-4">
                         <Link
-                            href="https://www.linkedin.com/in/alex-secrest/"
+                            href="https://www.linkedin.com/company/baby-j-studios/"
                             aria-label="LinkedIn"
                             className="text-sm text-muted-foreground hover:text-marigold"
                         >
