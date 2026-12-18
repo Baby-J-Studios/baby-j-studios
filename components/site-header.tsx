@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
+import studioText from "@/public/images/Baby_J_Studios_Text.png";
 
 const links = [
 	{ href: "/", label: "Home" },
@@ -35,10 +36,10 @@ function HeaderContent({ pathname }: { pathname: string }) {
 					<Image src="/images/Baby_J.png" alt="" width={48} height={48} />
 					<span className="relative block h-5 w-28 overflow-hidden sm:h-6 sm:w-40">
 						<Image
-							src="/images/Baby_J_Studios_Text.png"
+							src={studioText}
 							alt="Baby J Studios"
-							width={170}
-							height={170}
+							width={300}
+							height={100}
 							className="absolute top-1/2 left-1/2 h-auto w-29.75 max-w-none -translate-x-1/2 translate-y-[-52%] sm:w-42.5"
 						/>
 					</span>
