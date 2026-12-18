@@ -27,12 +27,6 @@ export default function AdminLayout({
 							Admin
 						</div>
 					</Link>
-					{/* <Link
-						href="/"
-						className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-					>
-						View site
-					</Link> */}
 				</div>
 				<nav
 					aria-label="Admin navigation"
@@ -47,6 +41,14 @@ export default function AdminLayout({
 							{item.label}
 						</Link>
 					))}
+					<div className="mt-4 p-3 border-t border-border/70">
+						<Link
+							href="/"
+							className="text-sm text-popover underline-offset-4 hover:text-marigold"
+						>
+							View site
+						</Link>
+					</div>
 				</nav>
 			</aside>
 			<div className="min-w-0 flex-1 p-4 sm:p-8">
