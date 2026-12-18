@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { adminNavigation } from "@/components/admin/admin-navigation";
+import Image from "next/image";
 
 export default function AdminLayout({
 	children,
@@ -8,20 +9,27 @@ export default function AdminLayout({
 }) {
 	return (
 		<div className="min-h-screen bg-muted/40 md:flex">
-			<aside className="border-b bg-card md:min-h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
-				<div className="flex items-center justify-between border-b px-5 py-4">
-					<Link href="/admin" className="font-semibold tracking-tight">
-						Baby J Studios
-						<span className="ml-2 text-xs font-medium text-muted-foreground">
-							ADMIN
-						</span>
+			<aside className="border-b bg-card-foreground md:min-h-screen  md:w-64 md:shrink-0 md:border-b-0 md:border-r">
+				<div className="flex flex-row items-center content-center text-center border-b px-5 py-4">
+					<Link href="/admin" className="flex flex-col items-center gap-1 font-semibold tracking-tight">
+						<Image 
+							src = '/images/Baby_J.png'
+							alt = 'baby J image'
+							width={75}
+							height={75}
+						
+						/> 
+						
+						<div className="text-lg font-medium font-accent text-secondary  ">
+							Admin
+						</div>
 					</Link>
-					<Link
+					{/* <Link
 						href="/"
 						className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 					>
 						View site
-					</Link>
+					</Link> */}
 				</div>
 				<nav
 					aria-label="Admin navigation"
@@ -31,7 +39,7 @@ export default function AdminLayout({
 						<Link
 							key={item.href}
 							href={item.href}
-							className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							className="rounded-md px-3 py-2 text-sm text-secondary transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 						>
 							{item.label}
 						</Link>
