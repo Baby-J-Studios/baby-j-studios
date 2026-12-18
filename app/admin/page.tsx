@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
+import Revenue from "@/components/admin/Overview/revenue";
 
 export default function AdminDashboardPage() {
 	const [selectedTimeframe, setSelectedTimeframe] = useState("This Month");
@@ -56,7 +57,16 @@ export default function AdminDashboardPage() {
 							</DropdownMenuGroup>
 						</DropdownMenuContent>
 					</DropdownMenu>
-
+				</div>
+			</div>
+			<div>
+				
+			</div>
+			
+			<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ">
+				<Revenue />
+				<div className="bg-card p-4 rounded-lg">
+					box 2
 				</div>
 			</div>
 		</div>
