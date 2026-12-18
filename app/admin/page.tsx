@@ -1,36 +1,45 @@
+"use client";
 import Link from "next/link";
-import { adminNavigation } from "@/components/admin/admin-navigation";
-import { AdminSectionPage } from "@/components/admin/admin-section-page";
+import { Button } from "@/components/ui/button"
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 
 export default function AdminDashboardPage() {
+	const [selectedTimeframe, setSelectedTimeframe] = useState("This Month");
+	
 	return (
-		<AdminSectionPage
-			title="Admin overview"
-			description="A central workspace for managing studio operations."
-		>
-			<div className="mb-6 rounded-xl border bg-card p-5">
-				<h2 className="font-semibold">Workspace setup</h2>
-				<p className="mt-2 text-sm text-muted-foreground">
-					This admin area is a starting point. Its sections are not yet connected
-					to authentication or a data store.
-				</p>
+		<div className="my-3 py-2  sm:my-3">
+			<div className='flex justify-between'>
+				<div className='flex flex-col'>
+					<h1 className="text-3xl font-bold ">Dashboard</h1>
+					<p className="text-muted-foreground">Overview of your business at a glance</p>
+				</div>
+				<div>
+					<DropdownMenu>
+						<DropdownMenuTrigger>
+							<Button className="flex items-center gap-2 bg-card">
+								<ChevronDown />
+								<span>{selectedTimeframe}</span>
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent>
+							<DropdownMenuGroup>
+								<DropdownMenuItem onClick={() => setSelectedTimeframe("This Month")}>This Month</DropdownMenuItem>
+								<DropdownMenuItem onClick={() => setSelectedTimeframe("Last Month")}>Last Month</DropdownMenuItem>
+								<DropdownMenuItem onClick={() => setSelectedTimeframe("Last 90 Days")}>Last 90 Days</DropdownMenuItem>
+								<DropdownMenuItem onClick={() => setSelectedTimeframe("Year to Date")}>Year to Date</DropdownMenuItem>
+							</DropdownMenuGroup>
+						</DropdownMenuContent>
+					</DropdownMenu>
+				</div>
 			</div>
-			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-				{adminNavigation.slice(1).map((item) => (
-					<Link
-						key={item.href}
-						href={item.href}
-						className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary/60 hover:bg-accent/40"
-					>
-						<h2 className="font-semibold group-hover:text-foreground">
-							{item.label}
-						</h2>
-						<p className="mt-2 text-sm text-muted-foreground">
-							Open {item.label.toLowerCase()} workspace
-						</p>
-					</Link>
-				))}
-			</div>
-		</AdminSectionPage>
+		</div>
 	);
 }

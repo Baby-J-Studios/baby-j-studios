@@ -52,7 +52,7 @@ export default function AdminLayout({
 				</nav>
 			</aside>
 			<div className="min-w-0 flex-1 p-4 sm:p-8">
-				<div className="flex flex-col items-start gap-3 whitespace-nowrap w-full">
+				<div className="flex flex-col items-start gap-3 whitespace-nowrap border-b-2 w-full">
 					<div>
 						<Suspense fallback={<span className="text-sm text-muted-foreground">Admin</span>}>
 							<AdminBreadcrumb />
