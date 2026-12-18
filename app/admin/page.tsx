@@ -63,7 +63,6 @@ export default function AdminDashboardPage() {
 					</DropdownMenu>
 				</div>
 			</div>
-			<p className="mt-6 text-sm text-muted-foreground">Sample data</p>
 			<div className="mt-6 flex flex-wrap gap-2">
 				<RevenuePrev />
 				<ActiveProjects />
