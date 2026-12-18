@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { adminNavigation } from "@/components/admin/admin-navigation";
+import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 import Image from "next/image";
+import { Suspense } from "react";
 
 export default function AdminLayout({
 	children,
@@ -46,7 +48,14 @@ export default function AdminLayout({
 					))}
 				</nav>
 			</aside>
-			<div className="min-w-0 flex-1 p-4 sm:p-8">{children}</div>
+			<div className="min-w-0 flex-1 p-4 sm:p-8">
+				<div className="mx-auto mb-6 w-full max-w-6xl">
+					<Suspense fallback={<span className="text-sm text-muted-foreground">Admin</span>}>
+						<AdminBreadcrumb />
+					</Suspense>
+				</div>
+				{children}
+			</div>
 		</div>
 	);
 }

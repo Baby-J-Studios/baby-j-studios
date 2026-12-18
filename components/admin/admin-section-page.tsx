@@ -10,10 +10,7 @@ export function AdminSectionPage({
 	return (
 		<div className="mx-auto w-full max-w-6xl">
 			<div className="mb-8">
-				<p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-					Baby J Studios / Admin
-				</p>
-				<h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
+				<h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
 				<p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
 			</div>
 			{children}
