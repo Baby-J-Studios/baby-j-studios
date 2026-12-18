@@ -1,4 +1,5 @@
 "use client";
+import RevenuePrev from "@/components/admin/Overview/revenuePrev";
 import Link from "next/link";
 import { Button } from "@/components/ui/button"
 import {
@@ -59,8 +60,8 @@ export default function AdminDashboardPage() {
 					</DropdownMenu>
 				</div>
 			</div>
-			<div>
-				
+			<div className="mt-6 flex gap-2">
+				<RevenuePrev />
 			</div>
 			
 			<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ">
