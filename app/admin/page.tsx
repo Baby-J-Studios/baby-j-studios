@@ -8,7 +8,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
 
 export default function AdminDashboardPage() {
@@ -16,12 +16,12 @@ export default function AdminDashboardPage() {
 	
 	return (
 		<div className="my-3 py-2  sm:my-3">
-			<div className='flex justify-between'>
+			<div className='flex justify-between items-center'>
 				<div className='flex flex-col'>
 					<h1 className="text-3xl font-bold ">Dashboard</h1>
 					<p className="text-muted-foreground">Overview of your business at a glance</p>
 				</div>
-				<div>
+				<div className="flex gap-2">
 					<DropdownMenu>
 						<DropdownMenuTrigger>
 							<Button className="flex items-center gap-2 bg-card">
@@ -38,6 +38,25 @@ export default function AdminDashboardPage() {
 							</DropdownMenuGroup>
 						</DropdownMenuContent>
 					</DropdownMenu>
+					<DropdownMenu>
+						<DropdownMenuTrigger>
+							<Button className="flex items-center gap-2 bg-logo-blue text-card">
+								<Plus/>
+								<span>New</span>
+								<ChevronDown />
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent>
+							<DropdownMenuGroup>
+								<DropdownMenuItem>Client</DropdownMenuItem>
+								<DropdownMenuItem>Client Intake</DropdownMenuItem>
+								<DropdownMenuItem>Project</DropdownMenuItem>
+								<DropdownMenuItem>Lead</DropdownMenuItem>
+								<DropdownMenuItem>Invoice</DropdownMenuItem>
+							</DropdownMenuGroup>
+						</DropdownMenuContent>
+					</DropdownMenu>
+
 				</div>
 			</div>
 		</div>
