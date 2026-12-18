@@ -11,6 +11,7 @@ import {
 import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
 import Revenue from "@/components/admin/Overview/revenue";
+import ActiveProjects from "@/components/admin/Overview/activeProjects";
 
 export default function AdminDashboardPage() {
 	const [selectedTimeframe, setSelectedTimeframe] = useState("This Month");
@@ -61,6 +62,7 @@ export default function AdminDashboardPage() {
 			</div>
 			<div className="mt-6 flex gap-2">
 				<RevenuePrev />
+				<ActiveProjects />
 			</div>
 			
 			<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ">
