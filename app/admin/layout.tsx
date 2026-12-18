@@ -52,20 +52,17 @@ export default function AdminLayout({
 				</nav>
 			</aside>
 			<div className="min-w-0 flex-1 p-4 sm:p-8">
-				<div className="flex gap-3">
-					<Image
-						src={studioText}
-						alt='baby J image'
-						width={300}
-						height={100}
-						
-					/>
-					<div className="mx-auto mb-6 w-full max-w-6xl">
+				<div className="flex flex-col items-start gap-3 whitespace-nowrap w-full">
+					<div>
 						<Suspense fallback={<span className="text-sm text-muted-foreground">Admin</span>}>
 							<AdminBreadcrumb />
 						</Suspense>
 					</div>
-				</div>
+
+						<span className="text-3xl font-medium font-accent text-marigold">
+							Baby J Studios
+						</span>
+				</div>		
 				{children}
 			</div>
 		</div>
