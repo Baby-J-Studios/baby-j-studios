@@ -77,25 +77,25 @@ export default function LeadsTable() {
 		filteredLeads.length > 0 &&
 		filteredLeads.every((lead) => selectedIds.includes(lead.id));
 
-	const toggleAllVisible = (checked: boolean) => {
+	function toggleAllVisible(checked: boolean) {
 		setSelectedIds((current) => {
 			const visibleIds = filteredLeads.map((lead) => lead.id);
 			if (checked) return [...new Set([...current, ...visibleIds])];
 			return current.filter((id) => !visibleIds.includes(id));
 		});
-	};
+	}
 
-	const toggleLead = (id: number, checked: boolean) => {
+	function toggleLead(id: number, checked: boolean) {
 		setSelectedIds((current) =>
 			checked ? [...current, id] : current.filter((leadId) => leadId !== id),
 		);
-	};
+	}
 
-	const updateStatus = (id: number, status: LeadStatus) => {
+	function updateStatus(id: number, status: LeadStatus) {
 		setLeads((current) =>
 			current.map((lead) => (lead.id === id ? { ...lead, status } : lead)),
 		);
-	};
+	}
 
 	return (
 		<>

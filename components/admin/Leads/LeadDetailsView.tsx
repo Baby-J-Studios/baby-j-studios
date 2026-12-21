@@ -105,7 +105,7 @@ export default function LeadDetailsView({ lead }: { lead: Lead }) {
 		.join("")
 		.toUpperCase();
 
-	const logOutreach = (event: FormEvent<HTMLFormElement>) => {
+	function logOutreach(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const type: LeadOutreach["type"] =
 			outreachType === "Meeting scheduled"
@@ -128,7 +128,7 @@ export default function LeadDetailsView({ lead }: { lead: Lead }) {
 		]);
 		setOutreachNote("");
 		setDialogOpen(false);
-	};
+	}
 
 	const tabs: LeadTab[] = ["Overview", "Outreach", "Notes", "Files"];
 
