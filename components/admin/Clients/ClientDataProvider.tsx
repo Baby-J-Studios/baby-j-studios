@@ -21,11 +21,29 @@ export function ClientDataProvider({ children }: { children: ReactNode }) {
 			const client: ClientRecord = {
 				...details,
 				id,
+				website: "",
 				location: "Location not provided",
 				totalValue: 0,
 				status: "Active",
+				clientSince: new Intl.DateTimeFormat("en-US", {
+					month: "short",
+					day: "numeric",
+					year: "numeric",
+				}).format(new Date()),
 				projects: [],
+				notes: [],
 				latestNote: "New client record.",
+				invoices: [],
+				contacts: [
+					{
+						name: details.contactName,
+						email: details.email,
+						role: "Primary Contact",
+					},
+				],
+				outstandingBalance: 0,
+				lastActivity: "Today",
+				nextAction: null,
 			};
 			return [client, ...current];
 		});
