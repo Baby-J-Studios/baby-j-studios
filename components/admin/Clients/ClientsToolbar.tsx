@@ -31,6 +31,10 @@ export default function ClientsToolbar({
 	onSortChange,
 	onNewClient,
 }: ClientsToolbarProps) {
+	function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
+		onSearchChange(event.target.value);
+	}
+
 	function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
 		const value = event.target.value;
 		if (value === "All") {
@@ -42,6 +46,10 @@ export default function ClientsToolbar({
 		if (selectedStatus) onStatusChange(selectedStatus);
 	}
 
+	function handleSortChange(event: ChangeEvent<HTMLSelectElement>) {
+		onSortChange(event.target.value);
+	}
+
 	return (
 		<div className="flex flex-col gap-3 border-b p-3 lg:flex-row lg:items-center lg:justify-between">
 			<div className="relative w-full lg:max-w-sm">
@@ -51,7 +59,7 @@ export default function ClientsToolbar({
 				/>
 				<Input
 					value={search}
-					onChange={(event) => onSearchChange(event.target.value)}
+					onChange={handleSearchChange}
 					placeholder="Search clients..."
 					className="pl-8"
 					aria-label="Search clients"
@@ -72,7 +80,7 @@ export default function ClientsToolbar({
 				</NativeSelect>
 				<NativeSelect
 					value={sort}
-					onChange={(event) => onSortChange(event.target.value)}
+					onChange={handleSortChange}
 					aria-label="Sort clients"
 				>
 					<NativeSelectOption value="name">Sort: Name</NativeSelectOption>

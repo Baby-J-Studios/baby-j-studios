@@ -6,7 +6,9 @@ import { AdminSectionPage } from "@/components/admin/admin-section-page";
 import { useClientData } from "./ClientDataProvider";
 import ClientDetailHeader from "./Details/ClientDetailHeader";
 import ClientDetailTabContent from "./Details/ClientDetailTabContent";
-import ClientDetailTabs, { type ClientTab } from "./Details/ClientDetailTabs";
+import ClientDetailTabs, {
+	type ClientTab,
+} from "./Details/ClientDetailTabs";
 
 export default function ClientDetailsView({
 	clientId,
@@ -16,6 +18,10 @@ export default function ClientDetailsView({
 	const { clients } = useClientData();
 	const client = clients.find((item) => item.id.toString() === clientId);
 	const [activeTab, setActiveTab] = useState<ClientTab>("Overview");
+
+	function handleTabChange(tab: ClientTab) {
+		setActiveTab(tab);
+	}
 
 	if (!client) {
 		return (
@@ -35,12 +41,12 @@ export default function ClientDetailsView({
 
 	return (
 		<div className="mx-auto w-full max-w-6xl">
-			<ClientDetailHeader client={client} onTabChange={setActiveTab} />
+			<ClientDetailHeader client={client} onTabChange={handleTabChange} />
 			<ClientDetailTabs
 				activeTab={activeTab}
 				projectCount={client.projects.length}
 				noteCount={client.notes.length}
-				onTabChange={setActiveTab}
+				onTabChange={handleTabChange}
 			/>
 			<ClientDetailTabContent activeTab={activeTab} client={client} />
 		</div>

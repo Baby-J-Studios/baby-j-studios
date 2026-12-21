@@ -37,14 +37,31 @@ export default function LeadStatusSelect({
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start">
 				{statuses.map((option) => (
-					<DropdownMenuItem
+					<LeadStatusOption
 						key={option}
-						onClick={() => onStatusChange(option)}
-					>
-						<LeadStatusBadge status={option} />
-					</DropdownMenuItem>
+						status={option}
+						onSelectStatus={onStatusChange}
+					/>
 				))}
 			</DropdownMenuContent>
 		</DropdownMenu>
+	);
+}
+
+function LeadStatusOption({
+	status,
+	onSelectStatus,
+}: {
+	status: LeadStatus;
+	onSelectStatus: (status: LeadStatus) => void;
+}) {
+	function handleSelectStatus() {
+		onSelectStatus(status);
+	}
+
+	return (
+		<DropdownMenuItem onClick={handleSelectStatus}>
+			<LeadStatusBadge status={status} />
+		</DropdownMenuItem>
 	);
 }

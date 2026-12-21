@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import {
 	Dialog,
 	DialogContent,
@@ -16,22 +16,22 @@ import type { NewClientDetails } from "./clients-data";
 type NewClientDialogProps = {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	onCreate: (client: NewClientDetails) => void;
+	onCreateClient: (client: NewClientDetails) => void;
 };
 
 export default function NewClientDialog({
 	open,
 	onOpenChange,
-	onCreate,
+	onCreateClient,
 }: NewClientDialogProps) {
 	const [name, setName] = useState("");
 	const [contactName, setContactName] = useState("");
 	const [email, setEmail] = useState("");
 	const [service, setService] = useState("");
 
-	function handleSubmit(event: FormEvent<HTMLFormElement>) {
+	function handleCreateClient(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		onCreate({
+		onCreateClient({
 			name: name.trim(),
 			contactName: contactName.trim(),
 			email: email.trim(),
@@ -44,10 +44,30 @@ export default function NewClientDialog({
 		onOpenChange(false);
 	}
 
+	function handleClientNameChange(event: ChangeEvent<HTMLInputElement>) {
+		setName(event.target.value);
+	}
+
+	function handleContactNameChange(event: ChangeEvent<HTMLInputElement>) {
+		setContactName(event.target.value);
+	}
+
+	function handleEmailChange(event: ChangeEvent<HTMLInputElement>) {
+		setEmail(event.target.value);
+	}
+
+	function handleServiceChange(event: ChangeEvent<HTMLInputElement>) {
+		setService(event.target.value);
+	}
+
+	function handleCancel() {
+		onOpenChange(false);
+	}
+
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
-				<form onSubmit={handleSubmit} className="space-y-4">
+				<form onSubmit={handleCreateClient} className="space-y-4">
 					<DialogHeader>
 						<DialogTitle>Add a client</DialogTitle>
 						<DialogDescription>
@@ -59,7 +79,7 @@ export default function NewClientDialog({
 						<Input
 							required
 							value={name}
-							onChange={(event) => setName(event.target.value)}
+							onChange={handleClientNameChange}
 						/>
 					</label>
 					<label className="block space-y-1.5 text-sm font-medium">
@@ -67,7 +87,7 @@ export default function NewClientDialog({
 						<Input
 							required
 							value={contactName}
-							onChange={(event) => setContactName(event.target.value)}
+							onChange={handleContactNameChange}
 						/>
 					</label>
 					<label className="block space-y-1.5 text-sm font-medium">
@@ -76,7 +96,7 @@ export default function NewClientDialog({
 							required
 							type="email"
 							value={email}
-							onChange={(event) => setEmail(event.target.value)}
+							onChange={handleEmailChange}
 						/>
 					</label>
 					<label className="block space-y-1.5 text-sm font-medium">
@@ -84,14 +104,14 @@ export default function NewClientDialog({
 						<Input
 							required
 							value={service}
-							onChange={(event) => setService(event.target.value)}
+							onChange={handleServiceChange}
 						/>
 					</label>
 					<DialogFooter>
 						<Button
 							type="button"
 							variant="outline"
-							onClick={() => onOpenChange(false)}
+							onClick={handleCancel}
 						>
 							Cancel
 						</Button>

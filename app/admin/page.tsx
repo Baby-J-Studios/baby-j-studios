@@ -18,7 +18,23 @@ import UpcomingFollowUps from "@/components/admin/Overview/upcomingFollowUps";
 
 export default function AdminDashboardPage() {
 	const [selectedTimeframe, setSelectedTimeframe] = useState("This Month");
-	
+
+	function handleSelectThisMonth() {
+		setSelectedTimeframe("This Month");
+	}
+
+	function handleSelectLastMonth() {
+		setSelectedTimeframe("Last Month");
+	}
+
+	function handleSelectLast90Days() {
+		setSelectedTimeframe("Last 90 Days");
+	}
+
+	function handleSelectYearToDate() {
+		setSelectedTimeframe("Year to Date");
+	}
+
 	return (
 		<div className="my-3 py-2  sm:my-3">
 			<div className='flex justify-between items-center'>
@@ -36,10 +52,10 @@ export default function AdminDashboardPage() {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent>
 							<DropdownMenuGroup>
-								<DropdownMenuItem onClick={() => setSelectedTimeframe("This Month")}>This Month</DropdownMenuItem>
-								<DropdownMenuItem onClick={() => setSelectedTimeframe("Last Month")}>Last Month</DropdownMenuItem>
-								<DropdownMenuItem onClick={() => setSelectedTimeframe("Last 90 Days")}>Last 90 Days</DropdownMenuItem>
-								<DropdownMenuItem onClick={() => setSelectedTimeframe("Year to Date")}>Year to Date</DropdownMenuItem>
+								<DropdownMenuItem onClick={handleSelectThisMonth}>This Month</DropdownMenuItem>
+								<DropdownMenuItem onClick={handleSelectLastMonth}>Last Month</DropdownMenuItem>
+								<DropdownMenuItem onClick={handleSelectLast90Days}>Last 90 Days</DropdownMenuItem>
+								<DropdownMenuItem onClick={handleSelectYearToDate}>Year to Date</DropdownMenuItem>
 							</DropdownMenuGroup>
 						</DropdownMenuContent>
 					</DropdownMenu>

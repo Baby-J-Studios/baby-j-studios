@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentProps } from "react";
 import { Ellipsis } from "lucide-react";
 import {
 	Table,
@@ -46,6 +46,10 @@ const statusDotColors: Record<LeadStatus, string> = {
 	Contacted: "#3b82f6",
 };
 
+type CheckboxChangeValue = Parameters<
+	NonNullable<ComponentProps<typeof Checkbox>["onCheckedChange"]>
+>[0];
+
 export default function LeadsTable() {
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("All");
@@ -77,7 +81,8 @@ export default function LeadsTable() {
 		filteredLeads.length > 0 &&
 		filteredLeads.every((lead) => selectedIds.includes(lead.id));
 
-	function toggleAllVisible(checked: boolean) {
+	function handleToggleAllVisible(checkedValue: CheckboxChangeValue) {
+		const checked = Boolean(checkedValue);
 		setSelectedIds((current) => {
 			const visibleIds = filteredLeads.map((lead) => lead.id);
 			if (checked) return [...new Set([...current, ...visibleIds])];
@@ -85,15 +90,19 @@ export default function LeadsTable() {
 		});
 	}
 
-	function toggleLead(id: number, checked: boolean) {
+	function handleLeadSelectionChange(leadId: number, checked: boolean) {
 		setSelectedIds((current) =>
-			checked ? [...current, id] : current.filter((leadId) => leadId !== id),
+			checked
+				? [...current, leadId]
+				: current.filter((selectedLeadId) => selectedLeadId !== leadId),
 		);
 	}
 
-	function updateStatus(id: number, status: LeadStatus) {
+	function handleLeadStatusChange(leadId: number, status: LeadStatus) {
 		setLeads((current) =>
-			current.map((lead) => (lead.id === id ? { ...lead, status } : lead)),
+			current.map((lead) =>
+				lead.id === leadId ? { ...lead, status } : lead,
+			),
 		);
 	}
 
@@ -127,7 +136,7 @@ export default function LeadsTable() {
 								<Checkbox
 									aria-label="Select all visible leads"
 									checked={allVisibleSelected}
-									onCheckedChange={(checked) => toggleAllVisible(Boolean(checked))}
+									onCheckedChange={handleToggleAllVisible}
 								/>
 							</TableHead>
 							<TableHead>Lead</TableHead>
@@ -143,61 +152,13 @@ export default function LeadsTable() {
 					</TableHeader>
 					<TableBody>
 						{filteredLeads.map((lead) => (
-							<TableRow
+							<LeadTableRow
 								key={lead.id}
-								data-state={selectedIds.includes(lead.id) ? "selected" : undefined}
-							>
-								<TableCell>
-									<Checkbox
-										aria-label={`Select ${lead.name}`}
-										checked={selectedIds.includes(lead.id)}
-										onCheckedChange={(checked) =>
-											toggleLead(lead.id, Boolean(checked))
-										}
-									/>
-								</TableCell>
-								<TableCell className="font-medium">
-									<Link
-										href={`/admin/leads/${lead.id}`}
-										className="underline-offset-4 hover:underline"
-									>
-										{lead.name}
-									</Link>
-								</TableCell>
-								<TableCell>{lead.businessType}</TableCell>
-								<TableCell>${lead.value.toLocaleString()}</TableCell>
-								<TableCell>
-									{lead.source}
-									{lead.sourceDetail ? ` (${lead.sourceDetail})` : ""}
-								</TableCell>
-								<TableCell>
-									<LeadStatusSelect
-										status={lead.status}
-										onStatusChange={(status) => updateStatus(lead.id, status)}
-									/>
-								</TableCell>
-								<TableCell>{lead.lastOutreach}</TableCell>
-								<TableCell>
-									<DropdownMenu>
-										<DropdownMenuTrigger>
-											<Button
-												variant="ghost"
-												size="icon-sm"
-												aria-label={`Actions for ${lead.name}`}
-											>
-												<Ellipsis />
-											</Button>
-										</DropdownMenuTrigger>
-										<DropdownMenuContent align="end">
-											<DropdownMenuItem>View lead</DropdownMenuItem>
-											<DropdownMenuItem>Edit lead</DropdownMenuItem>
-											<DropdownMenuItem variant="destructive">
-												Archive lead
-											</DropdownMenuItem>
-										</DropdownMenuContent>
-									</DropdownMenu>
-								</TableCell>
-							</TableRow>
+								lead={lead}
+								isSelected={selectedIds.includes(lead.id)}
+								onSelectionChange={handleLeadSelectionChange}
+								onStatusChange={handleLeadStatusChange}
+							/>
 						))}
 						{filteredLeads.length === 0 && (
 							<TableRow>
@@ -213,5 +174,78 @@ export default function LeadsTable() {
 				</Table>
 			</div>
 		</>
+	);
+}
+
+function LeadTableRow({
+	lead,
+	isSelected,
+	onSelectionChange,
+	onStatusChange,
+}: {
+	lead: Lead;
+	isSelected: boolean;
+	onSelectionChange: (leadId: number, isSelected: boolean) => void;
+	onStatusChange: (leadId: number, status: LeadStatus) => void;
+}) {
+	function handleSelectionChange(checkedValue: CheckboxChangeValue) {
+		onSelectionChange(lead.id, Boolean(checkedValue));
+	}
+
+	function handleStatusChange(status: LeadStatus) {
+		onStatusChange(lead.id, status);
+	}
+
+	return (
+		<TableRow data-state={isSelected ? "selected" : undefined}>
+			<TableCell>
+				<Checkbox
+					aria-label={`Select ${lead.name}`}
+					checked={isSelected}
+					onCheckedChange={handleSelectionChange}
+				/>
+			</TableCell>
+			<TableCell className="font-medium">
+				<Link
+					href={`/admin/leads/${lead.id}`}
+					className="underline-offset-4 hover:underline"
+				>
+					{lead.name}
+				</Link>
+			</TableCell>
+			<TableCell>{lead.businessType}</TableCell>
+			<TableCell>${lead.value.toLocaleString()}</TableCell>
+			<TableCell>
+				{lead.source}
+				{lead.sourceDetail ? ` (${lead.sourceDetail})` : ""}
+			</TableCell>
+			<TableCell>
+				<LeadStatusSelect
+					status={lead.status}
+					onStatusChange={handleStatusChange}
+				/>
+			</TableCell>
+			<TableCell>{lead.lastOutreach}</TableCell>
+			<TableCell>
+				<DropdownMenu>
+					<DropdownMenuTrigger>
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							aria-label={`Actions for ${lead.name}`}
+						>
+							<Ellipsis />
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent align="end">
+						<DropdownMenuItem>View lead</DropdownMenuItem>
+						<DropdownMenuItem>Edit lead</DropdownMenuItem>
+						<DropdownMenuItem variant="destructive">
+							Archive lead
+						</DropdownMenuItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+			</TableCell>
+		</TableRow>
 	);
 }

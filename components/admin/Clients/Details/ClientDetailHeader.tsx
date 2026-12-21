@@ -19,6 +19,18 @@ export default function ClientDetailHeader({
 	client,
 	onTabChange,
 }: ClientDetailHeaderProps) {
+	function handleViewProjects() {
+		onTabChange("Projects");
+	}
+
+	function handleViewNotes() {
+		onTabChange("Notes");
+	}
+
+	function handleViewInvoices() {
+		onTabChange("Invoices");
+	}
+
 	return (
 		<header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 			<div className="flex min-w-0 items-center gap-4">
@@ -61,13 +73,13 @@ export default function ClientDetailHeader({
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end">
-					<DropdownMenuItem onClick={() => onTabChange("Projects")}>
+					<DropdownMenuItem onClick={handleViewProjects}>
 						View projects
 					</DropdownMenuItem>
-					<DropdownMenuItem onClick={() => onTabChange("Notes")}>
+					<DropdownMenuItem onClick={handleViewNotes}>
 						View notes
 					</DropdownMenuItem>
-					<DropdownMenuItem onClick={() => onTabChange("Invoices")}>
+					<DropdownMenuItem onClick={handleViewInvoices}>
 						View invoices
 					</DropdownMenuItem>
 				</DropdownMenuContent>

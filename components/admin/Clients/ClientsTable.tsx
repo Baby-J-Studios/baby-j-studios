@@ -19,7 +19,7 @@ import type { ClientRecord, ClientStatus } from "./clients-data";
 import { useClientData } from "./ClientDataProvider";
 
 export default function ClientsTable() {
-	const { clients, addClient, updateClientStatus } = useClientData();
+	const { clients, createClient, updateClientStatus } = useClientData();
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState<ClientStatus | "All">("All");
 	const [sort, setSort] = useState("name");
@@ -48,12 +48,27 @@ export default function ClientsTable() {
 		});
 	}, [clients, search, sort, status]);
 
-	function toggleExpanded(id: number) {
+	function handleToggleExpanded(clientId: number) {
 		setExpandedIds((current) =>
-			current.includes(id)
-				? current.filter((expandedId) => expandedId !== id)
-				: [...current, id],
+			current.includes(clientId)
+				? current.filter((expandedId) => expandedId !== clientId)
+				: [...current, clientId],
 		);
+	}
+
+	function handleOpenNewClientDialog() {
+		setNewClientOpen(true);
+	}
+
+	function handleUpdateClientStatus(
+		clientId: number,
+		nextStatus: ClientStatus,
+	) {
+		updateClientStatus(clientId, nextStatus);
+	}
+
+	function handleNewClientDialogOpenChange(open: boolean) {
+		setNewClientOpen(open);
 	}
 
 	return (
@@ -65,7 +80,7 @@ export default function ClientsTable() {
 				onSearchChange={setSearch}
 				onStatusChange={setStatus}
 				onSortChange={setSort}
-				onNewClient={() => setNewClientOpen(true)}
+				onNewClient={handleOpenNewClientDialog}
 			/>
 			<Table>
 				<TableHeader>
@@ -82,14 +97,12 @@ export default function ClientsTable() {
 						const isExpanded = expandedIds.includes(client.id);
 
 						return (
-							<ClientRows
+							<ClientTableRow
 								key={client.id}
 								client={client}
 								isExpanded={isExpanded}
-								onToggle={() => toggleExpanded(client.id)}
-								onStatusChange={(nextStatus) =>
-									updateClientStatus(client.id, nextStatus)
-								}
+								onToggleExpanded={handleToggleExpanded}
+								onStatusChange={handleUpdateClientStatus}
 							/>
 						);
 					})}
@@ -107,24 +120,32 @@ export default function ClientsTable() {
 			</Table>
 			<NewClientDialog
 				open={newClientOpen}
-				onOpenChange={setNewClientOpen}
-				onCreate={addClient}
+				onOpenChange={handleNewClientDialogOpenChange}
+				onCreateClient={createClient}
 			/>
 		</div>
 	);
 }
 
-function ClientRows({
+function ClientTableRow({
 	client,
 	isExpanded,
-	onToggle,
+	onToggleExpanded,
 	onStatusChange,
 }: {
 	client: ClientRecord;
 	isExpanded: boolean;
-	onToggle: () => void;
-	onStatusChange: (status: ClientStatus) => void;
+	onToggleExpanded: (id: number) => void;
+	onStatusChange: (id: number, status: ClientStatus) => void;
 }) {
+	function handleToggleExpanded() {
+		onToggleExpanded(client.id);
+	}
+
+	function handleStatusChange(status: ClientStatus) {
+		onStatusChange(client.id, status);
+	}
+
 	return (
 		<>
 			<TableRow data-state={isExpanded ? "selected" : undefined}>
@@ -135,7 +156,7 @@ function ClientRows({
 							className="rounded text-muted-foreground hover:text-foreground"
 							aria-label={`${isExpanded ? "Collapse" : "Expand"} ${client.name} details`}
 							aria-expanded={isExpanded}
-							onClick={onToggle}
+							onClick={handleToggleExpanded}
 						>
 							{isExpanded ? (
 								<ChevronDown className="size-4" aria-hidden="true" />
@@ -157,7 +178,7 @@ function ClientRows({
 				<TableCell>
 					<ClientStatusSelect
 						status={client.status}
-						onStatusChange={onStatusChange}
+						onStatusChange={handleStatusChange}
 					/>
 				</TableCell>
 			</TableRow>

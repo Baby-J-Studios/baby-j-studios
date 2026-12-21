@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import {
 	Dialog,
 	DialogContent,
@@ -21,14 +21,14 @@ type LogOutreachDialogProps = {
 	leadName: string;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	onSave: (entry: LeadOutreach) => void;
+	onSaveOutreach: (entry: LeadOutreach) => void;
 };
 
 export default function LogOutreachDialog({
 	leadName,
 	open,
 	onOpenChange,
-	onSave,
+	onSaveOutreach,
 }: LogOutreachDialogProps) {
 	const [outreachType, setOutreachType] = useState("Email sent");
 	const [outreachNote, setOutreachNote] = useState("");
@@ -42,7 +42,7 @@ export default function LogOutreachDialog({
 					? "note"
 					: "email";
 
-		onSave({
+		onSaveOutreach({
 			date: new Intl.DateTimeFormat("en-US", {
 				month: "short",
 				day: "numeric",
@@ -53,6 +53,18 @@ export default function LogOutreachDialog({
 			type,
 		});
 		setOutreachNote("");
+		onOpenChange(false);
+	}
+
+	function handleOutreachTypeChange(event: ChangeEvent<HTMLSelectElement>) {
+		setOutreachType(event.target.value);
+	}
+
+	function handleOutreachNoteChange(event: ChangeEvent<HTMLInputElement>) {
+		setOutreachNote(event.target.value);
+	}
+
+	function handleCancel() {
 		onOpenChange(false);
 	}
 
@@ -70,7 +82,7 @@ export default function LogOutreachDialog({
 						Outreach type
 						<NativeSelect
 							value={outreachType}
-							onChange={(event) => setOutreachType(event.target.value)}
+							onChange={handleOutreachTypeChange}
 						>
 							<NativeSelectOption value="Email sent">Email sent</NativeSelectOption>
 							<NativeSelectOption value="Email received">Email received</NativeSelectOption>
@@ -82,7 +94,7 @@ export default function LogOutreachDialog({
 						Details
 						<Input
 							value={outreachNote}
-							onChange={(event) => setOutreachNote(event.target.value)}
+							onChange={handleOutreachNoteChange}
 							placeholder="Add a short summary"
 						/>
 					</label>
@@ -90,7 +102,7 @@ export default function LogOutreachDialog({
 						<Button
 							type="button"
 							variant="outline"
-							onClick={() => onOpenChange(false)}
+							onClick={handleCancel}
 						>
 							Cancel
 						</Button>

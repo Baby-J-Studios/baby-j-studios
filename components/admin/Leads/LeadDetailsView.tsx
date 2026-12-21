@@ -13,15 +13,23 @@ export default function LeadDetailsView({ lead }: { lead: Lead }) {
 	const [outreach, setOutreach] = useState(lead.outreach);
 	const [dialogOpen, setDialogOpen] = useState(false);
 
-	function openOutreachDialog() {
+	function handleOpenOutreachDialog() {
 		setDialogOpen(true);
 	}
 
-	function showNotes() {
+	function handleViewNotes() {
 		setActiveTab("Notes");
 	}
 
-	function saveOutreach(entry: LeadOutreach) {
+	function handleTabChange(tab: LeadTab) {
+		setActiveTab(tab);
+	}
+
+	function handleDialogOpenChange(open: boolean) {
+		setDialogOpen(open);
+	}
+
+	function handleSaveOutreach(entry: LeadOutreach) {
 		setOutreach((current) => [entry, ...current]);
 	}
 
@@ -29,26 +37,26 @@ export default function LeadDetailsView({ lead }: { lead: Lead }) {
 		<div className="mx-auto w-full max-w-6xl">
 			<LeadDetailsHeader
 				lead={lead}
-				onLogOutreach={openOutreachDialog}
-				onViewNotes={showNotes}
+				onLogOutreach={handleOpenOutreachDialog}
+				onViewNotes={handleViewNotes}
 			/>
 			<LeadDetailsTabs
 				activeTab={activeTab}
 				outreachCount={outreach.length}
-				onTabChange={setActiveTab}
+				onTabChange={handleTabChange}
 			/>
 			<LeadDetailsTabContent
 				activeTab={activeTab}
 				lead={lead}
 				outreach={outreach}
-				onLogOutreach={openOutreachDialog}
+				onLogOutreach={handleOpenOutreachDialog}
 			/>
 			<LeadBackLink />
 			<LogOutreachDialog
 				leadName={lead.name}
 				open={dialogOpen}
-				onOpenChange={setDialogOpen}
-				onSave={saveOutreach}
+				onOpenChange={handleDialogOpenChange}
+				onSaveOutreach={handleSaveOutreach}
 			/>
 		</div>
 	);
