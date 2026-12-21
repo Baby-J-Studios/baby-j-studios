@@ -7,11 +7,19 @@ import {
 	TableCell,
 	TableRow,
 } from "@/components/ui/table";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import ClientStatusBadge from "./ClientStatusBadge";
 import ClientContactInformation from "./ClientContactInformation";
 import ClientLatestNotes from "./ClientLatestNotes";
 import ClientProjectHistory from "./ClientProjectHistory";
 import type { ClientProject, ClientStatus } from "./clients-data";
+
+const possibleStatuses: ClientStatus[] = ["Active", "Inactive", "On Hold", "Former"];
 
 export default function ClientTableRow({
 	id,
@@ -39,9 +47,14 @@ export default function ClientTableRow({
 	projects: ClientProject[];
 }) {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const [newStatus, setNewStatus] = useState(status);
 
 	function handleToggleExpanded() {
 		setIsExpanded(!isExpanded);
+	}
+
+	function handleStatusChange(nextStatus: ClientStatus) {
+		setNewStatus(nextStatus);
 	}
 
 	return (
@@ -74,13 +87,24 @@ export default function ClientTableRow({
 				<TableCell>{activeProjectCount}</TableCell>
 				<TableCell>${totalValue.toLocaleString()}</TableCell>
 				<TableCell>
-					<button
-						type="button"
-						className="cursor-pointer rounded-full"
-						aria-label={`Client status: ${status}`}
-					>
-						<ClientStatusBadge status={status} />
-					</button>
+					<DropdownMenu>
+						<DropdownMenuTrigger
+							className="cursor-pointer rounded-full"
+							aria-label={`Client status: ${newStatus}`}
+						>
+							<ClientStatusBadge status={newStatus} />
+						</DropdownMenuTrigger>
+						<DropdownMenuContent>
+							{possibleStatuses.map((possibleStatus) => (
+								<DropdownMenuItem
+									key={possibleStatus}
+									onClick={() => handleStatusChange(possibleStatus)}
+								>
+									<ClientStatusBadge status={possibleStatus} />
+								</DropdownMenuItem>
+							))}
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</TableCell>
 			</TableRow>
 			{isExpanded && (
