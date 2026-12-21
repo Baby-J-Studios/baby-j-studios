@@ -18,6 +18,21 @@ export type Lead = {
 	status: LeadStatus;
 	lastOutreach: string;
 	updatedAt: number;
+	contactName: string;
+	email: string;
+	website: string;
+	location: string;
+	targetStart: string;
+	outreach: LeadOutreach[];
+	notes: string[];
+	files: string[];
+};
+
+export type LeadOutreach = {
+	date: string;
+	title: string;
+	detail: string;
+	type: "email" | "meeting" | "note";
 };
 
 export const leads: Lead[] = [
@@ -30,6 +45,33 @@ export const leads: Lead[] = [
 		status: "Interested",
 		lastOutreach: "Dec 14, 2026",
 		updatedAt: 8,
+		contactName: "Maria Lopez",
+		email: "maria@riversidecafe.com",
+		website: "riversidecafe.com",
+		location: "Indianapolis, IN",
+		targetStart: "Jan 2027",
+		outreach: [
+			{
+				date: "Dec 14, 2026",
+				title: "Email sent",
+				detail: "Intro and website services overview",
+				type: "email",
+			},
+			{
+				date: "Dec 16, 2026",
+				title: "Email received",
+				detail: "Interested in learning more. Scheduled a discovery call.",
+				type: "email",
+			},
+			{
+				date: "Dec 17, 2026",
+				title: "Meeting scheduled",
+				detail: "Discovery call at 2:00 PM EST",
+				type: "meeting",
+			},
+		],
+		notes: ["Interested in refreshing the cafe website before the new year."],
+		files: ["Riverside website brief.pdf"],
 	},
 	{
 		id: 2,
@@ -41,6 +83,21 @@ export const leads: Lead[] = [
 		status: "Contacted",
 		lastOutreach: "Dec 12, 2026",
 		updatedAt: 7,
+		contactName: "Truman Hayes",
+		email: "truman@summitfitness.com",
+		website: "summitfitness.com",
+		location: "Carmel, IN",
+		targetStart: "Feb 2027",
+		outreach: [
+			{
+				date: "Dec 12, 2026",
+				title: "Referral introduction",
+				detail: "Introduced by Truman's colleague.",
+				type: "note",
+			},
+		],
+		notes: ["Looking for a modern class schedule and membership experience."],
+		files: [],
 	},
 	{
 		id: 3,
@@ -51,6 +108,21 @@ export const leads: Lead[] = [
 		status: "Discovery",
 		lastOutreach: "Dec 11, 2026",
 		updatedAt: 6,
+		contactName: "Avery Green",
+		email: "avery@oakivyflorals.com",
+		website: "oakivyflorals.com",
+		location: "Fishers, IN",
+		targetStart: "Mar 2027",
+		outreach: [
+			{
+				date: "Dec 11, 2026",
+				title: "Email sent",
+				detail: "Shared examples of small-business websites.",
+				type: "email",
+			},
+		],
+		notes: ["Would like to improve online ordering for seasonal arrangements."],
+		files: [],
 	},
 	{
 		id: 4,
@@ -62,6 +134,21 @@ export const leads: Lead[] = [
 		status: "Proposal Sent",
 		lastOutreach: "Dec 10, 2026",
 		updatedAt: 5,
+		contactName: "Jordan Lee",
+		email: "jordan@pixelprint.co",
+		website: "pixelprint.co",
+		location: "Indianapolis, IN",
+		targetStart: "Jan 2027",
+		outreach: [
+			{
+				date: "Dec 10, 2026",
+				title: "Proposal sent",
+				detail: "Sent project scope and estimated timeline.",
+				type: "email",
+			},
+		],
+		notes: ["Referred by Leigh. Proposal includes a product gallery."],
+		files: ["Pixel Print proposal.pdf"],
 	},
 	{
 		id: 5,
@@ -72,6 +159,21 @@ export const leads: Lead[] = [
 		status: "Negotiating",
 		lastOutreach: "Dec 9, 2026",
 		updatedAt: 4,
+		contactName: "Sam Carter",
+		email: "sam@northstarbakery.com",
+		website: "northstarbakery.com",
+		location: "Noblesville, IN",
+		targetStart: "Apr 2027",
+		outreach: [
+			{
+				date: "Dec 9, 2026",
+				title: "Email received",
+				detail: "Discussed options for online ordering.",
+				type: "email",
+			},
+		],
+		notes: ["Confirm online ordering requirements and menu update workflow."],
+		files: [],
 	},
 	{
 		id: 6,
@@ -82,6 +184,21 @@ export const leads: Lead[] = [
 		status: "On Hold",
 		lastOutreach: "Dec 8, 2026",
 		updatedAt: 3,
+		contactName: "Riley Morgan",
+		email: "riley@brightsidedental.com",
+		website: "brightsidedental.com",
+		location: "Westfield, IN",
+		targetStart: "To be determined",
+		outreach: [
+			{
+				date: "Dec 8, 2026",
+				title: "Networking introduction",
+				detail: "Discussed a possible website refresh next quarter.",
+				type: "note",
+			},
+		],
+		notes: ["Follow up when the practice has finalized its next-quarter budget."],
+		files: [],
 	},
 	{
 		id: 7,
@@ -93,6 +210,21 @@ export const leads: Lead[] = [
 		status: "Converted",
 		lastOutreach: "Dec 7, 2026",
 		updatedAt: 2,
+		contactName: "Maya Patel",
+		email: "maya@greenlinelandscaping.com",
+		website: "greenlinelandscaping.com",
+		location: "Indianapolis, IN",
+		targetStart: "Jan 2027",
+		outreach: [
+			{
+				date: "Dec 7, 2026",
+				title: "Project confirmed",
+				detail: "Approved the website redesign proposal.",
+				type: "note",
+			},
+		],
+		notes: ["Converted from a referral. Prepare kickoff materials."],
+		files: ["Greenline project scope.pdf"],
 	},
 	{
 		id: 8,
@@ -103,5 +235,20 @@ export const leads: Lead[] = [
 		status: "Rejected",
 		lastOutreach: "Dec 5, 2026",
 		updatedAt: 1,
+		contactName: "Casey Brooks",
+		email: "casey@coastalrentals.com",
+		website: "coastalrentals.com",
+		location: "Indianapolis, IN",
+		targetStart: "Not planned",
+		outreach: [
+			{
+				date: "Dec 5, 2026",
+				title: "Email sent",
+				detail: "Shared an initial project estimate.",
+				type: "email",
+			},
+		],
+		notes: ["Decided to postpone the website project."],
+		files: [],
 	},
 ];
