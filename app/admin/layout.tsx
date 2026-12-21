@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { adminNavigation } from "@/components/admin/admin-navigation";
-import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
+import { AdminBreadcrumb } from "@/components/admin/AdminBreadcrumb";
 import Image from "next/image";
 import { Suspense } from "react";
-import studioText from "@/public/images/Baby_J_Studios_Text.png";
 import { ClientDataProvider } from "@/components/admin/Clients/ClientDataProvider";
 
 export default function AdminLayout({

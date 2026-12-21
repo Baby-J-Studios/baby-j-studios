@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AdminSectionPage } from "@/components/admin/admin-section-page";
+import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import LeadDetailsView from "@/components/admin/Leads/LeadDetailsView";
 import { leads } from "@/components/admin/Leads/leads-data";
 import { ArrowLeft } from "lucide-react";

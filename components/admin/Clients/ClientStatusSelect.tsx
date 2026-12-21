@@ -6,18 +6,25 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useClientData } from "./ClientDataProvider";
 import ClientStatusBadge from "./ClientStatusBadge";
 import type { ClientStatus } from "./clients-data";
 
 const statuses: ClientStatus[] = ["Active", "Inactive", "On Hold", "Former"];
 
 export default function ClientStatusSelect({
+	clientId,
 	status,
-	onStatusChange,
 }: {
+	clientId: number;
 	status: ClientStatus;
-	onStatusChange: (status: ClientStatus) => void;
 }) {
+	const { updateClientStatus } = useClientData();
+
+	function onStatusChange(nextStatus: ClientStatus) {
+		updateClientStatus(clientId, nextStatus);
+	}
+
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
@@ -31,7 +38,7 @@ export default function ClientStatusSelect({
 					<ClientStatusOption
 						key={option}
 						status={option}
-						onSelectStatus={onStatusChange}
+						onStatusChange={onStatusChange}
 					/>
 				))}
 			</DropdownMenuContent>
@@ -41,17 +48,17 @@ export default function ClientStatusSelect({
 
 function ClientStatusOption({
 	status,
-	onSelectStatus,
+	onStatusChange: selectStatus,
 }: {
 	status: ClientStatus;
-	onSelectStatus: (status: ClientStatus) => void;
+	onStatusChange: (status: ClientStatus) => void;
 }) {
-	function handleSelectStatus() {
-		onSelectStatus(status);
+	function onStatusChange() {
+		selectStatus(status);
 	}
 
 	return (
-		<DropdownMenuItem onClick={handleSelectStatus}>
+		<DropdownMenuItem onClick={onStatusChange}>
 			<ClientStatusBadge status={status} />
 		</DropdownMenuItem>
 	);

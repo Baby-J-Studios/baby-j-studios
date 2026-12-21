@@ -6,7 +6,7 @@ import { initialClients } from "./clients-data";
 
 type ClientDataContextValue = {
 	clients: ClientRecord[];
-	createClient: (details: NewClientDetails) => void;
+	onCreateClient: (details: NewClientDetails) => void;
 	updateClientStatus: (id: number, status: ClientStatus) => void;
 };
 
@@ -15,7 +15,7 @@ const ClientDataContext = createContext<ClientDataContextValue | null>(null);
 export function ClientDataProvider({ children }: { children: ReactNode }) {
 	const [clients, setClients] = useState(initialClients);
 
-	function createClient(details: NewClientDetails) {
+	function onCreateClient(details: NewClientDetails) {
 		setClients((current) => {
 			const id = Math.max(0, ...current.map((client) => client.id)) + 1;
 			const client: ClientRecord = {
@@ -59,7 +59,7 @@ export function ClientDataProvider({ children }: { children: ReactNode }) {
 
 	return (
 		<ClientDataContext.Provider
-			value={{ clients, createClient, updateClientStatus }}
+			value={{ clients, onCreateClient, updateClientStatus }}
 		>
 			{children}
 		</ClientDataContext.Provider>

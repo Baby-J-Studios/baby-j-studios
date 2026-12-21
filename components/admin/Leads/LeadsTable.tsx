@@ -58,6 +58,22 @@ export default function LeadsTable() {
 	const [selectedIds, setSelectedIds] = useState<number[]>([]);
 	const [leads, setLeads] = useState<Lead[]>(initialLeads);
 
+	function onSearchChange(nextSearch: string) {
+		setSearch(nextSearch);
+	}
+
+	function onStatusFilterChange(nextStatus: string) {
+		setStatus(nextStatus);
+	}
+
+	function onSourceChange(nextSource: string) {
+		setSource(nextSource);
+	}
+
+	function onSortChange(nextSort: string) {
+		setSort(nextSort);
+	}
+
 	const filteredLeads = useMemo(() => {
 		const normalizedSearch = search.trim().toLowerCase();
 		const filtered = leads.filter((lead) => {
@@ -90,7 +106,7 @@ export default function LeadsTable() {
 		});
 	}
 
-	function handleLeadSelectionChange(leadId: number, checked: boolean) {
+	function onSelectionChange(leadId: number, checked: boolean) {
 		setSelectedIds((current) =>
 			checked
 				? [...current, leadId]
@@ -98,7 +114,7 @@ export default function LeadsTable() {
 		);
 	}
 
-	function handleLeadStatusChange(leadId: number, status: LeadStatus) {
+	function onStatusChange(leadId: number, status: LeadStatus) {
 		setLeads((current) =>
 			current.map((lead) =>
 				lead.id === leadId ? { ...lead, status } : lead,
@@ -124,10 +140,10 @@ export default function LeadsTable() {
 					status={status}
 					source={source}
 					sort={sort}
-					onSearchChange={setSearch}
-					onStatusChange={setStatus}
-					onSourceChange={setSource}
-					onSortChange={setSort}
+					onSearchChange={onSearchChange}
+					onStatusFilterChange={onStatusFilterChange}
+					onSourceChange={onSourceChange}
+					onSortChange={onSortChange}
 				/>
 				<Table>
 					<TableHeader>
@@ -156,8 +172,8 @@ export default function LeadsTable() {
 								key={lead.id}
 								lead={lead}
 								isSelected={selectedIds.includes(lead.id)}
-								onSelectionChange={handleLeadSelectionChange}
-								onStatusChange={handleLeadStatusChange}
+								onSelectionChange={onSelectionChange}
+								onStatusChange={onStatusChange}
 							/>
 						))}
 						{filteredLeads.length === 0 && (
@@ -181,7 +197,7 @@ function LeadTableRow({
 	lead,
 	isSelected,
 	onSelectionChange,
-	onStatusChange,
+	onStatusChange: updateLeadStatus,
 }: {
 	lead: Lead;
 	isSelected: boolean;
@@ -192,8 +208,8 @@ function LeadTableRow({
 		onSelectionChange(lead.id, Boolean(checkedValue));
 	}
 
-	function handleStatusChange(status: LeadStatus) {
-		onStatusChange(lead.id, status);
+	function onStatusChange(status: LeadStatus) {
+		updateLeadStatus(lead.id, status);
 	}
 
 	return (
@@ -222,7 +238,7 @@ function LeadTableRow({
 			<TableCell>
 				<LeadStatusSelect
 					status={lead.status}
-					onStatusChange={handleStatusChange}
+					onStatusChange={onStatusChange}
 				/>
 			</TableCell>
 			<TableCell>{lead.lastOutreach}</TableCell>

@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import Link from "next/link";
 import {
 	Table,
 	TableBody,
@@ -12,14 +10,13 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import ClientsToolbar from "./ClientsToolbar";
-import ClientStatusSelect from "./ClientStatusSelect";
-import ClientExpandedDetails from "./ClientExpandedDetails";
+import ClientTableRow from "./ClientTableRow";
 import NewClientDialog from "./NewClientDialog";
 import type { ClientRecord, ClientStatus } from "./clients-data";
 import { useClientData } from "./ClientDataProvider";
 
 export default function ClientsTable() {
-	const { clients, createClient, updateClientStatus } = useClientData();
+	const { clients, onCreateClient } = useClientData();
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState<ClientStatus | "All">("All");
 	const [sort, setSort] = useState("name");
@@ -48,27 +45,32 @@ export default function ClientsTable() {
 		});
 	}, [clients, search, sort, status]);
 
-	function handleToggleExpanded(clientId: number) {
+	function onSearchChange(nextSearch: string) {
+		setSearch(nextSearch);
+	}
+
+	function onStatusChange(nextStatus: ClientStatus | "All") {
+		setStatus(nextStatus);
+	}
+
+	function onSortChange(nextSort: string) {
+		setSort(nextSort);
+	}
+
+	function onNewClient() {
+		setNewClientOpen(true);
+	}
+
+	function onOpenChange(open: boolean) {
+		setNewClientOpen(open);
+	}
+
+	function onToggleExpanded(clientId: number) {
 		setExpandedIds((current) =>
 			current.includes(clientId)
 				? current.filter((expandedId) => expandedId !== clientId)
 				: [...current, clientId],
 		);
-	}
-
-	function handleOpenNewClientDialog() {
-		setNewClientOpen(true);
-	}
-
-	function handleUpdateClientStatus(
-		clientId: number,
-		nextStatus: ClientStatus,
-	) {
-		updateClientStatus(clientId, nextStatus);
-	}
-
-	function handleNewClientDialogOpenChange(open: boolean) {
-		setNewClientOpen(open);
 	}
 
 	return (
@@ -77,10 +79,10 @@ export default function ClientsTable() {
 				search={search}
 				status={status}
 				sort={sort}
-				onSearchChange={setSearch}
-				onStatusChange={setStatus}
-				onSortChange={setSort}
-				onNewClient={handleOpenNewClientDialog}
+				onSearchChange={onSearchChange}
+				onStatusChange={onStatusChange}
+				onSortChange={onSortChange}
+				onNewClient={onNewClient}
 			/>
 			<Table>
 				<TableHeader>
@@ -95,14 +97,15 @@ export default function ClientsTable() {
 				<TableBody>
 					{filteredClients.map((client) => {
 						const isExpanded = expandedIds.includes(client.id);
+						const activeProjectCount = countActiveProjects(client);
 
 						return (
 							<ClientTableRow
 								key={client.id}
 								client={client}
 								isExpanded={isExpanded}
-								onToggleExpanded={handleToggleExpanded}
-								onStatusChange={handleUpdateClientStatus}
+								activeProjectCount={activeProjectCount}
+								onToggleExpanded={onToggleExpanded}
 							/>
 						);
 					})}
@@ -120,76 +123,10 @@ export default function ClientsTable() {
 			</Table>
 			<NewClientDialog
 				open={newClientOpen}
-				onOpenChange={handleNewClientDialogOpenChange}
-				onCreateClient={createClient}
+				onOpenChange={onOpenChange}
+				onCreateClient={onCreateClient}
 			/>
 		</div>
-	);
-}
-
-function ClientTableRow({
-	client,
-	isExpanded,
-	onToggleExpanded,
-	onStatusChange,
-}: {
-	client: ClientRecord;
-	isExpanded: boolean;
-	onToggleExpanded: (id: number) => void;
-	onStatusChange: (id: number, status: ClientStatus) => void;
-}) {
-	function handleToggleExpanded() {
-		onToggleExpanded(client.id);
-	}
-
-	function handleStatusChange(status: ClientStatus) {
-		onStatusChange(client.id, status);
-	}
-
-	return (
-		<>
-			<TableRow data-state={isExpanded ? "selected" : undefined}>
-				<TableCell>
-					<div className="flex items-center gap-2">
-						<button
-							type="button"
-							className="rounded text-muted-foreground hover:text-foreground"
-							aria-label={`${isExpanded ? "Collapse" : "Expand"} ${client.name} details`}
-							aria-expanded={isExpanded}
-							onClick={handleToggleExpanded}
-						>
-							{isExpanded ? (
-								<ChevronDown className="size-4" aria-hidden="true" />
-							) : (
-								<ChevronRight className="size-4" aria-hidden="true" />
-							)}
-						</button>
-						<Link
-							href={`/admin/clients/${client.id}`}
-							className="font-medium underline-offset-4 hover:underline"
-						>
-							{client.name}
-						</Link>
-					</div>
-				</TableCell>
-				<TableCell>{client.contactName}</TableCell>
-				<TableCell>{countActiveProjects(client)}</TableCell>
-				<TableCell>${client.totalValue.toLocaleString()}</TableCell>
-				<TableCell>
-					<ClientStatusSelect
-						status={client.status}
-						onStatusChange={handleStatusChange}
-					/>
-				</TableCell>
-			</TableRow>
-			{isExpanded && (
-				<TableRow>
-					<TableCell colSpan={5} className="p-0 whitespace-normal">
-						<ClientExpandedDetails client={client} />
-					</TableCell>
-				</TableRow>
-			)}
-		</>
 	);
 }
 

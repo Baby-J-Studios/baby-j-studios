@@ -14,7 +14,7 @@ type LeadsToolbarProps = {
 	source: string;
 	sort: string;
 	onSearchChange: (value: string) => void;
-	onStatusChange: (value: string) => void;
+	onStatusFilterChange: (value: string) => void;
 	onSourceChange: (value: string) => void;
 	onSortChange: (value: string) => void;
 };
@@ -25,7 +25,7 @@ export default function LeadsToolbar({
 	source,
 	sort,
 	onSearchChange,
-	onStatusChange,
+	onStatusFilterChange,
 	onSourceChange,
 	onSortChange,
 }: LeadsToolbarProps) {
@@ -34,7 +34,7 @@ export default function LeadsToolbar({
 	}
 
 	function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
-		onStatusChange(event.target.value);
+		onStatusFilterChange(event.target.value);
 	}
 
 	function handleSourceChange(event: ChangeEvent<HTMLSelectElement>) {

@@ -1,5 +1,5 @@
 "use client";
-import RevenuePrev from "@/components/admin/Overview/revenuePrev";
+import RevenuePrev from "@/components/admin/Overview/RevenuePrev";
 import { Button } from "@/components/ui/button"
 import {
 	DropdownMenu,
@@ -10,11 +10,11 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
-import Revenue from "@/components/admin/Overview/revenue";
-import ActiveProjects from "@/components/admin/Overview/activeProjects";
-import OutstandingInvoices from "@/components/admin/Overview/outstandingInvoices";
-import FollowUpsDue from "@/components/admin/Overview/followUpsDue";
-import UpcomingFollowUps from "@/components/admin/Overview/upcomingFollowUps";
+import Revenue from "@/components/admin/Overview/Revenue";
+import ActiveProjects from "@/components/admin/Overview/ActiveProjects";
+import OutstandingInvoices from "@/components/admin/Overview/OutstandingInvoices";
+import FollowUpsDue from "@/components/admin/Overview/FollowUpsDue";
+import UpcomingFollowUps from "@/components/admin/Overview/UpcomingFollowUps";
 
 export default function AdminDashboardPage() {
 	const [selectedTimeframe, setSelectedTimeframe] = useState("This Month");

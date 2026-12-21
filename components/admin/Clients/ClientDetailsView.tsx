@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AdminSectionPage } from "@/components/admin/admin-section-page";
+import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import { useClientData } from "./ClientDataProvider";
 import ClientDetailHeader from "./Details/ClientDetailHeader";
 import ClientDetailTabContent from "./Details/ClientDetailTabContent";
@@ -19,7 +19,7 @@ export default function ClientDetailsView({
 	const client = clients.find((item) => item.id.toString() === clientId);
 	const [activeTab, setActiveTab] = useState<ClientTab>("Overview");
 
-	function handleTabChange(tab: ClientTab) {
+	function onTabChange(tab: ClientTab) {
 		setActiveTab(tab);
 	}
 
@@ -41,12 +41,12 @@ export default function ClientDetailsView({
 
 	return (
 		<div className="mx-auto w-full max-w-6xl">
-			<ClientDetailHeader client={client} onTabChange={handleTabChange} />
+			<ClientDetailHeader client={client} onTabChange={onTabChange} />
 			<ClientDetailTabs
 				activeTab={activeTab}
 				projectCount={client.projects.length}
 				noteCount={client.notes.length}
-				onTabChange={handleTabChange}
+				onTabChange={onTabChange}
 			/>
 			<ClientDetailTabContent activeTab={activeTab} client={client} />
 		</div>

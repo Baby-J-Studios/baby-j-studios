@@ -1,7 +1,7 @@
 "use client";
 
 
-import BarGraphMoney from "@/components/utils/barGraphMoney";
+import BarGraphMoney from "@/components/utils/BarGraphMoney";
 import { Card, CardTitle } from "@/components/ui/card";
 import type { ChartConfig } from "@/components/ui/chart";
 

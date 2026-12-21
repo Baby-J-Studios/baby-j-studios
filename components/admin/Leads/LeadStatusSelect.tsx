@@ -40,7 +40,7 @@ export default function LeadStatusSelect({
 					<LeadStatusOption
 						key={option}
 						status={option}
-						onSelectStatus={onStatusChange}
+						onStatusChange={onStatusChange}
 					/>
 				))}
 			</DropdownMenuContent>
@@ -50,17 +50,17 @@ export default function LeadStatusSelect({
 
 function LeadStatusOption({
 	status,
-	onSelectStatus,
+	onStatusChange: selectStatus,
 }: {
 	status: LeadStatus;
-	onSelectStatus: (status: LeadStatus) => void;
+	onStatusChange: (status: LeadStatus) => void;
 }) {
-	function handleSelectStatus() {
-		onSelectStatus(status);
+	function onStatusChange() {
+		selectStatus(status);
 	}
 
 	return (
-		<DropdownMenuItem onClick={handleSelectStatus}>
+		<DropdownMenuItem onClick={onStatusChange}>
 			<LeadStatusBadge status={status} />
 		</DropdownMenuItem>
 	);

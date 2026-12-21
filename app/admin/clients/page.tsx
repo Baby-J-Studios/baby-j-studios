@@ -1,4 +1,4 @@
-import { AdminSectionPage } from "@/components/admin/admin-section-page";
+import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import ClientsTable from "@/components/admin/Clients/ClientsTable";
 
 export default function ClientsPage() {
