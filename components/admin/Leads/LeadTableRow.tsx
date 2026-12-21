@@ -46,7 +46,7 @@ export default function LeadTableRow({
 			</TableCell>
 			<TableCell>
 				<DropdownMenu>
-					<DropdownMenuTrigger asChild>
+					<DropdownMenuTrigger>
 						<Button
 							variant="ghost"
 							size="icon-sm"
