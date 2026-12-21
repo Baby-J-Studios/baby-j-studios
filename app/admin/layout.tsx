@@ -63,7 +63,9 @@ export default function AdminLayout({
 							Baby J Studios
 						</span>
 				</div>		
-				{children}
+				<main className="mt-4">
+					{children}
+				</main>
 			</div>
 		</div>
 	);
