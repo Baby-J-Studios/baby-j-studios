@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import {
 	Table,
 	TableBody,
@@ -11,18 +12,14 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import ClientsToolbar from "./ClientsToolbar";
-import ClientStatusBadge from "./ClientStatusBadge";
+import ClientStatusSelect from "./ClientStatusSelect";
 import ClientExpandedDetails from "./ClientExpandedDetails";
 import NewClientDialog from "./NewClientDialog";
-import {
-	initialClients,
-	type ClientRecord,
-	type ClientStatus,
-	type NewClientDetails,
-} from "./clients-data";
+import type { ClientRecord, ClientStatus } from "./clients-data";
+import { useClientData } from "./ClientDataProvider";
 
 export default function ClientsTable() {
-	const [clients, setClients] = useState(initialClients);
+	const { clients, addClient, updateClientStatus } = useClientData();
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState<ClientStatus | "All">("All");
 	const [sort, setSort] = useState("name");
@@ -59,25 +56,6 @@ export default function ClientsTable() {
 		);
 	}
 
-	function addClient(details: NewClientDetails) {
-		setClients((current) => {
-			const id = Math.max(0, ...current.map((client) => client.id)) + 1;
-			const client: ClientRecord = {
-				...details,
-				id,
-				location: "Location not provided",
-				totalValue: 0,
-				status: "Active",
-				projects: [],
-				latestNote: "New client record.",
-			};
-			return [client, ...current];
-		});
-		setStatus("All");
-		setSearch("");
-		setSort("name");
-	}
-
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 			<ClientsToolbar
@@ -109,6 +87,9 @@ export default function ClientsTable() {
 								client={client}
 								isExpanded={isExpanded}
 								onToggle={() => toggleExpanded(client.id)}
+								onStatusChange={(nextStatus) =>
+									updateClientStatus(client.id, nextStatus)
+								}
 							/>
 						);
 					})}
@@ -137,34 +118,47 @@ function ClientRows({
 	client,
 	isExpanded,
 	onToggle,
+	onStatusChange,
 }: {
 	client: ClientRecord;
 	isExpanded: boolean;
 	onToggle: () => void;
+	onStatusChange: (status: ClientStatus) => void;
 }) {
 	return (
 		<>
 			<TableRow data-state={isExpanded ? "selected" : undefined}>
 				<TableCell>
-					<button
-						type="button"
-						className="flex items-center gap-2 font-medium hover:underline"
-						aria-expanded={isExpanded}
-						onClick={onToggle}
-					>
-						{isExpanded ? (
-							<ChevronDown className="size-4" aria-hidden="true" />
-						) : (
-							<ChevronRight className="size-4" aria-hidden="true" />
-						)}
-						{client.name}
-					</button>
+					<div className="flex items-center gap-2">
+						<button
+							type="button"
+							className="rounded text-muted-foreground hover:text-foreground"
+							aria-label={`${isExpanded ? "Collapse" : "Expand"} ${client.name} details`}
+							aria-expanded={isExpanded}
+							onClick={onToggle}
+						>
+							{isExpanded ? (
+								<ChevronDown className="size-4" aria-hidden="true" />
+							) : (
+								<ChevronRight className="size-4" aria-hidden="true" />
+							)}
+						</button>
+						<Link
+							href={`/admin/clients/${client.id}`}
+							className="font-medium underline-offset-4 hover:underline"
+						>
+							{client.name}
+						</Link>
+					</div>
 				</TableCell>
 				<TableCell>{client.contactName}</TableCell>
 				<TableCell>{countActiveProjects(client)}</TableCell>
 				<TableCell>${client.totalValue.toLocaleString()}</TableCell>
 				<TableCell>
-					<ClientStatusBadge status={client.status} />
+					<ClientStatusSelect
+						status={client.status}
+						onStatusChange={onStatusChange}
+					/>
 				</TableCell>
 			</TableRow>
 			{isExpanded && (

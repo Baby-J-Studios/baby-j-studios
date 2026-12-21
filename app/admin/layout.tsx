@@ -4,6 +4,7 @@ import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 import Image from "next/image";
 import { Suspense } from "react";
 import studioText from "@/public/images/Baby_J_Studios_Text.png";
+import { ClientDataProvider } from "@/components/admin/Clients/ClientDataProvider";
 
 export default function AdminLayout({
 	children,
@@ -64,7 +65,7 @@ export default function AdminLayout({
 						</span>
 				</div>		
 				<main className="mt-4">
-					{children}
+					<ClientDataProvider>{children}</ClientDataProvider>
 				</main>
 			</div>
 		</div>
