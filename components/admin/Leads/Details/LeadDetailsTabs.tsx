@@ -19,49 +19,33 @@ export default function LeadDetailsTabs({
 			role="tablist"
 			aria-label="Lead details sections"
 		>
-			{tabs.map((tab) => (
-				<LeadDetailsTabButton
-					key={tab}
-					tab={tab}
-					isActive={activeTab === tab}
-					label={tab === "Outreach" ? `${tab} (${outreachCount})` : tab}
-					onTabChange={onTabChange}
-				/>
-			))}
+			{tabs.map(function renderTabButton(tab) {
+				const isActive = activeTab === tab;
+				const label = tab === "Outreach" ? `${tab} (${outreachCount})` : tab;
+
+				function handleTabClick() {
+					onTabChange(tab);
+				}
+
+				return (
+					<button
+						key={tab}
+						type="button"
+						role="tab"
+						id={`lead-tab-${tab.toLowerCase()}`}
+						aria-controls="lead-tab-panel"
+						aria-selected={isActive}
+						className={`shrink-0 border-b-2 px-4 py-2 text-sm font-medium ${
+							isActive
+								? "border-primary text-foreground"
+								: "border-transparent text-muted-foreground hover:text-foreground"
+						}`}
+						onClick={handleTabClick}
+					>
+						{label}
+					</button>
+				);
+			})}
 		</div>
-	);
-}
-
-function LeadDetailsTabButton({
-	tab,
-	isActive,
-	label,
-	onTabChange,
-}: {
-	tab: LeadTab;
-	isActive: boolean;
-	label: string;
-	onTabChange: (tab: LeadTab) => void;
-}) {
-	function handleTabClick() {
-		onTabChange(tab);
-	}
-
-	return (
-		<button
-			type="button"
-			role="tab"
-			id={`lead-tab-${tab.toLowerCase()}`}
-			aria-controls="lead-tab-panel"
-			aria-selected={isActive}
-			className={`shrink-0 border-b-2 px-4 py-2 text-sm font-medium ${
-				isActive
-					? "border-primary text-foreground"
-					: "border-transparent text-muted-foreground hover:text-foreground"
-			}`}
-			onClick={handleTabClick}
-		>
-			{label}
-		</button>
 	);
 }

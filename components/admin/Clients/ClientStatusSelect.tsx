@@ -34,32 +34,18 @@ export default function ClientStatusSelect({
 				<ClientStatusBadge status={status} />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start">
-				{statuses.map((option) => (
-					<ClientStatusOption
-						key={option}
-						status={option}
-						onStatusChange={onStatusChange}
-					/>
-				))}
+				{statuses.map(function renderStatusOption(option) {
+					function handleSelectStatus() {
+						onStatusChange(option);
+					}
+
+					return (
+						<DropdownMenuItem key={option} onClick={handleSelectStatus}>
+							<ClientStatusBadge status={option} />
+						</DropdownMenuItem>
+					);
+				})}
 			</DropdownMenuContent>
 		</DropdownMenu>
-	);
-}
-
-function ClientStatusOption({
-	status,
-	onStatusChange: selectStatus,
-}: {
-	status: ClientStatus;
-	onStatusChange: (status: ClientStatus) => void;
-}) {
-	function onStatusChange() {
-		selectStatus(status);
-	}
-
-	return (
-		<DropdownMenuItem onClick={onStatusChange}>
-			<ClientStatusBadge status={status} />
-		</DropdownMenuItem>
 	);
 }

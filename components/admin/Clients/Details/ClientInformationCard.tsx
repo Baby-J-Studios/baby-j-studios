@@ -14,34 +14,46 @@ export default function ClientInformationCard({
 				<span className="text-sm text-muted-foreground">{client.service}</span>
 			</div>
 			<dl className="divide-y px-4">
-				<InfoRow label="Primary Contact">
+				{renderInfoRow(
+					"Primary Contact",
 					<span className="inline-flex items-center gap-2">
-						<UserRound className="size-4 text-muted-foreground" aria-hidden="true" />
+						<UserRound
+							className="size-4 text-muted-foreground"
+							aria-hidden="true"
+						/>
 						{client.contactName}
-					</span>
-				</InfoRow>
-				<InfoRow label="Email">
+					</span>,
+				)}
+				{renderInfoRow(
+					"Email",
 					<a
 						href={`mailto:${client.email}`}
 						className="inline-flex items-center gap-2 break-all hover:underline"
 					>
-						<Mail className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+						<Mail
+							className="size-4 shrink-0 text-muted-foreground"
+							aria-hidden="true"
+						/>
 						{client.email}
-					</a>
-				</InfoRow>
-				<InfoRow label="Location">
+					</a>,
+				)}
+				{renderInfoRow(
+					"Location",
 					<span className="inline-flex items-center gap-2">
-						<MapPin className="size-4 text-muted-foreground" aria-hidden="true" />
+						<MapPin
+							className="size-4 text-muted-foreground"
+							aria-hidden="true"
+						/>
 						{client.location}
-					</span>
-				</InfoRow>
-				<InfoRow label="Client Since">{client.clientSince}</InfoRow>
+					</span>,
+				)}
+				{renderInfoRow("Client Since", client.clientSince)}
 			</dl>
 		</section>
 	);
 }
 
-function InfoRow({ label, children }: { label: string; children: ReactNode }) {
+function renderInfoRow(label: string, children: ReactNode) {
 	return (
 		<div className="grid gap-1 py-3 sm:grid-cols-[minmax(8rem,0.8fr)_1.2fr] sm:items-center">
 			<dt className="text-sm text-muted-foreground">{label}</dt>

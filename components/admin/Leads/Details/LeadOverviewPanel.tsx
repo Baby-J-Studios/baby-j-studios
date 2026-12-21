@@ -23,31 +23,27 @@ export default function LeadOverviewPanel({
 					</span>
 				</div>
 				<dl className="divide-y px-4">
-					<DetailRow label="Contact" value={lead.contactName} />
-					<DetailRow
-						label="Email"
-						value={
-							<a
-								href={`mailto:${lead.email}`}
-								className="break-all hover:underline"
-							>
-								{lead.email}
-							</a>
-						}
-					/>
-					<DetailRow
-						label="Referral Source"
-						value={
-							lead.sourceDetail
-								? `${lead.sourceDetail} (${lead.source})`
-								: lead.source
-						}
-					/>
-					<DetailRow
-						label="Estimated Value"
-						value={`$${lead.value.toLocaleString()}`}
-					/>
-					<DetailRow label="Target Start" value={lead.targetStart} />
+					{renderDetailRow("Contact", lead.contactName)}
+					{renderDetailRow(
+						"Email",
+						<a
+							href={`mailto:${lead.email}`}
+							className="break-all hover:underline"
+						>
+							{lead.email}
+						</a>,
+					)}
+					{renderDetailRow(
+						"Referral Source",
+						lead.sourceDetail
+							? `${lead.sourceDetail} (${lead.source})`
+							: lead.source,
+					)}
+					{renderDetailRow(
+						"Estimated Value",
+						`$${lead.value.toLocaleString()}`,
+					)}
+					{renderDetailRow("Target Start", lead.targetStart)}
 				</dl>
 			</section>
 			<LeadOutreachTimeline
@@ -58,13 +54,7 @@ export default function LeadOverviewPanel({
 	);
 }
 
-function DetailRow({
-	label,
-	value,
-}: {
-	label: string;
-	value: ReactNode;
-}) {
+function renderDetailRow(label: string, value: ReactNode) {
 	return (
 		<div className="grid gap-1 py-3 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:items-center">
 			<dt className="text-sm text-muted-foreground">{label}</dt>

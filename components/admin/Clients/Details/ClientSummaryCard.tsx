@@ -12,16 +12,16 @@ export default function ClientSummaryCard({
 		<section className="rounded-xl border bg-card">
 			<h2 className="border-b p-4 font-semibold">Client Summary</h2>
 			<dl className="divide-y px-4">
-				<SummaryRow label="Total Projects" value={totalProjects.toString()} />
-				<SummaryRow
-					label="Lifetime Value"
-					value={`$${client.totalValue.toLocaleString()}`}
-				/>
-				<SummaryRow
-					label="Outstanding Balance"
-					value={`$${client.outstandingBalance.toLocaleString()}`}
-				/>
-				<SummaryRow label="Last Activity" value={client.lastActivity} />
+				{renderSummaryRow("Total Projects", totalProjects.toString())}
+				{renderSummaryRow(
+					"Lifetime Value",
+					`$${client.totalValue.toLocaleString()}`,
+				)}
+				{renderSummaryRow(
+					"Outstanding Balance",
+					`$${client.outstandingBalance.toLocaleString()}`,
+				)}
+				{renderSummaryRow("Last Activity", client.lastActivity)}
 			</dl>
 			<div className="border-t p-4">
 				<div className="flex items-center justify-between gap-3">
@@ -45,7 +45,7 @@ export default function ClientSummaryCard({
 	);
 }
 
-function SummaryRow({ label, value }: { label: string; value: string }) {
+function renderSummaryRow(label: string, value: string) {
 	return (
 		<div className="flex items-center justify-between gap-3 py-3 text-sm">
 			<dt className="text-muted-foreground">{label}</dt>
