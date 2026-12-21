@@ -1,10 +1,10 @@
-import type { ClientRecord } from "../clients-data";
+import type { ClientInvoice } from "../clients-data";
 
-export default function ClientInvoicesPanel({ client }: { client: ClientRecord }) {
+export default function ClientInvoicesPanel({ invoices }: { invoices: ClientInvoice[] }) {
 	return (
 		<section className="rounded-xl border bg-card p-4">
 			<h2 className="font-semibold">Invoices</h2>
-			{client.invoices.length > 0 ? (
+			{invoices.length > 0 ? (
 				<div className="mt-4 overflow-x-auto">
 					<table className="w-full text-left text-sm">
 						<thead className="text-muted-foreground">
@@ -17,7 +17,7 @@ export default function ClientInvoicesPanel({ client }: { client: ClientRecord }
 							</tr>
 						</thead>
 						<tbody className="divide-y">
-							{client.invoices.map((invoice) => (
+							{invoices.map((invoice) => (
 								<tr key={invoice.number}>
 									<td className="py-3 pr-4 font-medium">{invoice.number}</td>
 									<td className="py-3 pr-4">{invoice.title}</td>

@@ -1,17 +1,17 @@
 import { Mail } from "lucide-react";
-import type { ClientRecord } from "../clients-data";
+import type { ClientContact } from "../clients-data";
 
 export default function ClientContactsPanel({
-	client,
+	contacts,
 }: {
-	client: ClientRecord;
+	contacts: ClientContact[];
 }) {
 	return (
 		<section className="rounded-xl border bg-card p-4">
 			<h2 className="font-semibold">Contacts</h2>
-			{client.contacts.length > 0 ? (
+			{contacts.length > 0 ? (
 				<ul className="mt-4 grid gap-3 sm:grid-cols-2">
-					{client.contacts.map((contact) => (
+					{contacts.map((contact) => (
 						<li key={contact.email} className="rounded-lg border p-4">
 							<p className="font-medium">{contact.name}</p>
 							<p className="mt-1 text-sm text-muted-foreground">{contact.role}</p>

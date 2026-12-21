@@ -1,16 +1,16 @@
-import type { ClientRecord } from "../clients-data";
+import type { ClientProject } from "../clients-data";
 
 export default function ClientProjectsPanel({
-	client,
+	projects,
 }: {
-	client: ClientRecord;
+	projects: ClientProject[];
 }) {
 	return (
 		<section className="rounded-xl border bg-card p-4">
 			<h2 className="font-semibold">Projects</h2>
-			{client.projects.length > 0 ? (
+			{projects.length > 0 ? (
 				<ul className="mt-4 divide-y">
-					{client.projects.map((project) => (
+					{projects.map((project) => (
 						<li
 							key={project.name}
 							className="flex flex-wrap items-center justify-between gap-3 py-3"

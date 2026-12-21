@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
 import { Mail, MapPin, UserRound } from "lucide-react";
-import type { ClientRecord } from "../clients-data";
 
 export default function ClientInformationCard({
-	client,
+	service,
+	contactName,
+	email,
+	location,
+	clientSince,
 }: {
-	client: ClientRecord;
+	service: string;
+	contactName: string;
+	email: string;
+	location: string;
+	clientSince: string;
 }) {
 	return (
 		<section className="rounded-xl border bg-card">
 			<div className="flex items-center justify-between border-b p-4">
 				<h2 className="font-semibold">Client Information</h2>
-				<span className="text-sm text-muted-foreground">{client.service}</span>
+				<span className="text-sm text-muted-foreground">{service}</span>
 			</div>
 			<dl className="divide-y px-4">
 				{renderInfoRow(
@@ -21,20 +28,20 @@ export default function ClientInformationCard({
 							className="size-4 text-muted-foreground"
 							aria-hidden="true"
 						/>
-						{client.contactName}
+						{contactName}
 					</span>,
 				)}
 				{renderInfoRow(
 					"Email",
 					<a
-						href={`mailto:${client.email}`}
+						href={`mailto:${email}`}
 						className="inline-flex items-center gap-2 break-all hover:underline"
 					>
 						<Mail
 							className="size-4 shrink-0 text-muted-foreground"
 							aria-hidden="true"
 						/>
-						{client.email}
+						{email}
 					</a>,
 				)}
 				{renderInfoRow(
@@ -44,10 +51,10 @@ export default function ClientInformationCard({
 							className="size-4 text-muted-foreground"
 							aria-hidden="true"
 						/>
-						{client.location}
+						{location}
 					</span>,
 				)}
-				{renderInfoRow("Client Since", client.clientSince)}
+				{renderInfoRow("Client Since", clientSince)}
 			</dl>
 		</section>
 	);
