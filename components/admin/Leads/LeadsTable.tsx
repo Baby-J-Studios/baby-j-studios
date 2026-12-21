@@ -1,3 +1,5 @@
+'use client';
+import { useState } from "react";
 import {
 	Table,
 	TableBody,
@@ -25,6 +27,7 @@ const statusCards: { status: LeadStatus; count: number; dotColor: string }[] = [
 const possibleStatuses: LeadStatus[] = statusCards.map((card) => card.status);
 
 export default function LeadsTable() {
+	
 	return (
 		<>
 			<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 2xl:grid-cols-8">
@@ -61,7 +64,18 @@ export default function LeadsTable() {
 					</TableHeader>
 					<TableBody>
 						{leads.map((lead) => (
-							<LeadTableRow key={lead.id} lead={lead} possibleStatuses={possibleStatuses} />
+							<LeadTableRow
+								key={lead.id}
+								id={lead.id}
+								name={lead.name}
+								businessType={lead.businessType}
+								value={lead.value}
+								source={lead.source}
+								sourceDetail={lead.sourceDetail}
+								status={lead.status}
+								lastOutreach={lead.lastOutreach}
+								possibleStatuses={possibleStatuses}
+							/>
 						))}
 					</TableBody>
 				</Table>

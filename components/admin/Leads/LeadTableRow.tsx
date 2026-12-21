@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import Link from "next/link";
 import { Ellipsis } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -16,33 +18,49 @@ import LeadStatusBadge from "./LeadStatusBadge";
 import type { Lead, LeadStatus } from "./leads-data";
 
 export default function LeadTableRow({
-	lead,
+	id,
+	name,
+	businessType,
+	value,
+	source,
+	sourceDetail,
+	status,
+	lastOutreach,
 	possibleStatuses,
 }: {
-	lead: Lead;
+	id: number;
+	name: string;
+	businessType: string;
+	value: number;
+	source: Lead["source"];
+	sourceDetail?: string;
+	status: LeadStatus;
+	lastOutreach: string;
 	possibleStatuses: LeadStatus[];
 }) {
+	const [newStatus,setStatus] = useState<LeadStatus>(status);
+	
 	return (
 		<TableRow>
 			<TableCell>
 				<Checkbox
-					aria-label={`Select ${lead.name}`}
+					aria-label={`Select ${name}`}
 					checked={false}
 				/>
 			</TableCell>
 			<TableCell className="font-medium">
 				<Link
-					href={`/admin/leads/${lead.id}`}
+					href={`/admin/leads/${id}`}
 					className="underline-offset-4 hover:underline"
 				>
-					{lead.name}
+					{name}
 				</Link>
 			</TableCell>
-			<TableCell>{lead.businessType}</TableCell>
-			<TableCell>${lead.value.toLocaleString()}</TableCell>
+			<TableCell>{businessType}</TableCell>
+			<TableCell>${value.toLocaleString()}</TableCell>
 			<TableCell>
-				{lead.source}
-				{lead.sourceDetail ? ` (${lead.sourceDetail})` : ""}
+				{source}
+				{sourceDetail ? ` (${sourceDetail})` : ""}
 			</TableCell>
 			<TableCell>
 				<DropdownMenu>
@@ -50,26 +68,26 @@ export default function LeadTableRow({
 						<Button
 							variant="ghost"
 							size="icon-sm"
-							aria-label={`Lead status: ${lead.status}`}
+							aria-label={`Lead status: ${status}`}
 						>
-							<LeadStatusBadge status={lead.status} />
+							<LeadStatusBadge status={newStatus} />
 						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent>
-						{possibleStatuses.map((status) => (
-							<DropdownMenuItem key={status}>
-								<LeadStatusBadge status={status} />
+						{possibleStatuses.map((possibleStatus) => (
+							<DropdownMenuItem key={possibleStatus} onClick={() => setStatus(possibleStatus)}>
+								<LeadStatusBadge status={possibleStatus} />
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>
 				</DropdownMenu>
 			</TableCell>
-			<TableCell>{lead.lastOutreach}</TableCell>
+			<TableCell>{lastOutreach}</TableCell>
 			<TableCell>
 				<Button
 					variant="ghost"
 					size="icon-sm"
-					aria-label={`Actions for ${lead.name}`}
+					aria-label={`Actions for ${name}`}
 				>
 					<Ellipsis />
 				</Button>
