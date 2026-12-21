@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
 	Table,
 	TableBody,
@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import LeadsToolbar from "./LeadsToolbar";
 import LeadTableRow from "./LeadTableRow";
 import LeadsCards from "./LeadsCards";
-import { leads, type LeadStatus } from "./leads-data";
+import { leads, type LeadStatus, type Lead } from "./leads-data";
 
 const statusCards: { status: LeadStatus; count: number; dotColor: string }[] = [
 	{ status: "Interested", count: 1, dotColor: "#10b981" },
@@ -27,6 +27,50 @@ const statusCards: { status: LeadStatus; count: number; dotColor: string }[] = [
 const possibleStatuses: LeadStatus[] = statusCards.map((card) => card.status);
 
 export default function LeadsTable() {
+	const [search, setSearch] = useState("");
+	const [status, setStatus] = useState<LeadStatus | "All">("All");
+	const [source, setSource] = useState<Lead["source"] | "All">("All");
+	const [sort, setSort] = useState("updated");
+
+	const filteredLeads = useMemo(() => {
+		const normalizedSearch = search.trim().toLowerCase();
+		let matchingLeads: Lead[];
+
+		if (normalizedSearch) {
+			matchingLeads = leads.filter((lead) =>
+				lead.name.toLowerCase().includes(normalizedSearch) ||
+				lead.businessType.toLowerCase().includes(normalizedSearch),
+			);
+		} else {
+			matchingLeads = leads.filter((lead) => {
+				const matchesStatus = status === "All" || lead.status === status;
+				const matchesSource = source === "All" || lead.source === source;
+				return matchesStatus && matchesSource;
+			});
+		}
+
+		return [...matchingLeads].sort((first, second) => {
+			if (sort === "value-desc") return second.value - first.value;
+			if (sort === "name") return first.name.localeCompare(second.name);
+			return Date.parse(second.lastOutreach) - Date.parse(first.lastOutreach);
+		});
+	}, [leads, search, status, source, sort]);
+
+	function onSearchChange(nextSearch: string) {
+		setSearch(nextSearch);
+	}
+
+	function onStatusChange(nextStatus: LeadStatus | "All") {
+		setStatus(nextStatus);
+	}
+
+	function onSourceChange(nextSource: Lead["source"] | "All") {
+		setSource(nextSource);
+	}
+
+	function onSortChange(nextSort: string) {
+		setSort(nextSort);
+	}
 	
 	return (
 		<>
@@ -41,7 +85,16 @@ export default function LeadsTable() {
 				))}
 			</div>
 			<div className="mt-6 overflow-hidden rounded-xl border bg-card shadow-sm">
-				<LeadsToolbar />
+				<LeadsToolbar
+					search={search}
+					status={status}
+					source={source}
+					sort={sort}
+					onSearchChange={onSearchChange}
+					onStatusChange={onStatusChange}
+					onSourceChange={onSourceChange}
+					onSortChange={onSortChange}
+				/>
 				<Table>
 					<TableHeader>
 						<TableRow>
@@ -63,7 +116,7 @@ export default function LeadsTable() {
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{leads.map((lead) => (
+						{filteredLeads.map((lead) => (
 							<LeadTableRow
 								key={lead.id}
 								id={lead.id}
