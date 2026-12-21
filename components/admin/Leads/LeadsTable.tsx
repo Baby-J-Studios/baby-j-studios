@@ -9,9 +9,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import LeadsToolbar from "./LeadsToolbar";
 import LeadTableRow from "./LeadTableRow";
 import LeadsCards from "./LeadsCards";
-import { leads } from "./leads-data";
+import { leads, type LeadStatus } from "./leads-data";
 
-const statusCards = [
+const statusCards: { status: LeadStatus; count: number; dotColor: string }[] = [
 	{ status: "Interested", count: 1, dotColor: "#10b981" },
 	{ status: "Discovery", count: 1, dotColor: "#0ea5e9" },
 	{ status: "Proposal Sent", count: 1, dotColor: "#8b5cf6" },
@@ -22,7 +22,7 @@ const statusCards = [
 	{ status: "Contacted", count: 1, dotColor: "#3b82f6" },
 ];
 
-const possibleStatuses = statusCards.map(card => card.status);
+const possibleStatuses: LeadStatus[] = statusCards.map((card) => card.status);
 
 export default function LeadsTable() {
 	return (
