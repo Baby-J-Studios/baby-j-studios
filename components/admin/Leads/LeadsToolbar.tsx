@@ -50,10 +50,14 @@ export default function LeadsToolbar({
 					aria-label="Filter by status"
 				>
 					<NativeSelectOption value="All">Status: All</NativeSelectOption>
-					<NativeSelectOption value="New">Status: New</NativeSelectOption>
 					<NativeSelectOption value="Contacted">Status: Contacted</NativeSelectOption>
-					<NativeSelectOption value="In Discussion">Status: In Discussion</NativeSelectOption>
+					<NativeSelectOption value="Interested">Status: Interested</NativeSelectOption>
+					<NativeSelectOption value="Discovery">Status: Discovery</NativeSelectOption>
 					<NativeSelectOption value="Proposal Sent">Status: Proposal Sent</NativeSelectOption>
+					<NativeSelectOption value="Negotiating">Status: Negotiating</NativeSelectOption>
+					<NativeSelectOption value="On Hold">Status: On Hold</NativeSelectOption>
+					<NativeSelectOption value="Converted">Status: Converted</NativeSelectOption>
+					<NativeSelectOption value="Rejected">Status: Rejected</NativeSelectOption>
 				</NativeSelect>
 				<NativeSelect
 					value={source}
