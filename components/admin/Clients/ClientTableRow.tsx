@@ -1,45 +1,107 @@
-import { ChevronRight } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import {
 	TableCell,
 	TableRow,
 } from "@/components/ui/table";
 import ClientStatusBadge from "./ClientStatusBadge";
-import type { ClientRecord } from "./clients-data";
+import ClientContactInformation from "./ClientContactInformation";
+import ClientLatestNotes from "./ClientLatestNotes";
+import ClientProjectHistory from "./ClientProjectHistory";
+import type { ClientProject, ClientStatus } from "./clients-data";
 
-export default function ClientTableRow({ client }: { client: ClientRecord }) {
+export default function ClientTableRow({
+	id,
+	name,
+	contactName,
+	email,
+	service,
+	location,
+	activeProjectCount,
+	totalValue,
+	status,
+	latestNote,
+	projects,
+}: {
+	id: number;
+	name: string;
+	contactName: string;
+	email: string;
+	service: string;
+	location: string;
+	activeProjectCount: number;
+	totalValue: number;
+	status: ClientStatus;
+	latestNote: string;
+	projects: ClientProject[];
+}) {
+	const [isExpanded, setIsExpanded] = useState(false);
+
+	function handleToggleExpanded() {
+		setIsExpanded(!isExpanded);
+	}
+
 	return (
-		<TableRow>
-			<TableCell>
-				<div className="flex items-center gap-2">
+		<>
+			<TableRow data-state={isExpanded ? "selected" : undefined}>
+				<TableCell>
+					<div className="flex items-center gap-2">
+						<button
+							type="button"
+							className="rounded text-muted-foreground hover:text-foreground"
+							aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name} details`}
+							aria-expanded={isExpanded}
+							onClick={handleToggleExpanded}
+						>
+							{isExpanded ? (
+								<ChevronDown className="size-4" aria-hidden="true" />
+							) : (
+								<ChevronRight className="size-4" aria-hidden="true" />
+							)}
+						</button>
+						<Link
+							href={`/admin/clients/${id}`}
+							className="font-medium underline-offset-4 hover:underline"
+						>
+							{name}
+						</Link>
+					</div>
+				</TableCell>
+				<TableCell>{contactName}</TableCell>
+				<TableCell>{activeProjectCount}</TableCell>
+				<TableCell>${totalValue.toLocaleString()}</TableCell>
+				<TableCell>
 					<button
 						type="button"
-						className="rounded text-muted-foreground hover:text-foreground"
-						aria-label={`Expand ${client.name} details`}
-						aria-expanded={false}
+						className="cursor-pointer rounded-full"
+						aria-label={`Client status: ${status}`}
 					>
-						<ChevronRight className="size-4" aria-hidden="true" />
+						<ClientStatusBadge status={status} />
 					</button>
-					<Link
-						href={`/admin/clients/${client.id}`}
-						className="font-medium underline-offset-4 hover:underline"
-					>
-						{client.name}
-					</Link>
-				</div>
-			</TableCell>
-			<TableCell>{client.contactName}</TableCell>
-			<TableCell>{client.activeProjectCount}</TableCell>
-			<TableCell>${client.totalValue.toLocaleString()}</TableCell>
-			<TableCell>
-				<button
-					type="button"
-					className="cursor-pointer rounded-full"
-					aria-label={`Client status: ${client.status}`}
-				>
-					<ClientStatusBadge status={client.status} />
-				</button>
-			</TableCell>
-		</TableRow>
+				</TableCell>
+			</TableRow>
+			{isExpanded && (
+				<TableRow>
+					<TableCell colSpan={5} className="p-0 whitespace-normal">
+						<div className="grid gap-3 bg-muted/30 p-3 sm:grid-cols-2 xl:grid-cols-3">
+							<ClientContactInformation
+								contactName={contactName}
+								email={email}
+								service={service}
+								location={location}
+							/>
+							<ClientLatestNotes latestNote={latestNote} />
+							<ClientProjectHistory
+								projects={projects}
+								activeProjectCount={activeProjectCount}
+							/>
+						</div>
+					</TableCell>
+				</TableRow>
+			)}
+		</>
 	);
 }
