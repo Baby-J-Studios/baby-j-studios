@@ -5,13 +5,11 @@ import LeadOutreachTimeline from "./LeadOutreachTimeline";
 type LeadOverviewPanelProps = {
 	lead: Lead;
 	outreach: LeadOutreach[];
-	onLogOutreach: () => void;
 };
 
 export default function LeadOverviewPanel({
 	lead,
 	outreach,
-	onLogOutreach,
 }: LeadOverviewPanelProps) {
 	return (
 		<div className="grid gap-4 lg:grid-cols-2">
@@ -46,10 +44,7 @@ export default function LeadOverviewPanel({
 					{renderDetailRow("Target Start", lead.targetStart)}
 				</dl>
 			</section>
-			<LeadOutreachTimeline
-				entries={outreach}
-				onLogOutreach={onLogOutreach}
-			/>
+			<LeadOutreachTimeline entries={outreach} />
 		</div>
 	);
 }

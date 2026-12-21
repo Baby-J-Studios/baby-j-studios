@@ -1,25 +1,9 @@
 import { ChevronDown, Globe2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import LeadStatusBadge from "../LeadStatusBadge";
 import type { Lead } from "../leads-data";
 
-type LeadDetailsHeaderProps = {
-	lead: Lead;
-	onLogOutreach: () => void;
-	onViewNotes: () => void;
-};
-
-export default function LeadDetailsHeader({
-	lead,
-	onLogOutreach,
-	onViewNotes,
-}: LeadDetailsHeaderProps) {
+export default function LeadDetailsHeader({ lead }: { lead: Lead }) {
 	return (
 		<header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 			<div className="flex min-w-0 items-center gap-4">
@@ -53,22 +37,10 @@ export default function LeadDetailsHeader({
 				</div>
 			</div>
 
-			<DropdownMenu>
-				<DropdownMenuTrigger>
-					<Button variant="outline">
-						Actions
-						<ChevronDown aria-hidden="true" />
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent align="end">
-					<DropdownMenuItem onClick={onLogOutreach}>
-						Log outreach
-					</DropdownMenuItem>
-					<DropdownMenuItem onClick={onViewNotes}>
-						View notes
-					</DropdownMenuItem>
-				</DropdownMenuContent>
-			</DropdownMenu>
+			<Button variant="outline">
+				Actions
+				<ChevronDown aria-hidden="true" />
+			</Button>
 		</header>
 	);
 }

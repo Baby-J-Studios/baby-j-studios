@@ -1,10 +1,6 @@
-"use client";
-
-import { useMemo, useState, type ComponentProps } from "react";
 import {
 	Table,
 	TableBody,
-	TableCell,
 	TableHead,
 	TableHeader,
 	TableRow,
@@ -13,137 +9,41 @@ import { Checkbox } from "@/components/ui/checkbox";
 import LeadsToolbar from "./LeadsToolbar";
 import LeadTableRow from "./LeadTableRow";
 import LeadsCards from "./LeadsCards";
-import { leads as initialLeads, type Lead, type LeadStatus } from "./leads-data";
+import { leads } from "./leads-data";
 
-const statuses: LeadStatus[] = [
-	"Interested",
-	"Discovery",
-	"Proposal Sent",
-	"Negotiating",
-	"On Hold",
-	"Converted",
-	"Rejected",
-	"Contacted",
+const statusCards = [
+	{ status: "Interested", count: 1, dotColor: "#10b981" },
+	{ status: "Discovery", count: 1, dotColor: "#0ea5e9" },
+	{ status: "Proposal Sent", count: 1, dotColor: "#8b5cf6" },
+	{ status: "Negotiating", count: 1, dotColor: "#f59e0b" },
+	{ status: "On Hold", count: 1, dotColor: "#64748b" },
+	{ status: "Converted", count: 1, dotColor: "#22c55e" },
+	{ status: "Rejected", count: 1, dotColor: "#f43f5e" },
+	{ status: "Contacted", count: 1, dotColor: "#3b82f6" },
 ];
 
-const statusDotColors: Record<LeadStatus, string> = {
-	Interested: "#10b981",
-	Discovery: "#0ea5e9",
-	"Proposal Sent": "#8b5cf6",
-	Negotiating: "#f59e0b",
-	"On Hold": "#64748b",
-	Converted: "#22c55e",
-	Rejected: "#f43f5e",
-	Contacted: "#3b82f6",
-};
-
-type CheckboxChangeValue = Parameters<
-	NonNullable<ComponentProps<typeof Checkbox>["onCheckedChange"]>
->[0];
-
 export default function LeadsTable() {
-	const [search, setSearch] = useState("");
-	const [status, setStatus] = useState("All");
-	const [source, setSource] = useState("All");
-	const [sort, setSort] = useState("updated");
-	const [selectedIds, setSelectedIds] = useState<number[]>([]);
-	const [leads, setLeads] = useState<Lead[]>(initialLeads);
-
-	function onSearchChange(nextSearch: string) {
-		setSearch(nextSearch);
-	}
-
-	function onStatusFilterChange(nextStatus: string) {
-		setStatus(nextStatus);
-	}
-
-	function onSourceChange(nextSource: string) {
-		setSource(nextSource);
-	}
-
-	function onSortChange(nextSort: string) {
-		setSort(nextSort);
-	}
-
-	const filteredLeads = useMemo(() => {
-		const normalizedSearch = search.trim().toLowerCase();
-		const filtered = leads.filter((lead) => {
-			const matchesSearch =
-				!normalizedSearch ||
-				lead.name.toLowerCase().includes(normalizedSearch) ||
-				lead.businessType.toLowerCase().includes(normalizedSearch);
-			const matchesStatus = status === "All" || lead.status === status;
-			const matchesSource = source === "All" || lead.source === source;
-			return matchesSearch && matchesStatus && matchesSource;
-		});
-
-		return [...filtered].sort((a, b) => {
-			if (sort === "value-desc") return b.value - a.value;
-			if (sort === "name") return a.name.localeCompare(b.name);
-			return b.updatedAt - a.updatedAt;
-		});
-	}, [leads, search, status, source, sort]);
-
-	const allVisibleSelected =
-		filteredLeads.length > 0 &&
-		filteredLeads.every((lead) => selectedIds.includes(lead.id));
-
-	function handleToggleAllVisible(checkedValue: CheckboxChangeValue) {
-		const checked = Boolean(checkedValue);
-		setSelectedIds((current) => {
-			const visibleIds = filteredLeads.map((lead) => lead.id);
-			if (checked) return [...new Set([...current, ...visibleIds])];
-			return current.filter((id) => !visibleIds.includes(id));
-		});
-	}
-
-	function onSelectionChange(leadId: number, checked: boolean) {
-		setSelectedIds((current) =>
-			checked
-				? [...current, leadId]
-				: current.filter((selectedLeadId) => selectedLeadId !== leadId),
-		);
-	}
-
-	function onStatusChange(leadId: number, status: LeadStatus) {
-		setLeads((current) =>
-			current.map((lead) =>
-				lead.id === leadId ? { ...lead, status } : lead,
-			),
-		);
-	}
-
 	return (
 		<>
 			<div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 2xl:grid-cols-8">
-				{statuses.map((leadStatus) => (
+				{statusCards.map(({ status, count, dotColor }) => (
 					<LeadsCards
-						key={leadStatus}
-						status={leadStatus}
-						count={leads.filter((lead) => lead.status === leadStatus).length}
-						dotColor={statusDotColors[leadStatus]}
+						key={status}
+						status={status}
+						count={count}
+						dotColor={dotColor}
 					/>
 				))}
 			</div>
 			<div className="mt-6 overflow-hidden rounded-xl border bg-card shadow-sm">
-				<LeadsToolbar
-					search={search}
-					status={status}
-					source={source}
-					sort={sort}
-					onSearchChange={onSearchChange}
-					onStatusFilterChange={onStatusFilterChange}
-					onSourceChange={onSourceChange}
-					onSortChange={onSortChange}
-				/>
+				<LeadsToolbar />
 				<Table>
 					<TableHeader>
 						<TableRow>
 							<TableHead className="w-12">
 								<Checkbox
 									aria-label="Select all visible leads"
-									checked={allVisibleSelected}
-									onCheckedChange={handleToggleAllVisible}
+									checked={false}
 								/>
 							</TableHead>
 							<TableHead>Lead</TableHead>
@@ -158,25 +58,9 @@ export default function LeadsTable() {
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{filteredLeads.map((lead) => (
-							<LeadTableRow
-								key={lead.id}
-								lead={lead}
-								isSelected={selectedIds.includes(lead.id)}
-								onSelectionChange={onSelectionChange}
-								onStatusChange={onStatusChange}
-							/>
+						{leads.map((lead) => (
+							<LeadTableRow key={lead.id} lead={lead} />
 						))}
-						{filteredLeads.length === 0 && (
-							<TableRow>
-								<TableCell colSpan={8} className="h-32 text-center">
-									<p className="font-medium">No leads found</p>
-									<p className="mt-1 text-sm text-muted-foreground">
-										Try changing your search or filters.
-									</p>
-								</TableCell>
-							</TableRow>
-						)}
 					</TableBody>
 				</Table>
 			</div>

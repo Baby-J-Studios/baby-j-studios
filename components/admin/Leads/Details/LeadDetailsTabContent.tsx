@@ -9,14 +9,12 @@ type LeadDetailsTabContentProps = {
 	activeTab: LeadTab;
 	lead: Lead;
 	outreach: LeadOutreach[];
-	onLogOutreach: () => void;
 };
 
 export default function LeadDetailsTabContent({
 	activeTab,
 	lead,
 	outreach,
-	onLogOutreach,
 }: LeadDetailsTabContentProps) {
 	return (
 		<div
@@ -29,13 +27,11 @@ export default function LeadDetailsTabContent({
 				<LeadOverviewPanel
 					lead={lead}
 					outreach={outreach}
-					onLogOutreach={onLogOutreach}
 				/>
 			)}
 			{activeTab === "Outreach" && (
 				<LeadOutreachTimeline
 					entries={outreach}
-					onLogOutreach={onLogOutreach}
 				/>
 			)}
 			{activeTab === "Notes" && <LeadNotesPanel lead={lead} />}

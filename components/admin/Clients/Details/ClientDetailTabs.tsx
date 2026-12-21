@@ -4,7 +4,6 @@ type ClientDetailTabsProps = {
 	activeTab: ClientTab;
 	projectCount: number;
 	noteCount: number;
-	onTabChange: (tab: ClientTab) => void;
 };
 
 const tabs: ClientTab[] = ["Overview", "Projects", "Notes", "Invoices", "Contacts"];
@@ -13,7 +12,6 @@ export default function ClientDetailTabs({
 	activeTab,
 	projectCount,
 	noteCount,
-	onTabChange,
 }: ClientDetailTabsProps) {
 	return (
 		<div
@@ -30,10 +28,6 @@ export default function ClientDetailTabs({
 							? `${tab} (${noteCount})`
 							: tab;
 
-				function handleTabClick() {
-					onTabChange(tab);
-				}
-
 				return (
 					<button
 						key={tab}
@@ -47,7 +41,6 @@ export default function ClientDetailTabs({
 								? "border-primary text-foreground"
 								: "border-transparent text-muted-foreground hover:text-foreground"
 						}`}
-						onClick={handleTabClick}
 					>
 						{label}
 					</button>

@@ -17,7 +17,6 @@ export type Lead = {
 	sourceDetail?: string;
 	status: LeadStatus;
 	lastOutreach: string;
-	updatedAt: number;
 	contactName: string;
 	email: string;
 	website: string;
@@ -44,7 +43,6 @@ export const leads: Lead[] = [
 		source: "Cold Outreach",
 		status: "Interested",
 		lastOutreach: "Dec 14, 2026",
-		updatedAt: 8,
 		contactName: "Maria Lopez",
 		email: "maria@riversidecafe.com",
 		website: "riversidecafe.com",
@@ -82,7 +80,6 @@ export const leads: Lead[] = [
 		sourceDetail: "Truman",
 		status: "Contacted",
 		lastOutreach: "Dec 12, 2026",
-		updatedAt: 7,
 		contactName: "Truman Hayes",
 		email: "truman@summitfitness.com",
 		website: "summitfitness.com",
@@ -107,7 +104,6 @@ export const leads: Lead[] = [
 		source: "Cold Outreach",
 		status: "Discovery",
 		lastOutreach: "Dec 11, 2026",
-		updatedAt: 6,
 		contactName: "Avery Green",
 		email: "avery@oakivyflorals.com",
 		website: "oakivyflorals.com",
@@ -133,7 +129,6 @@ export const leads: Lead[] = [
 		sourceDetail: "Leigh",
 		status: "Proposal Sent",
 		lastOutreach: "Dec 10, 2026",
-		updatedAt: 5,
 		contactName: "Jordan Lee",
 		email: "jordan@pixelprint.co",
 		website: "pixelprint.co",
@@ -158,7 +153,6 @@ export const leads: Lead[] = [
 		source: "Cold Outreach",
 		status: "Negotiating",
 		lastOutreach: "Dec 9, 2026",
-		updatedAt: 4,
 		contactName: "Sam Carter",
 		email: "sam@northstarbakery.com",
 		website: "northstarbakery.com",
@@ -183,7 +177,6 @@ export const leads: Lead[] = [
 		source: "Networking",
 		status: "On Hold",
 		lastOutreach: "Dec 8, 2026",
-		updatedAt: 3,
 		contactName: "Riley Morgan",
 		email: "riley@brightsidedental.com",
 		website: "brightsidedental.com",
@@ -209,7 +202,6 @@ export const leads: Lead[] = [
 		sourceDetail: "Maya",
 		status: "Converted",
 		lastOutreach: "Dec 7, 2026",
-		updatedAt: 2,
 		contactName: "Maya Patel",
 		email: "maya@greenlinelandscaping.com",
 		website: "greenlinelandscaping.com",
@@ -234,7 +226,6 @@ export const leads: Lead[] = [
 		source: "Cold Outreach",
 		status: "Rejected",
 		lastOutreach: "Dec 5, 2026",
-		updatedAt: 1,
 		contactName: "Casey Brooks",
 		email: "casey@coastalrentals.com",
 		website: "coastalrentals.com",

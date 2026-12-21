@@ -1,36 +1,9 @@
 import { ChevronDown, Globe2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import ClientStatusBadge from "../ClientStatusBadge";
 import type { ClientRecord } from "../clients-data";
-import type { ClientTab } from "./ClientDetailTabs";
 
-type ClientDetailHeaderProps = {
-	client: ClientRecord;
-	onTabChange: (tab: ClientTab) => void;
-};
-
-export default function ClientDetailHeader({
-	client,
-	onTabChange,
-}: ClientDetailHeaderProps) {
-	function handleViewProjects() {
-		onTabChange("Projects");
-	}
-
-	function handleViewNotes() {
-		onTabChange("Notes");
-	}
-
-	function handleViewInvoices() {
-		onTabChange("Invoices");
-	}
-
+export default function ClientDetailHeader({ client }: { client: ClientRecord }) {
 	return (
 		<header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 			<div className="flex min-w-0 items-center gap-4">
@@ -65,25 +38,10 @@ export default function ClientDetailHeader({
 				</div>
 			</div>
 
-			<DropdownMenu>
-				<DropdownMenuTrigger>
-					<Button variant="outline">
-						Actions
-						<ChevronDown aria-hidden="true" />
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent align="end">
-					<DropdownMenuItem onClick={handleViewProjects}>
-						View projects
-					</DropdownMenuItem>
-					<DropdownMenuItem onClick={handleViewNotes}>
-						View notes
-					</DropdownMenuItem>
-					<DropdownMenuItem onClick={handleViewInvoices}>
-						View invoices
-					</DropdownMenuItem>
-				</DropdownMenuContent>
-			</DropdownMenu>
+			<Button variant="outline">
+				Actions
+				<ChevronDown aria-hidden="true" />
+			</Button>
 		</header>
 	);
 }

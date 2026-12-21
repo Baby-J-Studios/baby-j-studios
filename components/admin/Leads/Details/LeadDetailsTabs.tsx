@@ -5,13 +5,11 @@ const tabs: LeadTab[] = ["Overview", "Outreach", "Notes", "Files"];
 type LeadDetailsTabsProps = {
 	activeTab: LeadTab;
 	outreachCount: number;
-	onTabChange: (tab: LeadTab) => void;
 };
 
 export default function LeadDetailsTabs({
 	activeTab,
 	outreachCount,
-	onTabChange,
 }: LeadDetailsTabsProps) {
 	return (
 		<div
@@ -22,10 +20,6 @@ export default function LeadDetailsTabs({
 			{tabs.map(function renderTabButton(tab) {
 				const isActive = activeTab === tab;
 				const label = tab === "Outreach" ? `${tab} (${outreachCount})` : tab;
-
-				function handleTabClick() {
-					onTabChange(tab);
-				}
 
 				return (
 					<button
@@ -40,7 +34,6 @@ export default function LeadDetailsTabs({
 								? "border-primary text-foreground"
 								: "border-transparent text-muted-foreground hover:text-foreground"
 						}`}
-						onClick={handleTabClick}
 					>
 						{label}
 					</button>

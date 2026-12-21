@@ -2,20 +2,16 @@ import { CalendarDays, Mail, Plus, StickyNote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { LeadOutreach } from "../leads-data";
 
-type LeadOutreachTimelineProps = {
-	entries: LeadOutreach[];
-	onLogOutreach: () => void;
-};
-
 export default function LeadOutreachTimeline({
 	entries,
-	onLogOutreach,
-}: LeadOutreachTimelineProps) {
+}: {
+	entries: LeadOutreach[];
+}) {
 	return (
 		<section className="rounded-xl border bg-card">
 			<div className="flex items-center justify-between gap-3 border-b p-4">
 				<h2 className="font-semibold">Outreach Timeline</h2>
-				<Button onClick={onLogOutreach} size="sm">
+				<Button size="sm">
 					<Plus aria-hidden="true" />
 					Log Outreach
 				</Button>

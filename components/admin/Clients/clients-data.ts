@@ -33,6 +33,7 @@ export type ClientRecord = {
 	service: string;
 	location: string;
 	totalValue: number;
+	activeProjectCount: number;
 	status: ClientStatus;
 	clientSince: string;
 	projects: ClientProject[];
@@ -45,11 +46,6 @@ export type ClientRecord = {
 	nextAction: ClientNextAction | null;
 };
 
-export type NewClientDetails = Pick<
-	ClientRecord,
-	"name" | "contactName" | "email" | "service"
->;
-
 export const initialClients: ClientRecord[] = [
 	{
 		id: 1,
@@ -60,6 +56,7 @@ export const initialClients: ClientRecord[] = [
 		service: "Design & Marketing Agency",
 		location: "Indianapolis, IN",
 		totalValue: 5700,
+		activeProjectCount: 1,
 		status: "Active",
 		clientSince: "Nov 28, 2026",
 		projects: [
@@ -110,6 +107,7 @@ export const initialClients: ClientRecord[] = [
 		service: "Bakery",
 		location: "Carmel, IN",
 		totalValue: 3200,
+		activeProjectCount: 1,
 		status: "Active",
 		clientSince: "Oct 10, 2026",
 		projects: [{ name: "Online Ordering", status: "In Progress" }],
@@ -146,6 +144,7 @@ export const initialClients: ClientRecord[] = [
 		service: "Interior Design",
 		location: "Fishers, IN",
 		totalValue: 1800,
+		activeProjectCount: 0,
 		status: "Former",
 		clientSince: "Jun 2, 2026",
 		projects: [{ name: "Portfolio Website", status: "Completed" }],
@@ -176,6 +175,7 @@ export const initialClients: ClientRecord[] = [
 		service: "Wellness Studio",
 		location: "Westfield, IN",
 		totalValue: 1400,
+		activeProjectCount: 0,
 		status: "On Hold",
 		clientSince: "Sep 18, 2026",
 		projects: [],
@@ -205,6 +205,7 @@ export const initialClients: ClientRecord[] = [
 		service: "Retail",
 		location: "Noblesville, IN",
 		totalValue: 900,
+		activeProjectCount: 0,
 		status: "Inactive",
 		clientSince: "Jul 7, 2026",
 		projects: [{ name: "Seasonal Campaign", status: "Completed" }],

@@ -1,6 +1,3 @@
-"use client";
-
-import type { ChangeEvent } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -8,43 +5,7 @@ import {
 	NativeSelectOption,
 } from "@/components/ui/native-select";
 
-type LeadsToolbarProps = {
-	search: string;
-	status: string;
-	source: string;
-	sort: string;
-	onSearchChange: (value: string) => void;
-	onStatusFilterChange: (value: string) => void;
-	onSourceChange: (value: string) => void;
-	onSortChange: (value: string) => void;
-};
-
-export default function LeadsToolbar({
-	search,
-	status,
-	source,
-	sort,
-	onSearchChange,
-	onStatusFilterChange,
-	onSourceChange,
-	onSortChange,
-}: LeadsToolbarProps) {
-	function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
-		onSearchChange(event.target.value);
-	}
-
-	function handleStatusChange(event: ChangeEvent<HTMLSelectElement>) {
-		onStatusFilterChange(event.target.value);
-	}
-
-	function handleSourceChange(event: ChangeEvent<HTMLSelectElement>) {
-		onSourceChange(event.target.value);
-	}
-
-	function handleSortChange(event: ChangeEvent<HTMLSelectElement>) {
-		onSortChange(event.target.value);
-	}
-
+export default function LeadsToolbar() {
 	return (
 		<div className="flex flex-col gap-2 border-b p-3 lg:flex-row lg:items-center lg:justify-between">
 			<div className="relative w-full lg:max-w-sm">
@@ -53,8 +14,6 @@ export default function LeadsToolbar({
 					aria-hidden="true"
 				/>
 				<Input
-					value={search}
-					onChange={handleSearchChange}
 					placeholder="Search leads..."
 					className="pl-8"
 					aria-label="Search leads"
@@ -62,8 +21,7 @@ export default function LeadsToolbar({
 			</div>
 			<div className="flex flex-wrap gap-2">
 				<NativeSelect
-					value={status}
-					onChange={handleStatusChange}
+					defaultValue="All"
 					aria-label="Filter by status"
 				>
 					<NativeSelectOption value="All">Status: All</NativeSelectOption>
@@ -77,8 +35,7 @@ export default function LeadsToolbar({
 					<NativeSelectOption value="Rejected">Status: Rejected</NativeSelectOption>
 				</NativeSelect>
 				<NativeSelect
-					value={source}
-					onChange={handleSourceChange}
+					defaultValue="All"
 					aria-label="Filter by source"
 				>
 					<NativeSelectOption value="All">Source: All</NativeSelectOption>
@@ -87,8 +44,7 @@ export default function LeadsToolbar({
 					<NativeSelectOption value="Networking">Networking</NativeSelectOption>
 				</NativeSelect>
 				<NativeSelect
-					value={sort}
-					onChange={handleSortChange}
+					defaultValue="updated"
 					aria-label="Sort leads"
 				>
 					<NativeSelectOption value="updated">Sort: Updated</NativeSelectOption>

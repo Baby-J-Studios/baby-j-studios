@@ -1,27 +1,16 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
-import { useClientData } from "./ClientDataProvider";
+import { initialClients } from "./clients-data";
 import ClientDetailHeader from "./Details/ClientDetailHeader";
 import ClientDetailTabContent from "./Details/ClientDetailTabContent";
-import ClientDetailTabs, {
-	type ClientTab,
-} from "./Details/ClientDetailTabs";
+import ClientDetailTabs from "./Details/ClientDetailTabs";
 
 export default function ClientDetailsView({
 	clientId,
 }: {
 	clientId: string;
 }) {
-	const { clients } = useClientData();
-	const client = clients.find((item) => item.id.toString() === clientId);
-	const [activeTab, setActiveTab] = useState<ClientTab>("Overview");
-
-	function onTabChange(tab: ClientTab) {
-		setActiveTab(tab);
-	}
+	const client = initialClients.find((item) => item.id.toString() === clientId);
 
 	if (!client) {
 		return (
@@ -41,14 +30,13 @@ export default function ClientDetailsView({
 
 	return (
 		<div className="mx-auto w-full max-w-6xl">
-			<ClientDetailHeader client={client} onTabChange={onTabChange} />
+			<ClientDetailHeader client={client} />
 			<ClientDetailTabs
-				activeTab={activeTab}
+				activeTab="Overview"
 				projectCount={client.projects.length}
 				noteCount={client.notes.length}
-				onTabChange={onTabChange}
 			/>
-			<ClientDetailTabContent activeTab={activeTab} client={client} />
+			<ClientDetailTabContent activeTab="Overview" client={client} />
 		</div>
 	);
 }
