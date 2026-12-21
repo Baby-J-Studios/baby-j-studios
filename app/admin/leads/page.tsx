@@ -1,9 +1,5 @@
-import Link from "next/link";
-import {
-	AdminEmptyState,
-	AdminSectionPage,
-} from "@/components/admin/admin-section-page";
 import LeadsCards from "@/components/admin/Leads/LeadsCards";
+import LeadsTable from "@/components/admin/Leads/LeadsTable";
 
 export default function LeadsPage() {
 	return (
@@ -19,6 +15,7 @@ export default function LeadsPage() {
 				<LeadsCards status="Proposal Sent" count={1} dotColor="purple" />
 				<LeadsCards status="Projects" count={0} dotColor="gray" />
 			</div>
+			<LeadsTable />
 		</div>
 	);
 }
