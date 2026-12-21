@@ -3,13 +3,25 @@ import { Ellipsis } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import {
+	DropdownMenu,
+	DropdownMenuTrigger,
+	DropdownMenuContent,
+	DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import {
 	TableCell,
 	TableRow,
 } from "@/components/ui/table";
 import LeadStatusBadge from "./LeadStatusBadge";
-import type { Lead } from "./leads-data";
+import type { Lead, LeadStatus } from "./leads-data";
 
-export default function LeadTableRow({ lead }: { lead: Lead }) {
+export default function LeadTableRow({
+	lead,
+	possibleStatuses,
+}: {
+	lead: Lead;
+	possibleStatuses: LeadStatus[];
+}) {
 	return (
 		<TableRow>
 			<TableCell>
@@ -33,13 +45,24 @@ export default function LeadTableRow({ lead }: { lead: Lead }) {
 				{lead.sourceDetail ? ` (${lead.sourceDetail})` : ""}
 			</TableCell>
 			<TableCell>
-				<button
-					type="button"
-					className="cursor-pointer rounded-full"
-					aria-label={`Lead status: ${lead.status}`}
-				>
-					<LeadStatusBadge status={lead.status} />
-				</button>
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							aria-label={`Lead status: ${lead.status}`}
+						>
+							<LeadStatusBadge status={lead.status} />
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent>
+						{possibleStatuses.map((status) => (
+							<DropdownMenuItem key={status}>
+								<LeadStatusBadge status={status} />
+							</DropdownMenuItem>
+						))}
+					</DropdownMenuContent>
+				</DropdownMenu>
 			</TableCell>
 			<TableCell>{lead.lastOutreach}</TableCell>
 			<TableCell>

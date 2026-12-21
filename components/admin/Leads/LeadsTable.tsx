@@ -22,6 +22,8 @@ const statusCards = [
 	{ status: "Contacted", count: 1, dotColor: "#3b82f6" },
 ];
 
+const possibleStatuses = statusCards.map(card => card.status);
+
 export default function LeadsTable() {
 	return (
 		<>
@@ -59,7 +61,7 @@ export default function LeadsTable() {
 					</TableHeader>
 					<TableBody>
 						{leads.map((lead) => (
-							<LeadTableRow key={lead.id} lead={lead} />
+							<LeadTableRow key={lead.id} lead={lead} possibleStatuses={possibleStatuses} />
 						))}
 					</TableBody>
 				</Table>
