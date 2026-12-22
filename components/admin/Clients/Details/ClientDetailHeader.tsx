@@ -8,20 +8,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ClientStatusBadge from "../ClientStatusBadge";
 import type { ClientStatus } from "../clients-data";
-import type { ClientTab } from "./ClientDetailTabs";
 
 export default function ClientDetailHeader({
 	name,
 	status,
 	clientSince,
 	website,
-	onTabChange,
 }: {
 	name: string;
 	status: ClientStatus;
 	clientSince: string;
 	website: string;
-	onTabChange: (tab: ClientTab) => void;
 }) {
 	return (
 		<header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -63,13 +60,13 @@ export default function ClientDetailHeader({
 					<ChevronDown aria-hidden="true" />
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end">
-					<DropdownMenuItem onClick={() => onTabChange("Projects")}>
+					<DropdownMenuItem disabled>
 						View projects
 					</DropdownMenuItem>
-					<DropdownMenuItem onClick={() => onTabChange("Notes")}>
+					<DropdownMenuItem disabled>
 						View notes
 					</DropdownMenuItem>
-					<DropdownMenuItem onClick={() => onTabChange("Invoices")}>
+					<DropdownMenuItem disabled>
 						View invoices
 					</DropdownMenuItem>
 				</DropdownMenuContent>

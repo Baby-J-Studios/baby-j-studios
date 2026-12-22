@@ -1,23 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import { initialClients } from "./clients-data";
 import ClientDetailHeader from "./Details/ClientDetailHeader";
-import ClientDetailTabs, { type ClientTab } from "./Details/ClientDetailTabs";
+import ClientDetailTabs from "./Details/ClientDetailTabs";
 
 export default function ClientDetailsView({
 	clientId,
 }: {
 	clientId: string;
 }) {
-	const [activeTab, setActiveTab] = useState<ClientTab>("Overview");
 	const client = initialClients.find((item) => item.id.toString() === clientId);
-
-	function handleTabChange(tab: ClientTab) {
-		setActiveTab(tab);
-	}
 
 	if (!client) {
 		return (
@@ -42,11 +34,8 @@ export default function ClientDetailsView({
 				status={client.status}
 				clientSince={client.clientSince}
 				website={client.website}
-				onTabChange={handleTabChange}
 			/>
 			<ClientDetailTabs
-				activeTab={activeTab}
-				onTabChange={handleTabChange}
 				service={client.service}
 				contactName={client.contactName}
 				email={client.email}

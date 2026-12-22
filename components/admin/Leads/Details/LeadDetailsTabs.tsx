@@ -22,15 +22,30 @@ export default function LeadDetailsTabs({ lead }: { lead: Lead }) {
 				aria-label="Lead details sections"
 				className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b p-0"
 			>
-				{(["Overview", "Outreach", "Notes", "Files"] as const).map((tab) => (
-					<TabsTrigger
-						key={tab}
-						value={tab}
-						className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground"
-					>
-						{tab === "Outreach" ? `${tab} (${outreach.length})` : tab}
-					</TabsTrigger>
-				))}
+				<TabsTrigger
+					value="Overview"
+					className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground"
+				>
+					Overview
+				</TabsTrigger>
+				<TabsTrigger
+					value="Outreach"
+					className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground"
+				>
+					Outreach ({outreach.length})
+				</TabsTrigger>
+				<TabsTrigger
+					value="Notes"
+					className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground"
+				>
+					Notes
+				</TabsTrigger>
+				<TabsTrigger
+					value="Files"
+					className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground"
+				>
+					Files
+				</TabsTrigger>
 			</TabsList>
 			<TabsContent value="Overview" className="mt-4">
 				<LeadOverviewPanel
