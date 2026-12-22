@@ -3,6 +3,7 @@ import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import IntakeForm from "@/components/admin/Intake/IntakeForm";
 import { useState } from "react";
+import AllSubmissions from "@/components/admin/Intake/AllSubmissions";
 
 export default function IntakePage() {
 	const [activeTab, setActiveTab] = useState("Intake Form");
@@ -35,7 +36,7 @@ export default function IntakePage() {
 					<IntakeForm setActiveTab={setActiveTab} />
 				</TabsContent>
 				<TabsContent value="Submission">
-					{/* Submission content goes here */}
+					<AllSubmissions />
 				</TabsContent>
 				<TabsContent value="Form Builder">
 					{/* Form Builder content goes here */}
