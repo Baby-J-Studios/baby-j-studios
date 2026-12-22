@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import IntakeForm from "@/components/admin/Intake/IntakeForm";
 import { useState } from "react";
 import AllSubmissions from "@/components/admin/Intake/AllSubmissions";
+import FormBuilder from "@/components/admin/Intake/FormBuilder";
 
 export default function IntakePage() {
 	const [activeTab, setActiveTab] = useState("Intake Form");
@@ -39,7 +40,7 @@ export default function IntakePage() {
 					<AllSubmissions />
 				</TabsContent>
 				<TabsContent value="Form Builder">
-					{/* Form Builder content goes here */}
+					<FormBuilder />
 				</TabsContent>
 
 			</Tabs>
