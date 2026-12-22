@@ -27,8 +27,25 @@ export default function ProjectsView({ projects }: ProjectsViewProps){
         if (status !== "All") {
             matchingProjects = matchingProjects.filter(project => project.status === status);
         }
-        return matchingProjects;
-    }, [projects, search, status]);
+        return [...matchingProjects].sort((a, b) => {
+            if (sort === "name") {
+                return a.name.localeCompare(b.name);
+            }
+            if (sort === "client") {
+                return a.client.localeCompare(b.client);
+            }
+            if (sort === "progress") {
+                return a.progress - b.progress;
+            }
+            if (sort === "dueDate") {
+                return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+            }
+            if (sort === "status") {
+                return a.status.localeCompare(b.status);
+            }
+            return 0;
+        });
+    }, [projects, search, status, sort]);
     
     return (
         <div>
