@@ -88,15 +88,7 @@ export default function LeadTableRow({
 				</DropdownMenu>
 			</TableCell>
 			<TableCell>{lastOutreach}</TableCell>
-			<TableCell>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					aria-label={`Actions for ${name}`}
-				>
-					<Ellipsis />
-				</Button>
-			</TableCell>
+		
 		</TableRow>
 	);
 }
