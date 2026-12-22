@@ -6,9 +6,10 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import ProjectTableRow from "./ProjectTableRow";
-import { projects } from "./projects-data";
+import type { Project } from "./projects-data";
 
-export default function ProjectsTable() {
+
+export default function ProjectsTable({ projects }: { projects: Project[] }) {
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 			<Table className="min-w-3xl">
