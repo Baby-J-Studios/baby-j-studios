@@ -1,21 +1,49 @@
-import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
 import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import IntakeForm from "@/components/admin/Intake/IntakeForm";
 
 export default function IntakePage() {
+
 	return (
 		<AdminSectionPage
 			title=" Client Intake"
 			description="Collect the details needed to understand and qualify new project inquiries."
 		>
 			
+			<Tabs defaultValue="Intake Form">
+				<TabsList
+					variant="line"
+					aria-label="Form Submission"
+					className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b p-0"
+				>
+					<TabsTrigger value="Intake Form" className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground">
+						Intake Form
+					</TabsTrigger>
+					<TabsTrigger value="Submission" className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground">
+						Submission
+					</TabsTrigger>
+					<TabsTrigger value="Form Builder" className="h-auto flex-none shrink-0 rounded-none border-0 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:hidden hover:text-foreground data-active:border-primary data-active:text-foreground">
+						Form Builder (Coming soon)
+					</TabsTrigger>
+				</TabsList>
+				<TabsContent value="Intake Form">
+					<IntakeForm />
+				</TabsContent>
+				<TabsContent value="Submission">
+					{/* Submission content goes here */}
+				</TabsContent>
+				<TabsContent value="Form Builder">
+					{/* Form Builder content goes here */}
+				</TabsContent>
+
+			</Tabs>
 			
 			
 			
-			
-			<AdminEmptyState
+			{/* <AdminEmptyState
 				title="Intake is not connected yet"
 				description="New intake submissions will appear here after an intake form and data source are configured."
-			/>
+			/> */}
 		</AdminSectionPage>
 	);
 }
