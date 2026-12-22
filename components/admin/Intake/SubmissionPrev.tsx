@@ -8,7 +8,7 @@ type SubmissionPrevProps = {
 
 export default function SubmissionPrev({ title, date }: SubmissionPrevProps ) {
     return (
-        <Card className="p-4">
+        <Card className="p-4 bg-muted">
             <div className="flex flex-row justify-between items-center gap-4">
                 <div className="flex items-center gap-1">
                     <SiGooglesheets size={20} color='green' />
