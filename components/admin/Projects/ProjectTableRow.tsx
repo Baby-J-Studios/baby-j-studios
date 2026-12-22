@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Ellipsis } from "lucide-react";
+import { ChevronDown, ChevronRight, Ellipsis} from "lucide-react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -17,7 +18,7 @@ export default function ProjectTableRow({
 	defaultExpanded: boolean;
 }) {
 	const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-	const todaysDate = new Date()
+	const [todaysDate] = useState(() => new Date());
 
 	const isOverdue = project.dueDate && new Date(project.dueDate) < todaysDate;
 
@@ -40,7 +41,9 @@ export default function ProjectTableRow({
 						{isExpanded ? <ChevronDown className="size-4" aria-hidden="true" /> : <ChevronRight className="size-4" aria-hidden="true" />}
 					</button>
 				</TableCell>
-				<TableCell className="font-medium">{project.name}</TableCell>
+				<TableCell className="font-medium">
+					<Link href={`/admin/projects/${project.id}`} className="hover:underline">{project.name}</Link>
+				</TableCell>
 				<TableCell>{project.client}</TableCell>
 				<TableCell>
 					<div className="flex items-center gap-2">
