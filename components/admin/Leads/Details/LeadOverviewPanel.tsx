@@ -37,7 +37,7 @@ export default function LeadOverviewPanel({
 						"Referral Source",
 						lead.sourceDetail
 							? `${lead.sourceDetail} (${lead.source})`
-							: lead.source,
+							: lead.source || "-",
 					)}
 					{renderDetailRow(
 						"Estimated Value",

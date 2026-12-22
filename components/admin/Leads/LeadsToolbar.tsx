@@ -21,6 +21,7 @@ type LeadsToolbarProps = {
 };
 
 const statuses: LeadStatus[] = [
+	"New Lead",
 	"Contacted",
 	"Interested",
 	"Discovery",
@@ -98,6 +99,7 @@ export default function LeadsToolbar({
 					aria-label="Filter by status"
 				>
 					<NativeSelectOption value="All">Status: All</NativeSelectOption>
+					<NativeSelectOption value="New Lead">Status: New Lead</NativeSelectOption>
 					<NativeSelectOption value="Contacted">Status: Contacted</NativeSelectOption>
 					<NativeSelectOption value="Interested">Status: Interested</NativeSelectOption>
 					<NativeSelectOption value="Discovery">Status: Discovery</NativeSelectOption>

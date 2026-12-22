@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import { Ellipsis } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -27,6 +26,9 @@ export default function LeadTableRow({
 	status,
 	lastOutreach,
 	possibleStatuses,
+	selected,
+	onSelectionChange,
+	onLeadStatusChange,
 }: {
 	id: number;
 	name: string;
@@ -37,11 +39,19 @@ export default function LeadTableRow({
 	status: LeadStatus;
 	lastOutreach: string;
 	possibleStatuses: LeadStatus[];
+	selected: boolean;
+	onSelectionChange: (id: number, checked: boolean) => void;
+	onLeadStatusChange: (id: number, status: LeadStatus) => void;
 }) {
-	const [newStatus,setStatus] = useState<LeadStatus>(status);
-	
 	return (
 		<TableRow>
+			<TableCell>
+				<Checkbox
+					aria-label={`Select ${name}`}
+					checked={selected}
+					onCheckedChange={(checked) => onSelectionChange(id, checked)}
+				/>
+			</TableCell>
 			<TableCell className="font-medium">
 				<Link
 					href={`/admin/leads/${id}`}
@@ -53,8 +63,9 @@ export default function LeadTableRow({
 			<TableCell>{businessType}</TableCell>
 			<TableCell>${value.toLocaleString()}</TableCell>
 			<TableCell>
-				{source}
-				{sourceDetail ? ` (${sourceDetail})` : ""}
+				{status === "New Lead" || !source
+					? "-"
+					: `${source}${sourceDetail ? ` (${sourceDetail})` : ""}`}
 			</TableCell>
 			<TableCell>
 				<DropdownMenu>
@@ -64,12 +75,12 @@ export default function LeadTableRow({
 							size="icon-sm"
 							aria-label={`Lead status: ${status}`}
 						>
-							<LeadStatusBadge status={newStatus} />
+							<LeadStatusBadge status={status} />
 						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent>
 						{possibleStatuses.map((possibleStatus) => (
-							<DropdownMenuItem key={possibleStatus} onClick={() => setStatus(possibleStatus)}>
+							<DropdownMenuItem key={possibleStatus} onClick={() => onLeadStatusChange(id, possibleStatus)}>
 								<LeadStatusBadge status={possibleStatus} />
 							</DropdownMenuItem>
 						))}

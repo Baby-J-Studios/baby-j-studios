@@ -1,4 +1,5 @@
 export type LeadStatus =
+	| "New Lead"
 	| "Interested"
 	| "Discovery"
 	| "Proposal Sent"
@@ -13,7 +14,7 @@ export type Lead = {
 	name: string;
 	businessType: string;
 	value: number;
-	source: "Cold Outreach" | "Referral" | "Networking";
+	source: "" | "Cold Outreach" | "Referral" | "Networking";
 	sourceDetail?: string;
 	status: LeadStatus;
 	lastOutreach: string;
@@ -40,8 +41,8 @@ export const leads: Lead[] = [
 		name: "Riverside Cafe",
 		businessType: "Restaurant",
 		value: 2200,
-		source: "Cold Outreach",
-		status: "Interested",
+		source: "",
+		status: "New Lead",
 		lastOutreach: "Dec 14, 2026",
 		contactName: "Maria Lopez",
 		email: "maria@riversidecafe.com",
@@ -76,9 +77,8 @@ export const leads: Lead[] = [
 		name: "Summit Fitness",
 		businessType: "Fitness Studio",
 		value: 1800,
-		source: "Referral",
-		sourceDetail: "Truman",
-		status: "Contacted",
+		source: "",
+		status: "New Lead",
 		lastOutreach: "Dec 12, 2026",
 		contactName: "Truman Hayes",
 		email: "truman@summitfitness.com",
@@ -240,6 +240,57 @@ export const leads: Lead[] = [
 			},
 		],
 		notes: ["Decided to postpone the website project."],
+		files: [],
+	},
+	{
+		id: 9,
+		name: "Willow & Stone Interiors",
+		businessType: "Interior Design",
+		value: 3500,
+		source: "",
+		status: "New Lead",
+		lastOutreach: "Dec 20, 2026",
+		contactName: "Taylor Reed",
+		email: "taylor@willowstone.example.com",
+		website: "willowstone.example.com",
+		location: "Indianapolis, IN",
+		targetStart: "Feb 2027",
+		outreach: [],
+		notes: ["Interested in a portfolio website for recent projects."],
+		files: [],
+	},
+	{
+		id: 10,
+		name: "Cedar Grove Yoga",
+		businessType: "Yoga Studio",
+		value: 2000,
+		source: "",
+		status: "New Lead",
+		lastOutreach: "Dec 19, 2026",
+		contactName: "Jamie Chen",
+		email: "jamie@cedargrove.example.com",
+		website: "cedargrove.example.com",
+		location: "Carmel, IN",
+		targetStart: "Mar 2027",
+		outreach: [],
+		notes: ["Looking for a website with a class schedule."],
+		files: [],
+	},
+	{
+		id: 11,
+		name: "Bluebird Bookshop",
+		businessType: "Bookstore",
+		value: 2600,
+		source: "",
+		status: "New Lead",
+		lastOutreach: "Dec 18, 2026",
+		contactName: "Alex Carter",
+		email: "alex@bluebirdbooks.example.com",
+		website: "bluebirdbooks.example.com",
+		location: "Fishers, IN",
+		targetStart: "Apr 2027",
+		outreach: [],
+		notes: ["Potential project includes an events calendar and book catalog."],
 		files: [],
 	},
 ];

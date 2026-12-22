@@ -1,6 +1,8 @@
+import { Sparkles } from "lucide-react";
 import type { LeadStatus } from "./leads-data";
 
 const statusStyles: Record<LeadStatus, string> = {
+	"New Lead": "bg-blue-600 text-white",
 	Interested: "bg-emerald-100 text-emerald-700",
 	Discovery: "bg-sky-100 text-sky-700",
 	"Proposal Sent": "bg-violet-100 text-violet-700",
@@ -16,6 +18,7 @@ export default function LeadStatusBadge({ status }: { status: LeadStatus }) {
 		<span
 			className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${statusStyles[status]}`}
 		>
+			{status === "New Lead" && <Sparkles className="mr-1 size-3" aria-hidden="true" />}
 			{status}
 		</span>
 	);
