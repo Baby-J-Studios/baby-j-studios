@@ -1,16 +1,21 @@
+"use client"; 
 import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import IntakeForm from "@/components/admin/Intake/IntakeForm";
+import { useState } from "react";
 
 export default function IntakePage() {
+	const [activeTab, setActiveTab] = useState("Intake Form");
 
+
+	
 	return (
 		<AdminSectionPage
 			title=" Client Intake"
 			description="Collect the details needed to understand and qualify new project inquiries."
 		>
 			
-			<Tabs defaultValue="Intake Form">
+			<Tabs value={activeTab} onValueChange={setActiveTab}>
 				<TabsList
 					variant="line"
 					aria-label="Form Submission"
@@ -27,7 +32,7 @@ export default function IntakePage() {
 					</TabsTrigger>
 				</TabsList>
 				<TabsContent value="Intake Form">
-					<IntakeForm />
+					<IntakeForm setActiveTab={setActiveTab} />
 				</TabsContent>
 				<TabsContent value="Submission">
 					{/* Submission content goes here */}
