@@ -17,6 +17,9 @@ export default function ProjectTableRow({
 	defaultExpanded: boolean;
 }) {
 	const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+	const todaysDate = new Date()
+
+	const isOverdue = project.dueDate && new Date(project.dueDate) < todaysDate;
 
 	function onToggleProject() {
 		setIsExpanded((current) => !current);
@@ -45,7 +48,7 @@ export default function ProjectTableRow({
 						<span className="text-xs tabular-nums">{project.progress}%</span>
 					</div>
 				</TableCell>
-				<TableCell>{project.dueDate}</TableCell>
+				<TableCell className={isOverdue ? "text-destructive" : ""}>{project.dueDate}</TableCell>
 				<TableCell>
 					<Badge variant={project.status === "In Progress" ? "default" : "secondary"}>
 						{project.status}

@@ -19,6 +19,7 @@ export default function ProjectsPage() {
 				</Button>
 			</div>
 
+			{/* TODO: change these to be just divs instead of buttons   */}
 			<div className="flex flex-wrap gap-2" aria-label="Project views">
 				<Button type="button" variant="secondary" className="rounded-full bg-primary/10 text-primary" aria-disabled="true">
 					All (4)
