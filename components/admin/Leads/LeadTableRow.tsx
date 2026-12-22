@@ -42,12 +42,6 @@ export default function LeadTableRow({
 	
 	return (
 		<TableRow>
-			<TableCell>
-				<Checkbox
-					aria-label={`Select ${name}`}
-					checked={false}
-				/>
-			</TableCell>
 			<TableCell className="font-medium">
 				<Link
 					href={`/admin/leads/${id}`}

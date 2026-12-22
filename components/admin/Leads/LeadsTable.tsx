@@ -98,12 +98,6 @@ export default function LeadsTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className="w-12">
-								<Checkbox
-									aria-label="Select all visible leads"
-									checked={false}
-								/>
-							</TableHead>
 							<TableHead>Lead</TableHead>
 							<TableHead>Business Type</TableHead>
 							<TableHead>Value (Est.)</TableHead>
