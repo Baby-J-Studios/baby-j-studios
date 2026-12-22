@@ -48,7 +48,7 @@ export default function ProjectTableRow({
 						<span className="text-xs tabular-nums">{project.progress}%</span>
 					</div>
 				</TableCell>
-				<TableCell className={isOverdue ? "text-destructive" : ""}>{project.dueDate}</TableCell>
+				<TableCell className={isOverdue && project.status !== "Completed" ? "text-destructive" : ""}>{project.dueDate}</TableCell>
 				<TableCell>
 					<Badge variant={project.status === "In Progress" ? "default" : "secondary"}>
 						{project.status}
