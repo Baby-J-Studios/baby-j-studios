@@ -15,6 +15,7 @@ export default function Requirements() {
 	const [requirementList, setRequirementList] = useState(requirements);
 	const [isAdding, setIsAdding] = useState(false);
 	const [drafts, setDrafts] = useState([{ id: 0, value: "" }]);
+	const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
 	function onAddRequirement() {
 		setIsAdding(true);
@@ -59,6 +60,7 @@ export default function Requirements() {
 				i === index ? { ...requirement, name: newName } : requirement
 			)
 		);
+		setEditingIndex(null);
 	}
 
 	return (
@@ -92,13 +94,23 @@ export default function Requirements() {
 					{requirementList.map((requirement, index) => (
 						<li key={`${index}-${requirement.name}`} className="flex items-center gap-3 py-2">
 							{requirement.completed ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-label="Complete" /> : <Circle className="size-4 shrink-0 text-muted-foreground" aria-label="Incomplete" />}
-							<span className="flex-1">{requirement.name}</span>
-							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${requirement.name}`} onClick={() => {
-								const newName = prompt("Edit requirement", requirement.name);
-								if (newName !== null) {
-									editRequirement(index, newName);
-								}
-							}}><Pencil /></Button>
+							<span className="flex-1">
+								{editingIndex === index ? (
+									<Input
+										type="text"
+										aria-label={`Edit ${requirement.name}`}
+										defaultValue={requirement.name}
+										onBlur={(e) => editRequirement(index, e.target.value)}
+										onKeyDown={(e) => {
+											if (e.key === "Enter") e.currentTarget.blur();
+										}}
+										autoFocus
+									/>
+								) : (
+									requirement.name
+								)}
+							</span>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${requirement.name}`} onClick={() => setEditingIndex(index)}><Pencil /></Button>
 							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${requirement.name}`} onClick={() => removeRequirement(index)}><Trash2 /></Button>
 						</li>
 					))}
