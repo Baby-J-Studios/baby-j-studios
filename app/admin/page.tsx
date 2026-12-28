@@ -1,5 +1,11 @@
 import RevenuePrev from "@/components/admin/Overview/RevenuePrev";
 import { Button } from "@/components/ui/button"
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ChevronDown, Plus } from "lucide-react";
 import Revenue from "@/components/admin/Overview/Revenue";
 import ActiveProjects from "@/components/admin/Overview/ActiveProjects";
@@ -20,11 +26,19 @@ export default function AdminDashboardPage() {
 						<ChevronDown />
 						<span>This Month</span>
 					</Button>
-					<Button className="flex items-center gap-2 bg-logo-blue text-card">
-						<Plus />
-						<span>New</span>
-						<ChevronDown />
-					</Button>
+					<DropdownMenu>
+						<DropdownMenuTrigger render={<Button className="flex items-center gap-2 bg-logo-blue text-card" />}>
+							<Plus />
+							<span>New</span>
+							<ChevronDown />
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end">
+							<DropdownMenuItem disabled>New Project</DropdownMenuItem>
+							<DropdownMenuItem disabled>New Client</DropdownMenuItem>
+							<DropdownMenuItem disabled>New Contract</DropdownMenuItem>
+							<DropdownMenuItem disabled>New Invoice</DropdownMenuItem>
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</div>
 			</div>
 			<div className="mt-6 flex flex-wrap gap-2">
