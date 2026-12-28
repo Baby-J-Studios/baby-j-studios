@@ -1,7 +1,5 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ProjectsTable from "@/components/admin/Projects/ProjectsTable";
-import ProjectsToolbar from "@/components/admin/Projects/ProjectsToolbar";
 import ProjectsView from "@/components/admin/Projects/ProjectsView";
 import { projects } from "@/components/admin/Projects/projects-data";
 
