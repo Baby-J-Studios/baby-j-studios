@@ -22,9 +22,11 @@ export default function LeadsPage() {
 					<p className="text-muted-foreground">Track potential clients,outreach, and your sales pipeline.</p>
 				</div>
 				<Dialog>
-					<DialogTrigger className="flex items-center gap-2 bg-logo-blue p-2 rounded-2xl">
-						<Plus />
-						Add Lead
+					<DialogTrigger className="flex items-center gap-2 ">
+						<Button>
+							<Plus />
+							Add Lead
+						</Button>
 					</DialogTrigger>
 					<DialogContent className="sm:max-w-xl">
 						<DialogHeader>
