@@ -1,5 +1,16 @@
+"use client";
+
+import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/components/ui/dialog";
 import { Download, Trash2, Upload } from "lucide-react";
 
 const files = [
@@ -8,11 +19,55 @@ const files = [
 ];
 
 export default function Files() {
+	const fileInput = useRef<HTMLInputElement>(null);
+	const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+	function onUploadFile() {
+		fileInput.current?.click();
+	}
+
+	function onFileChange(event: ChangeEvent<HTMLInputElement>) {
+		setSelectedFile(event.target.files?.[0] ?? null);
+		event.target.value = "";
+	}
+
+	function onDragOver(event: DragEvent<HTMLDivElement>) {
+		event.preventDefault();
+	}
+
+	function onDrop(event: DragEvent<HTMLDivElement>) {
+		event.preventDefault();
+		setSelectedFile(event.dataTransfer.files[0] ?? null);
+	}
+
 	return (
 		<Card>
 			<CardHeader>
 				<CardTitle>Files</CardTitle>
-				<CardAction><Button type="button" variant="outline"><Upload />Upload File</Button></CardAction>
+				<CardAction>
+					<Dialog>
+						<DialogTrigger render={<Button type="button" variant="outline" />}>
+							<Upload />Upload File
+						</DialogTrigger>
+						<DialogContent>
+							<DialogHeader>
+								<DialogTitle>Upload File</DialogTitle>
+								<DialogDescription>Select a file. It will not be uploaded or saved.</DialogDescription>
+							</DialogHeader>
+							<div
+								className="flex flex-col items-center gap-3 rounded-lg border border-dashed p-6 text-center"
+								onDragOver={onDragOver}
+								onDrop={onDrop}
+							>
+								<Upload className="size-6 text-muted-foreground" aria-hidden="true" />
+								<p>Drag and drop a file here, or choose one.</p>
+								<Button type="button" variant="outline" onClick={onUploadFile}>Choose File</Button>
+								<input ref={fileInput} type="file" onChange={onFileChange} hidden />
+								<p className="break-all text-sm text-muted-foreground" aria-live="polite">{selectedFile?.name}</p>
+							</div>
+						</DialogContent>
+					</Dialog>
+				</CardAction>
 			</CardHeader>
 			<CardContent>
 				<ul className="divide-y">
