@@ -50,18 +50,6 @@ export default function ProjectPage() {
 						<p className="text-sm text-muted-foreground">Company · Nov 28, 2026 – Dec 18, 2026</p>
 					</div>
 				</div>
-				<DropdownMenu>
-					<DropdownMenuTrigger className="flex items-center gap-2">
-						<Button>
-							Actions
-							<ChevronDown />
-						</Button>
-					</DropdownMenuTrigger>
-					<DropdownMenuContent align="end">
-						<DropdownMenuItem disabled></DropdownMenuItem>
-						<DropdownMenuItem disabled>Delete Project</DropdownMenuItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
 			</div>
 
 			<Tabs defaultValue="Overview" className="gap-0">
