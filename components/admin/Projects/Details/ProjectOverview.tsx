@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
-import { Plus } from "lucide-react";
 
 const milestones = [
 	{ name: "Contract and deposit", dueDate: "Nov 28, 2026", completed: true },
@@ -48,9 +47,6 @@ export default function ProjectOverview() {
 							</li>
 						))}
 					</ul>
-					<div className="flex justify-center">
-						<Button type="button" variant="outline"><Plus />Add Milestone</Button>
-					</div>
 				</CardContent>
 			</Card>
 		</div>

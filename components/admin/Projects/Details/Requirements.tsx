@@ -1,6 +1,9 @@
+'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { CheckCircle2, Circle, Pencil, Plus, Trash2 } from "lucide-react";
+import {useState} from "react";
 
 const requirements = [
 	{ name: "Updated branding", completed: true },
@@ -9,22 +12,124 @@ const requirements = [
 ];
 
 export default function Requirements() {
+	const [requirementList, setRequirementList] = useState(requirements);
+	const [isAdding, setIsAdding] = useState(false);
+	const [drafts, setDrafts] = useState([{ id: 0, value: "" }]);
+
+	function onAddRequirement() {
+		setIsAdding(true);
+	}
+
+	function onAddInput() {
+		setDrafts((current) => [
+			...current,
+			{ id: (current[current.length - 1]?.id ?? -1) + 1, value: "" },
+		]);
+	}
+
+	function onCancel() {
+		setIsAdding(false);
+		setDrafts([{ id: 0, value: "" }]);
+	}
+
+	function onSaveRequirements() {
+		const newRequirements = drafts
+			.map((draft) => draft.value.trim())
+			.filter(Boolean)
+			.map((name) => ({ name, completed: false }));
+		setRequirementList((current) => [...current, ...newRequirements]);
+		onCancel();
+	}
+
+	function onRemoveInput(id: number) {
+		const remaining = drafts.filter((draft) => draft.id !== id);
+		if (remaining.length === 0) {
+			onCancel();
+		} else {
+			setDrafts(remaining);
+		}
+	}
+	function removeRequirement(index: number) {
+		setRequirementList((current) => current.filter((_, i) => i !== index));
+	}
+
+	function editRequirement(index: number, newName: string) {
+		setRequirementList((current) =>
+			current.map((requirement, i) =>
+				i === index ? { ...requirement, name: newName } : requirement
+			)
+		);
+	}
+
 	return (
 		<Card>
 			<CardHeader>
 				<CardTitle>Requirements</CardTitle>
-				<CardAction><Button type="button" variant="outline"><Plus />Add Requirement</Button></CardAction>
+				<CardAction>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={isAdding ? onSaveRequirements : onAddRequirement}
+						disabled={isAdding && !drafts.some((draft) => draft.value.trim())}
+					>
+						{!isAdding && (
+							<>
+								<Plus />
+								Add Requirement
+							</>
+						)}
+						{isAdding && (
+							<>
+								Save
+							</>
+						)}
+
+					</Button>
+				</CardAction>
 			</CardHeader>
 			<CardContent>
 				<ul className="divide-y">
-					{requirements.map((requirement) => (
-						<li key={requirement.name} className="flex items-center gap-3 py-2">
+					{requirementList.map((requirement, index) => (
+						<li key={`${index}-${requirement.name}`} className="flex items-center gap-3 py-2">
 							{requirement.completed ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-label="Complete" /> : <Circle className="size-4 shrink-0 text-muted-foreground" aria-label="Incomplete" />}
 							<span className="flex-1">{requirement.name}</span>
-							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${requirement.name}`}><Pencil /></Button>
-							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${requirement.name}`}><Trash2 /></Button>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${requirement.name}`} onClick={() => {
+								const newName = prompt("Edit requirement", requirement.name);
+								if (newName !== null) {
+									editRequirement(index, newName);
+								}
+							}}><Pencil /></Button>
+							<Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${requirement.name}`} onClick={() => removeRequirement(index)}><Trash2 /></Button>
 						</li>
 					))}
+					{isAdding && drafts.map((draft, index) => (
+						<li key={draft.id} className="flex flex-col items-center gap-3 py-2">
+							<div className="flex w-full items-center gap-3">
+								<Input
+									type="text"
+									placeholder="Enter requirement"
+									aria-label={`Requirement ${index + 1}`}
+									autoFocus
+									value={draft.value}
+									onChange={(e) => {
+										const value = e.target.value;
+										setDrafts((current) => current.map((item) =>
+											item.id === draft.id ? { ...item, value } : item
+										));
+									}}
+								/>
+								<Button type="button" variant="ghost" size="icon-sm" onClick={() => onRemoveInput(draft.id)} aria-label={`Remove requirement ${index + 1}`}><Trash2 /></Button>
+							</div>
+							{index === drafts.length - 1 && (
+								<Button type="button" onClick={onAddInput} aria-label="Add another requirement input" className="self-start">Add Another</Button>
+							)}
+						</li>
+					))}
+					{isAdding && (
+						<li className="py-2">
+							<Button type="button" onClick={onCancel}>Cancel</Button>
+						</li>
+					)}
 				</ul>
 			</CardContent>
 		</Card>

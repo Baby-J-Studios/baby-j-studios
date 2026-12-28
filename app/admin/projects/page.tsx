@@ -55,6 +55,10 @@ export default function ProjectsPage() {
 									))}
 								</NativeSelect>
 							</div>
+							<div>
+								<Label htmlFor="project-description">Description</Label>
+								<Textarea id="project-description" name="description" placeholder="Enter project description" />
+							</div>
 							<div className="space-y-2">
 								<Label htmlFor="project-requirements">Requirements</Label>
 								<Textarea id="project-requirements" name="requirements" placeholder="Enter requirements separated by commas" />
