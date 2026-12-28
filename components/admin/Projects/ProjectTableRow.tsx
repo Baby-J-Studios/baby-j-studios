@@ -19,11 +19,22 @@ export default function ProjectTableRow({
 }) {
 	const [isExpanded, setIsExpanded] = useState(defaultExpanded);
 	const [todaysDate] = useState(() => new Date());
+	const [milestones, setMilestones] = useState(project.milestones);
 
 	const isOverdue = project.dueDate && new Date(project.dueDate) < todaysDate;
 
 	function onToggleProject() {
 		setIsExpanded((current) => !current);
+	}
+
+	function onMilestoneCheckedChange(name: string, checked: boolean) {
+		setMilestones((current) =>
+			current.map((milestone) =>
+				milestone.name === name
+					? { ...milestone, completed: checked }
+					: milestone
+			)
+		);
 	}
 
 	return (
@@ -77,12 +88,18 @@ export default function ProjectTableRow({
 							</section>
 							<section className="sm:border-l sm:pl-5">
 								<h2 className="mb-2 font-semibold">
-									Milestones ({project.milestones.filter((milestone) => milestone.completed).length} of {project.milestones.length})
+									Milestones ({milestones.filter((milestone) => milestone.completed).length} of {milestones.length})
 								</h2>
 								<ul className="space-y-2">
-									{project.milestones.map((milestone) => (
+									{milestones.map((milestone) => (
 										<li key={milestone.name} className="flex items-center gap-2">
-											<Checkbox checked={milestone.completed} disabled aria-label={milestone.name} />
+											<Checkbox
+												checked={milestone.completed}
+												aria-label={milestone.name}
+												onCheckedChange={(checked) =>
+													onMilestoneCheckedChange(milestone.name, checked === true)
+												}
+											/>
 											<span>{milestone.name}</span>
 										</li>
 									))}
