@@ -1,8 +1,9 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, Circle, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import {useState} from "react";
 
 const requirements = [
@@ -54,6 +55,14 @@ export default function Requirements() {
 		setRequirementList((current) => current.filter((_, i) => i !== index));
 	}
 
+	function onRequirementCheckedChange(index: number, checked: boolean) {
+		setRequirementList((current) =>
+			current.map((requirement, i) =>
+				i === index ? { ...requirement, completed: checked } : requirement
+			)
+		);
+	}
+
 	function editRequirement(index: number, newName: string) {
 		setRequirementList((current) =>
 			current.map((requirement, i) =>
@@ -93,7 +102,11 @@ export default function Requirements() {
 				<ul className="divide-y">
 					{requirementList.map((requirement, index) => (
 						<li key={`${index}-${requirement.name}`} className="flex items-center gap-3 py-2">
-							{requirement.completed ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-label="Complete" /> : <Circle className="size-4 shrink-0 text-muted-foreground" aria-label="Incomplete" />}
+							<Checkbox
+								checked={requirement.completed}
+								onCheckedChange={(checked) => onRequirementCheckedChange(index, checked)}
+								aria-label={`Complete ${requirement.name}`}
+							/>
 							<span className="flex-1">
 								{editingIndex === index ? (
 									<Input
