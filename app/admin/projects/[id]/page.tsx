@@ -12,15 +12,8 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
-import {
-	DropdownMenuTrigger,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenu,
-} from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronDown, Folder } from "lucide-react";
+import { Folder } from "lucide-react";
 import Link from "next/link";
 
 export default function ProjectPage() {
@@ -37,18 +30,16 @@ export default function ProjectPage() {
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>
-			<div className='flex flex-wrap justify-between items-center gap-4'>
-				<div className="flex gap-2 items-center">
-					<div className="flex items-center bg-secondary  p-2 rounded-xl">
-						<Folder className="size-8 stroke-secondary-foreground" />
+			<div className="flex gap-2 items-center">
+				<div className="flex items-center bg-secondary  p-2 rounded-xl">
+					<Folder className="size-8 stroke-secondary-foreground" />
+				</div>
+				<div>
+					<div className="flex flex-wrap items-center gap-2">
+						<h1 className="text-2xl font-bold">Project Name - Company</h1>
+						<Badge variant="secondary">In Progress</Badge>
 					</div>
-					<div>
-						<div className="flex flex-wrap items-center gap-2">
-							<h1 className="text-2xl font-bold">Project Name - Company</h1>
-							<Badge variant="secondary">In Progress</Badge>
-						</div>
-						<p className="text-sm text-muted-foreground">Company · Nov 28, 2026 – Dec 18, 2026</p>
-					</div>
+					<p className="text-sm text-muted-foreground">Company · Nov 28, 2026 – Dec 18, 2026</p>
 				</div>
 			</div>
 
