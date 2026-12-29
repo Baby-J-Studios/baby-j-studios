@@ -9,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 
-export default function ContactDetailHeader() {
+export default function ContactDetailHeader({ name, role, title }: { name: string; role: string; title: string }) {
 	return (
 		<div className="space-y-4">
 			<Breadcrumb>
@@ -22,15 +22,15 @@ export default function ContactDetailHeader() {
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div className="flex min-w-0 items-center gap-4">
 					<div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-xl font-bold text-blue-700">
-						SW
+						{name.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join("")}
 					</div>
 					<div className="min-w-0">
 						<div className="flex flex-wrap items-center gap-2">
-							<h1 className="text-2xl font-bold">Sarah Wong</h1>
-							<Badge className="bg-blue-100 text-blue-700">Developer</Badge>
+							<h1 className="text-2xl font-bold">{name}</h1>
+							<Badge className="bg-blue-100 text-blue-700">{role}</Badge>
 							<Badge className="bg-emerald-100 text-emerald-700">Available</Badge>
 						</div>
-						<p className="text-sm text-muted-foreground">Full-Stack Developer · Remote · Last worked: Oct 2026</p>
+						<p className="text-sm text-muted-foreground">{title} · Remote · Last worked: Oct 2026</p>
 					</div>
 				</div>
 				<Button type="button" variant="outline" aria-disabled="true">
