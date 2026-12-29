@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TabsContent } from "@/components/ui/tabs";
 import ContactDetailHeader from "./ContactDetailHeader";
 import ContactDetailTabs from "./ContactDetailTabs";
+import ContactNotes from "./ContactNotes";
 import ContactPastProjects from "./ContactPastProjects";
 import ContactsOverview from "./ContactsOverview";
 
@@ -33,7 +34,9 @@ export default function ContactDetailsView() {
 				<TabsContent value="projects" className="mt-4">
 					<ContactPastProjects />
 				</TabsContent>
-				<TabsContent value="notes" />
+				<TabsContent value="notes" className="mt-4">
+					<ContactNotes />
+				</TabsContent>
 				<TabsContent value="files" />
 			</ContactDetailTabs>
 		</div>
