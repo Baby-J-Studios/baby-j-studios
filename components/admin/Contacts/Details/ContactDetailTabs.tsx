@@ -18,7 +18,7 @@ export default function ContactDetailTabs({
 				<TabsTrigger value="overview" className={tabClassName}>Overview</TabsTrigger>
 				<TabsTrigger value="projects" className={tabClassName}>Past Projects (2)</TabsTrigger>
 				<TabsTrigger value="notes" className={tabClassName}>Notes</TabsTrigger>
-				<TabsTrigger value="files" className={tabClassName}>Files</TabsTrigger>
+				<TabsTrigger value="payments" className={tabClassName}>Payments &amp; Timesheets</TabsTrigger>
 			</TabsList>
 			{children}
 		</Tabs>

@@ -10,13 +10,16 @@ import ContactAvailabilityBadge from "./ContactAvailabilityBadge";
 
 export default function ContactEngagement({
 	availability,
+	hourlyRate,
 	onAvailabilityChange,
+	onHourlyRateChange,
 }: {
 	availability: string;
+	hourlyRate: string;
 	onAvailabilityChange: (availability: string) => void;
+	onHourlyRateChange: (hourlyRate: string) => void;
 }) {
 	const [isEditing, setIsEditing] = useState(false);
-	const [rate, setRate] = useState("$85/hr");
 	const [preferred, setPreferred] = useState("Project-Based");
 
 	function onEditClick() {
@@ -49,7 +52,7 @@ export default function ContactEngagement({
 					</div>
 					<div className="flex items-center justify-between gap-4 py-2">
 						<dt>Rate</dt>
-						<dd className="min-w-0">{isEditing ? <Input aria-label="Rate" value={rate} onChange={(event) => setRate(event.target.value)} /> : rate}</dd>
+						<dd className="min-w-0">{isEditing ? <Input type="number" min="0" step="0.01" aria-label="Rate per hour" value={hourlyRate} onChange={(event) => onHourlyRateChange(event.target.value)} /> : hourlyRate === "" ? "Not set" : `$${hourlyRate}/hr`}</dd>
 					</div>
 					<div className="flex items-center justify-between gap-4 py-2">
 						<dt>Preferred</dt>

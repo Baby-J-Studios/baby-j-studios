@@ -7,19 +7,23 @@ export default function ContactsOverview({
 	role,
 	title,
 	availability,
+	hourlyRate,
 	onNameChange,
 	onRoleChange,
 	onTitleChange,
 	onAvailabilityChange,
+	onHourlyRateChange,
 }: {
 	name: string;
 	role: string;
 	title: string;
 	availability: string;
+	hourlyRate: string;
 	onNameChange: (name: string) => void;
 	onRoleChange: (role: string) => void;
 	onTitleChange: (title: string) => void;
 	onAvailabilityChange: (availability: string) => void;
+	onHourlyRateChange: (hourlyRate: string) => void;
 }) {
 	return (
 		<div className="grid items-start gap-4 lg:grid-cols-2">
@@ -33,7 +37,12 @@ export default function ContactsOverview({
 					onRoleChange={onRoleChange}
 					onTitleChange={onTitleChange}
 				/>
-				<ContactEngagement availability={availability} onAvailabilityChange={onAvailabilityChange} />
+				<ContactEngagement
+					availability={availability}
+					hourlyRate={hourlyRate}
+					onAvailabilityChange={onAvailabilityChange}
+					onHourlyRateChange={onHourlyRateChange}
+				/>
 			</div>
 		</div>
 	);
