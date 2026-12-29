@@ -1,5 +1,4 @@
-import ContactsTable from "@/components/admin/Contacts/ContactsTable";
-import ContactsToolbar from "@/components/admin/Contacts/ContactsToolbar";
+import ContactsView from "@/components/admin/Contacts/ContactsView";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 
@@ -13,8 +12,7 @@ export default function AdminContactsPage() {
 				</div>
 				<Button type="button"><Plus aria-hidden="true" />Add Contact</Button>
 			</div>
-			<ContactsToolbar />
-			<ContactsTable />
+			<ContactsView />
 		</div>
 	);
 }
