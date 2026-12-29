@@ -66,7 +66,7 @@ export default function ContactsTable({ contacts, sortColumn, sortDirection, onS
 						<TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">No contacts found.</TableCell></TableRow>
 					)}
 					{contacts.map((contact) => (
-						<ContactTableRow key={contact.name} contact={contact} />
+						<ContactTableRow key={contact.id} contact={contact} />
 					))}
 				</TableBody>
 			</Table>

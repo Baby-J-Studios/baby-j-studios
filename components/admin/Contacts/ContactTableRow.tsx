@@ -1,11 +1,14 @@
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
+import Link from "next/link";
 import type { Contact } from "./ContactsTable";
 
 export default function ContactTableRow({ contact }: { contact: Contact }) {
 	return (
 		<TableRow>
-			<TableCell className="font-medium">{contact.name}</TableCell>
+			<TableCell className="font-medium" >
+				<Link href={`/admin/contacts/${contact.id}`} className="hover:underline">{contact.name}</Link>
+			</TableCell>
 			<TableCell>{contact.role}</TableCell>
 			<TableCell>
 				<div className="flex flex-wrap gap-1">
