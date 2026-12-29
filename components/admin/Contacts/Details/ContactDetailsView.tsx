@@ -11,10 +11,11 @@ export default function ContactDetailsView() {
 	const [name, setName] = useState("Sarah Wong");
 	const [role, setRole] = useState("Developer");
 	const [title, setTitle] = useState("Full-Stack Developer");
+	const [availability, setAvailability] = useState("Available");
 
 	return (
 		<div className="space-y-5">
-			<ContactDetailHeader name={name} role={role} title={title} />
+			<ContactDetailHeader name={name} role={role} title={title} availability={availability} />
 			<ContactDetailTabs />
 			<div className="grid items-start gap-4 lg:grid-cols-2">
 				<ContactInformation />
@@ -27,7 +28,7 @@ export default function ContactDetailsView() {
 						onRoleChange={setRole}
 						onTitleChange={setTitle}
 					/>
-					<ContactEngagement />
+					<ContactEngagement availability={availability} onAvailabilityChange={setAvailability} />
 				</div>
 			</div>
 		</div>

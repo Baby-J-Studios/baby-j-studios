@@ -8,8 +8,9 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import ContactAvailabilityBadge from "./ContactAvailabilityBadge";
 
-export default function ContactDetailHeader({ name, role, title }: { name: string; role: string; title: string }) {
+export default function ContactDetailHeader({ name, role, title, availability }: { name: string; role: string; title: string; availability: string }) {
 	return (
 		<div className="space-y-4">
 			<Breadcrumb>
@@ -28,7 +29,7 @@ export default function ContactDetailHeader({ name, role, title }: { name: strin
 						<div className="flex flex-wrap items-center gap-2">
 							<h1 className="text-2xl font-bold">{name}</h1>
 							<Badge className="bg-blue-100 text-blue-700">{role}</Badge>
-							<Badge className="bg-emerald-100 text-emerald-700">Available</Badge>
+							<ContactAvailabilityBadge availability={availability} />
 						</div>
 						<p className="text-sm text-muted-foreground">{title} · Remote · Last worked: Oct 2026</p>
 					</div>
