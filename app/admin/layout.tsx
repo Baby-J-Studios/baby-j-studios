@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { adminNavigation } from "@/components/admin/admin-navigation";
 import { AdminBreadcrumb } from "@/components/admin/AdminBreadcrumb";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Suspense } from "react";
 
@@ -31,7 +32,14 @@ export default function AdminLayout({
 					aria-label="Admin navigation"
 					className="grid grid-cols-2 gap-1 p-3 sm:grid-cols-3 md:flex md:flex-col"
 				>
-					{adminNavigation.map((item) => (
+					{adminNavigation.map((item) => item.href === "/admin/contacts" ? (
+						<Tooltip key={item.href}>
+							<TooltipTrigger type="button" aria-disabled="true" className="cursor-not-allowed rounded-md px-3 py-2 text-left text-sm text-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+								{item.label}
+							</TooltipTrigger>
+							<TooltipContent side="right">Coming Soon</TooltipContent>
+						</Tooltip>
+					) : (
 						<Link
 							key={item.href}
 							href={item.href}
