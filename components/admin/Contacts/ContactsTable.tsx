@@ -13,10 +13,10 @@ import {
 } from "@/components/ui/table";
 
 export const contacts = [
-	{ name: "Mia Chen", role: "UI/UX Designer", specialties: ["UI/UX", "Branding", "Figma"], rate: "$75/hr", availability: "Available" },
-	{ name: "Daniel Park", role: "Developer", specialties: ["Frontend", "React", "Next.js"], rate: "$85/hr", availability: "Available" },
-	{ name: "Jordan Lee", role: "Developer", specialties: ["Backend", "API", "Go"], rate: "$90/hr", availability: "Limited" },
-	{ name: "Truman Chan", role: "Sales / Referral", specialties: ["Lead Gen", "Outreach", "Sales"], rate: "20% Commission", availability: "Active" },
+	{ id: 1, name: "Mia Chen", role: "UI/UX Designer", specialties: ["UI/UX", "Branding", "Figma"], rate: "$75/hr", availability: "Available" },
+	{ id: 2, name: "Daniel Park", role: "Developer", specialties: ["Frontend", "React", "Next.js"], rate: "$85/hr", availability: "Available" },
+	{ id: 3, name: "Jordan Lee", role: "Developer", specialties: ["Backend", "API", "Go"], rate: "$90/hr", availability: "Limited" },
+	{ id: 4, name: "Truman Chan", role: "Sales / Referral", specialties: ["Lead Gen", "Outreach", "Sales"], rate: "20% Commission", availability: "Active" },
 ];
 
 export type Contact = (typeof contacts)[number];
@@ -31,16 +31,7 @@ type ContactsTableProps = {
 };
 
 export default function ContactsTable({ contacts, sortColumn, sortDirection, onSortChange }: ContactsTableProps) {
-	const [selectedContacts, setSelectedContacts] = useState<Set<string>>(new Set());
 
-	function onSelectionChange(name: string, checked: boolean) {
-		setSelectedContacts((current) => {
-			const next = new Set(current);
-			if (checked) next.add(name);
-			else next.delete(name);
-			return next;
-		});
-	}
 
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm *:data-[slot=table-container]:max-h-[60vh] *:data-[slot=table-container]:overflow-y-auto">

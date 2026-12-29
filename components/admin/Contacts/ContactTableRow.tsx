@@ -16,7 +16,7 @@ export default function ContactTableRow({ contact }: { contact: Contact }) {
 			</TableCell>
 			<TableCell>{contact.rate}</TableCell>
 			<TableCell>
-				<Badge className={contact.availability === "Limited" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}>
+				<Badge className={contact.availability === "Active" ? "bg-blue-100 text-blue-700" : contact.availability === "Limited" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}>
 					{contact.availability}
 				</Badge>
 			</TableCell>
