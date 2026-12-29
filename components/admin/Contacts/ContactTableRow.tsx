@@ -5,8 +5,6 @@ import type { Contact } from "./ContactsTable";
 export default function ContactTableRow({ contact }: { contact: Contact }) {
 	return (
 		<TableRow>
-			<TableCell>
-			</TableCell>
 			<TableCell className="font-medium">{contact.name}</TableCell>
 			<TableCell>{contact.role}</TableCell>
 			<TableCell>
