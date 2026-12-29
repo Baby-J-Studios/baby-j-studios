@@ -1,36 +1,38 @@
 "use client";
 
 import { useState } from "react";
+import { TabsContent } from "@/components/ui/tabs";
 import ContactDetailHeader from "./ContactDetailHeader";
 import ContactDetailTabs from "./ContactDetailTabs";
-import ContactInformation from "./ContactInformation";
-import ContactAbout from "./ContactAbout";
-import ContactEngagement from "./ContactEngagement";
+import ContactsOverview from "./ContactsOverview";
 
 export default function ContactDetailsView() {
 	const [name, setName] = useState("Sarah Wong");
 	const [role, setRole] = useState("Developer");
 	const [title, setTitle] = useState("Full-Stack Developer");
 	const [availability, setAvailability] = useState("Available");
+	const [selectedTab, setSelectedTab] = useState("overview");
 
 	return (
 		<div className="space-y-5">
 			<ContactDetailHeader name={name} role={role} title={title} availability={availability} />
-			<ContactDetailTabs />
-			<div className="grid items-start gap-4 lg:grid-cols-2">
-				<ContactInformation />
-				<div className="grid gap-4">
-					<ContactAbout
+			<ContactDetailTabs selectedTab={selectedTab} onTabChange={setSelectedTab}>
+				<TabsContent value="overview" keepMounted className="mt-4">
+					<ContactsOverview
 						name={name}
 						role={role}
 						title={title}
+						availability={availability}
 						onNameChange={setName}
 						onRoleChange={setRole}
 						onTitleChange={setTitle}
+						onAvailabilityChange={setAvailability}
 					/>
-					<ContactEngagement availability={availability} onAvailabilityChange={setAvailability} />
-				</div>
-			</div>
+				</TabsContent>
+				<TabsContent value="projects" />
+				<TabsContent value="notes" />
+				<TabsContent value="files" />
+			</ContactDetailTabs>
 		</div>
 	);
 }
