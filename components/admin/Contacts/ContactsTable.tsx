@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import ContactTableRow from "./ContactTableRow";
 import {
 	Table,
 	TableBody,
@@ -75,25 +75,7 @@ export default function ContactsTable({ contacts, sortColumn, sortDirection, onS
 						<TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">No contacts found.</TableCell></TableRow>
 					)}
 					{contacts.map((contact) => (
-						<TableRow key={contact.name}>
-							<TableCell>
-							</TableCell>
-							<TableCell className="font-medium">{contact.name}</TableCell>
-							<TableCell>{contact.role}</TableCell>
-							<TableCell>
-								<div className="flex flex-wrap gap-1">
-									{contact.specialties.map((specialty) => (
-										<Badge key={specialty} variant="secondary">{specialty}</Badge>
-									))}
-								</div>
-							</TableCell>
-							<TableCell>{contact.rate}</TableCell>
-							<TableCell>
-								<Badge className={contact.availability === "Limited" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"}>
-									{contact.availability}
-								</Badge>
-							</TableCell>
-						</TableRow>
+						<ContactTableRow key={contact.name} contact={contact} />
 					))}
 				</TableBody>
 			</Table>
