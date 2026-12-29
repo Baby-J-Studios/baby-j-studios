@@ -4,6 +4,8 @@ import { AdminBreadcrumb } from "@/components/admin/AdminBreadcrumb";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Suspense } from "react";
+import { Badge } from "@/components/ui/badge";
+
 
 export default function AdminLayout({
 	children,
@@ -34,8 +36,11 @@ export default function AdminLayout({
 				>
 					{adminNavigation.map((item) => item.href === "/admin/contacts" ? (
 						<Tooltip key={item.href}>
-							<TooltipTrigger type="button" aria-disabled="true" className="cursor-not-allowed rounded-md px-3 py-2 text-left text-sm text-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+							<TooltipTrigger type="button" aria-disabled="true" className=" flex gap-1 items-center cursor-not-allowed rounded-md px-3 py-2 text-left text-sm text-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
 								{item.label}
+								<Badge variant="outline" className="h-4 mt-0.5 border-secondary/60 px-1 text-[0.625rem] text-secondary/60">
+									Coming Soon
+								</Badge>
 							</TooltipTrigger>
 							<TooltipContent side="right">Coming Soon</TooltipContent>
 						</Tooltip>
