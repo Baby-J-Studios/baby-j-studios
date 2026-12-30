@@ -1,6 +1,5 @@
-import { Plus } from "lucide-react";
 import InvoicesView from "@/components/admin/Invoices/InvoicesView";
-import { Button } from "@/components/ui/button";
+import NewInvoiceDialog from "@/components/admin/Invoices/NewInvoiceDialog";
 
 export default function InvoicesPage() {
 	return (
@@ -10,7 +9,7 @@ export default function InvoicesPage() {
 					<h1 className="text-2xl font-bold">Invoices</h1>
 					<p className="text-muted-foreground">Create, send, and track payments, deposits, and recurring maintenance.</p>
 				</div>
-				<Button type="button" aria-disabled="true"><Plus aria-hidden="true" />New Invoice</Button>
+				<NewInvoiceDialog />
 			</div>
 			<InvoicesView />
 		</div>

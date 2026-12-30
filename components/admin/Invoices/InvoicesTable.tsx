@@ -1,4 +1,10 @@
+import { format, parseISO } from "date-fns";
+import DocumentActions from "@/components/admin/DocumentActions";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
 	Table,
 	TableBody,
@@ -7,7 +13,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { invoices, type InvoiceStatus } from "./invoices-data";
+import { invoiceStatuses, type Invoice, type InvoiceStatus } from "./invoices-data";
 
 const statusStyles: Record<InvoiceStatus, string> = {
 	Draft: "bg-slate-100 text-slate-700",
@@ -17,7 +23,15 @@ const statusStyles: Record<InvoiceStatus, string> = {
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-export default function InvoicesTable() {
+export default function InvoicesTable({
+	invoices,
+	onInvoiceStatusChange,
+	onDueDateChange,
+}: {
+	invoices: Invoice[];
+	onInvoiceStatusChange: (number: string, status: InvoiceStatus) => void;
+	onDueDateChange: (number: string, dueDate: string) => void;
+}) {
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 			<Table aria-label="Invoices">
@@ -29,17 +43,48 @@ export default function InvoicesTable() {
 						<TableHead>Amount</TableHead>
 						<TableHead>Due Date</TableHead>
 						<TableHead>Status</TableHead>
+						<TableHead>Actions</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
+					{invoices.length === 0 && (
+						<TableRow><TableCell colSpan={7} className="text-center text-muted-foreground"><span role="status">No invoices found.</span></TableCell></TableRow>
+					)}
 					{invoices.map((invoice) => (
 						<TableRow key={invoice.number}>
 							<TableCell className="font-medium">{invoice.number}</TableCell>
 							<TableCell>{invoice.client}</TableCell>
 							<TableCell>{invoice.description}</TableCell>
 							<TableCell>{currency.format(invoice.amount)}</TableCell>
-							<TableCell>{invoice.dueDate}</TableCell>
-							<TableCell><Badge className={statusStyles[invoice.status]}>{invoice.status}</Badge></TableCell>
+							<TableCell>
+								<Popover>
+									<PopoverTrigger render={<Button type="button" variant="ghost" className="h-auto p-0 font-normal" aria-label={`Due date for ${invoice.number}: ${invoice.dueDate ? format(parseISO(invoice.dueDate), "MMM d, yyyy") : "Add date"}`} />}>
+										{invoice.dueDate ? format(parseISO(invoice.dueDate), "MMM d, yyyy") : "Add date"}
+									</PopoverTrigger>
+									<PopoverContent className="w-auto p-0" align="start">
+										<Calendar
+											mode="single"
+											required
+											selected={invoice.dueDate ? parseISO(invoice.dueDate) : undefined}
+											defaultMonth={invoice.dueDate ? parseISO(invoice.dueDate) : undefined}
+											onSelect={(date) => onDueDateChange(invoice.number, format(date, "yyyy-MM-dd"))}
+										/>
+									</PopoverContent>
+								</Popover>
+							</TableCell>
+							<TableCell>
+								<DropdownMenu>
+									<DropdownMenuTrigger render={<Button type="button" variant="ghost" className="h-auto p-0" aria-label={`Status for ${invoice.number}: ${invoice.status}`} />}>
+										<Badge className={statusStyles[invoice.status]}>{invoice.status}</Badge>
+									</DropdownMenuTrigger>
+									<DropdownMenuContent>
+										{invoiceStatuses.map((status) => (
+											<DropdownMenuItem key={status} onClick={() => onInvoiceStatusChange(invoice.number, status)}>{status}</DropdownMenuItem>
+										))}
+									</DropdownMenuContent>
+								</DropdownMenu>
+							</TableCell>
+							<TableCell><DocumentActions id={invoice.number} /></TableCell>
 						</TableRow>
 					))}
 				</TableBody>
