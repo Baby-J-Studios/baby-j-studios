@@ -7,9 +7,15 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import ProposalTableRow from "./ProposalTableRow";
-import type { Proposal } from "./proposals-data";
+import type { Proposal, ProposalStatus } from "./proposals-data";
 
-export default function ProposalsTable({ proposals }: { proposals: Proposal[] }) {
+export default function ProposalsTable({
+	proposals,
+	onProposalStatusChange,
+}: {
+	proposals: Proposal[];
+	onProposalStatusChange: (id: string, status: ProposalStatus) => void;
+}) {
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 			<Table aria-label="Proposals">
@@ -28,7 +34,7 @@ export default function ProposalsTable({ proposals }: { proposals: Proposal[] })
 						<TableRow><TableCell colSpan={6} className="text-center text-muted-foreground"><span role="status">No proposals found.</span></TableCell></TableRow>
 					)}
 					{proposals.map((proposal) => (
-						<ProposalTableRow key={proposal.id} proposal={proposal} />
+						<ProposalTableRow key={proposal.id} proposal={proposal} onProposalStatusChange={onProposalStatusChange} />
 					))}
 				</TableBody>
 			</Table>

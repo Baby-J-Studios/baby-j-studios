@@ -1,5 +1,9 @@
-import { Plus, Upload } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, Plus, Upload } from "lucide-react";
 import { initialClients } from "@/components/admin/Clients/clients-data";
+import NewContractDialog from "@/components/admin/Contracts/NewContractDialog";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -9,8 +13,13 @@ import {
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
-	DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,11 +27,21 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { proposalStatuses } from "./proposals-data";
 
 export default function NewProposalDialog() {
+	const [open, setOpen] = useState(false);
+	const [contractOpen, setContractOpen] = useState(false);
+
 	return (
-		<Dialog>
-			<DialogTrigger render={<Button type="button" />}>
-				<Plus aria-hidden="true" />New Proposal
-			</DialogTrigger>
+		<>
+			<DropdownMenu>
+				<DropdownMenuTrigger render={<Button type="button" />}>
+					<Plus aria-hidden="true" />New<ChevronDown aria-hidden="true" />
+				</DropdownMenuTrigger>
+				<DropdownMenuContent align="end">
+					<DropdownMenuItem onClick={() => setOpen(true)}>Proposal</DropdownMenuItem>
+					<DropdownMenuItem onClick={() => setContractOpen(true)}>Contract</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+			<Dialog open={open} onOpenChange={setOpen}>
 			<DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
 				<DialogHeader>
 					<DialogTitle>New Proposal</DialogTitle>
@@ -73,6 +92,8 @@ export default function NewProposalDialog() {
 					<Button type="button" aria-disabled="true">Save Proposal</Button>
 				</DialogFooter>
 			</DialogContent>
-		</Dialog>
+			</Dialog>
+			<NewContractDialog open={contractOpen} onOpenChange={setContractOpen} />
+		</>
 	);
 }
