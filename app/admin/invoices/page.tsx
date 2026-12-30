@@ -1,16 +1,18 @@
-import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
-import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
+import { Plus } from "lucide-react";
+import InvoicesView from "@/components/admin/Invoices/InvoicesView";
+import { Button } from "@/components/ui/button";
 
 export default function InvoicesPage() {
 	return (
-		<AdminSectionPage
-			title="Invoices"
-			description="Keep track of billing, payment status, and invoice history."
-		>
-			<AdminEmptyState
-				title="No invoices to show"
-				description="Invoice records will appear here after a billing workflow or data source is connected."
-			/>
-		</AdminSectionPage>
+		<div className="space-y-5">
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<h1 className="text-2xl font-bold">Invoices</h1>
+					<p className="text-muted-foreground">Create, send, and track payments, deposits, and recurring maintenance.</p>
+				</div>
+				<Button type="button" aria-disabled="true"><Plus aria-hidden="true" />New Invoice</Button>
+			</div>
+			<InvoicesView />
+		</div>
 	);
 }
