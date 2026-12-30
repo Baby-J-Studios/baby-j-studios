@@ -24,7 +24,7 @@ export default function ClientsTab({ data }: { data: ReportData }) {
 						<TableHeader><TableRow><TableHead>Client</TableHead><TableHead>Projects</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
 						<TableBody>
 							{data.clients.length === 0 && <TableRow><TableCell colSpan={3} className="text-center text-muted-foreground">No records for this date range.</TableCell></TableRow>}
-							{data.clients.map((client) => <TableRow key={client.name}><TableCell>{client.name}</TableCell><TableCell>{client.projects}</TableCell><TableCell><Badge variant="secondary">{client.status}</Badge></TableCell></TableRow>)}
+							{data.clients.map((client) => <TableRow key={client.name}><TableCell>{client.name}</TableCell><TableCell>{data.projects.filter((project) => project.client === client.name).length}</TableCell><TableCell><Badge variant="secondary">{client.status}</Badge></TableCell></TableRow>)}
 						</TableBody>
 					</Table>
 				</CardContent>

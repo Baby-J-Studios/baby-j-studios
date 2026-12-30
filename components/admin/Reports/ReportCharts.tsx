@@ -26,7 +26,7 @@ export function ReportTrendChart({ title, data, money = false }: { title: string
 						<XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
 						<YAxis width={money ? 68 : 32} allowDecimals={money} tickLine={false} axisLine={false} tickFormatter={(value: number) => money ? currency.format(value) : String(value)} />
 						<ChartTooltip content={<ChartTooltipContent formatter={money ? (value, name) => <span>{name}: {typeof value === "number" ? currency.format(value) : value}</span> : undefined} />} />
-						<Area dataKey="value" type="monotone" stroke="var(--color-value)" fill="var(--color-value)" fillOpacity={0.2} strokeWidth={2} dot />
+						<Area dataKey="value" name="Total" type="monotone" stroke="var(--color-value)" fill="var(--color-value)" fillOpacity={0.2} strokeWidth={2} dot />
 					</AreaChart>
 				</ChartContainer>}
 			</CardContent>
@@ -78,7 +78,7 @@ export function ReportBarChart({ title, data }: { title: string; data: ChartPoin
 						<XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
 						<YAxis width={68} tickLine={false} axisLine={false} tickFormatter={(value: number) => currency.format(value)} />
 						<ChartTooltip content={<ChartTooltipContent formatter={(value, name) => <span>{name}: {typeof value === "number" ? currency.format(value) : value}</span>} />} />
-						<Bar dataKey="value" fill="var(--color-value)" radius={4} />
+						<Bar dataKey="value" name="Revenue" fill="var(--color-value)" radius={4} />
 					</BarChart>
 				</ChartContainer>}
 			</CardContent>

@@ -88,7 +88,7 @@ export function calculateReports(range: DateRange, today: string) {
 	const clientMonths = [...new Set(filteredClients.map((client) => client.date.slice(0, 7)))].sort();
 	const clientGrowth = clientMonths.map((month) => ({
 		label: monthFormat.format(new Date(`${month}-01T00:00:00Z`)),
-		value: clients.filter((client) => client.date.slice(0, 7) <= month && client.date <= period.end).length,
+		value: filteredClients.filter((client) => client.date.slice(0, 7) <= month).length,
 	}));
 
 	let revenueComparison: string | undefined;
