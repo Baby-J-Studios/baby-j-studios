@@ -11,34 +11,39 @@ const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "
 type ChartPoint = { label: string; value: number };
 type DonutPoint = ChartPoint & { fill: string; detail: string };
 
+function ChartEmptyState() {
+	return <p className="flex h-64 items-center justify-center text-center text-sm text-muted-foreground" role="status">No data available for this date range.</p>;
+}
+
 export function ReportTrendChart({ title, data, money = false }: { title: string; data: ChartPoint[]; money?: boolean }) {
 	return (
 		<Card>
 			<CardHeader><CardTitle>{title}</CardTitle></CardHeader>
 			<CardContent>
-				<ChartContainer config={chartConfig} className="h-64 w-full" aria-label={title}>
+				{data.length === 0 ? <ChartEmptyState /> : <ChartContainer config={chartConfig} className="h-64 w-full" aria-label={title}>
 					<AreaChart accessibilityLayer data={data} margin={{ left: 0, right: 12 }}>
 						<CartesianGrid vertical={false} />
 						<XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
 						<YAxis width={money ? 68 : 32} allowDecimals={money} tickLine={false} axisLine={false} tickFormatter={(value: number) => money ? currency.format(value) : String(value)} />
-						<ChartTooltip content={<ChartTooltipContent />} />
+						<ChartTooltip content={<ChartTooltipContent formatter={money ? (value, name) => <span>{name}: {typeof value === "number" ? currency.format(value) : value}</span> : undefined} />} />
 						<Area dataKey="value" type="monotone" stroke="var(--color-value)" fill="var(--color-value)" fillOpacity={0.2} strokeWidth={2} dot />
 					</AreaChart>
-				</ChartContainer>
+				</ChartContainer>}
 			</CardContent>
 		</Card>
 	);
 }
 
-export function ReportDonutChart({ title, data, total, totalLabel }: { title: string; data: DonutPoint[]; total: string; totalLabel: string }) {
+export function ReportDonutChart({ title, data, total, totalLabel, money = false }: { title: string; data: DonutPoint[]; total: string; totalLabel: string; money?: boolean }) {
 	return (
 		<Card>
 			<CardHeader><CardTitle>{title}</CardTitle></CardHeader>
 			<CardContent className="flex flex-wrap items-center justify-center gap-4">
+				{!data.some((item) => item.value > 0) ? <ChartEmptyState /> : <>
 				<div className="relative w-48 shrink-0">
 					<ChartContainer config={chartConfig} className="aspect-square w-full" aria-label={title}>
 						<PieChart accessibilityLayer>
-							<ChartTooltip content={<ChartTooltipContent nameKey="label" hideLabel />} />
+							<ChartTooltip content={<ChartTooltipContent nameKey="label" hideLabel formatter={money ? (value, name) => <span>{name}: {typeof value === "number" ? currency.format(value) : value}</span> : undefined} />} />
 							<Pie data={data} dataKey="value" nameKey="label" innerRadius="62%" outerRadius="90%" strokeWidth={2} />
 						</PieChart>
 					</ChartContainer>
@@ -56,6 +61,7 @@ export function ReportDonutChart({ title, data, total, totalLabel }: { title: st
 						</li>
 					))}
 				</ul>
+				</>}
 			</CardContent>
 		</Card>
 	);
@@ -66,15 +72,15 @@ export function ReportBarChart({ title, data }: { title: string; data: ChartPoin
 		<Card>
 			<CardHeader><CardTitle>{title}</CardTitle></CardHeader>
 			<CardContent>
-				<ChartContainer config={chartConfig} className="h-64 w-full" aria-label={title}>
+				{!data.some((item) => item.value > 0) ? <ChartEmptyState /> : <ChartContainer config={chartConfig} className="h-64 w-full" aria-label={title}>
 					<BarChart accessibilityLayer data={data} margin={{ left: 0, right: 12 }}>
 						<CartesianGrid vertical={false} />
 						<XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
 						<YAxis width={68} tickLine={false} axisLine={false} tickFormatter={(value: number) => currency.format(value)} />
-						<ChartTooltip content={<ChartTooltipContent />} />
+						<ChartTooltip content={<ChartTooltipContent formatter={(value, name) => <span>{name}: {typeof value === "number" ? currency.format(value) : value}</span>} />} />
 						<Bar dataKey="value" fill="var(--color-value)" radius={4} />
 					</BarChart>
-				</ChartContainer>
+				</ChartContainer>}
 			</CardContent>
 		</Card>
 	);

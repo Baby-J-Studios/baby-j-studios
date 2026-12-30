@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,15 +10,20 @@ import ProjectsTab from "./ProjectsTab";
 import ClientsTab from "./ClientsTab";
 import CommissionTab from "./CommissionTab";
 import CustomTab from "./CustomTab";
+import { calculateReports, dateRanges, type DateRange } from "./report-calculations";
 
-const dateRanges = ["Last Month", "Last 3 Months", "Last 6 Months", "This Year", "All Time"];
+export default function ReportsView({ today }: { today: string }) {
+	const [range, setRange] = useState<DateRange>("Last 3 Months");
+	const data = calculateReports(range, today);
 
-export default function ReportsView() {
 	return (
 		<div className="space-y-5">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<h1 className="text-2xl font-bold">Reports</h1>
-				<Select defaultValue="Last 3 Months">
+				<Select value={range} onValueChange={(value) => {
+					const selected = dateRanges.find((option) => option === value);
+					if (selected) setRange(selected);
+				}}>
 					<SelectTrigger aria-label="Report date range" className="bg-card">
 						<CalendarDays aria-hidden="true" />
 						<SelectValue />
@@ -27,7 +33,7 @@ export default function ReportsView() {
 					</SelectContent>
 				</Select>
 			</div>
-			<p className="text-sm text-muted-foreground">Sample data · Date range selection does not filter results.</p>
+			<p className="text-sm text-muted-foreground">Sample data · Dates shown in UTC.</p>
 			<Tabs defaultValue="overview" className="gap-4">
 				<TabsList aria-label="Report sections" className="h-auto w-full justify-start gap-1 overflow-x-auto bg-transparent p-0">
 					{["Overview", "Revenue", "Projects", "Clients", "Commission", "Custom"].map((tab) => (
@@ -36,11 +42,11 @@ export default function ReportsView() {
 						</TabsTrigger>
 					))}
 				</TabsList>
-				<TabsContent value="overview"><OverviewTab /></TabsContent>
-				<TabsContent value="revenue"><RevenueTab /></TabsContent>
-				<TabsContent value="projects"><ProjectsTab /></TabsContent>
-				<TabsContent value="clients"><ClientsTab /></TabsContent>
-				<TabsContent value="commission"><CommissionTab /></TabsContent>
+				<TabsContent value="overview"><OverviewTab data={data} /></TabsContent>
+				<TabsContent value="revenue"><RevenueTab data={data} /></TabsContent>
+				<TabsContent value="projects"><ProjectsTab data={data} /></TabsContent>
+				<TabsContent value="clients"><ClientsTab data={data} /></TabsContent>
+				<TabsContent value="commission"><CommissionTab data={data} /></TabsContent>
 				<TabsContent value="custom"><CustomTab /></TabsContent>
 			</Tabs>
 		</div>

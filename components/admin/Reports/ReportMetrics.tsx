@@ -8,7 +8,7 @@ export default function ReportMetrics({ metrics }: { metrics: { label: string; v
 					<CardHeader><CardTitle className="text-sm">{metric.label}</CardTitle></CardHeader>
 					<CardContent className="flex flex-wrap items-center gap-3">
 						<span className="text-2xl font-bold">{metric.value}</span>
-						{metric.comparison && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">{metric.comparison}</span>}
+						{metric.comparison && <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${metric.comparison.startsWith("-") ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}`} title="Compared with the previous month">{metric.comparison}</span>}
 					</CardContent>
 				</Card>
 			))}
