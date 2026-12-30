@@ -1,16 +1,17 @@
-import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
-import { AdminSectionPage } from "@/components/admin/AdminSectionPage";
+import NewProposalDialog from "@/components/admin/Proposals/NewProposalDialog";
+import ProposalsView from "@/components/admin/Proposals/ProposalsView";
 
 export default function ProposalsPage() {
 	return (
-		<AdminSectionPage
-			title="Proposals"
-			description="Prepare and follow the proposals sent to prospective clients."
-		>
-			<AdminEmptyState
-				title="No proposals to show"
-				description="Proposal records will appear here after a data source is connected."
-			/>
-		</AdminSectionPage>
+		<div className="space-y-5">
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<h1 className="text-2xl font-bold">Proposals &amp; Contracts</h1>
+					<p className="text-muted-foreground">Create, send, and manage proposals, scopes, and agreements.</p>
+				</div>
+				<NewProposalDialog />
+			</div>
+			<ProposalsView />
+		</div>
 	);
 }
