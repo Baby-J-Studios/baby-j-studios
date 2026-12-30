@@ -1,4 +1,9 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import { format, parseISO } from "date-fns";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import DocumentActions from "@/components/admin/DocumentActions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +37,14 @@ export default function InvoicesTable({
 	onInvoiceStatusChange: (number: string, status: InvoiceStatus) => void;
 	onDueDateChange: (number: string, dueDate: string) => void;
 }) {
+	const router = useRouter();
+
+	function onRowClick(event: MouseEvent<HTMLTableRowElement>, invoice: Invoice) {
+		if (!(event.target instanceof Element) || !event.currentTarget.contains(event.target) ||
+			event.target.closest("a, button, input, select, textarea, [role='menuitem']")) return;
+		router.push(`/admin/invoices/${encodeURIComponent(invoice.number)}`);
+	}
+
 	return (
 		<div className="overflow-hidden rounded-xl border bg-card shadow-sm">
 			<Table aria-label="Invoices">
@@ -51,8 +64,10 @@ export default function InvoicesTable({
 						<TableRow><TableCell colSpan={7} className="text-center text-muted-foreground"><span role="status">No invoices found.</span></TableCell></TableRow>
 					)}
 					{invoices.map((invoice) => (
-						<TableRow key={invoice.number}>
-							<TableCell className="font-medium">{invoice.number}</TableCell>
+						<TableRow key={invoice.number} className="cursor-pointer" onClick={(event) => onRowClick(event, invoice)}>
+							<TableCell className="font-medium">
+								<Link href={`/admin/invoices/${encodeURIComponent(invoice.number)}`} className="underline-offset-4 hover:underline">{invoice.number}</Link>
+							</TableCell>
 							<TableCell>{invoice.client}</TableCell>
 							<TableCell>{invoice.description}</TableCell>
 							<TableCell>{currency.format(invoice.amount)}</TableCell>
