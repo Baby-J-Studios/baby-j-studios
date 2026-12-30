@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ClipboardPen } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ContractsView from "@/components/admin/Contracts/ContractsView";
 import { contracts } from "@/components/admin/Contracts/contracts-data";
@@ -31,7 +32,7 @@ export default function ProposalsView() {
 			<TabsList variant="line" aria-label="Proposals and contracts sections" className="h-auto w-full justify-start overflow-x-auto rounded-none border-b p-0">
 				<TabsTrigger value="proposals" className="h-auto flex-none rounded-none border-0 border-b-2 border-transparent px-4 py-2 after:hidden data-active:border-primary">Proposals (4)</TabsTrigger>
 				<TabsTrigger value="contracts" className="h-auto flex-none rounded-none border-0 border-b-2 border-transparent px-4 py-2 after:hidden data-active:border-primary">Contracts ({contracts.length})</TabsTrigger>
-				<TabsTrigger value="templates" className="h-auto flex-none rounded-none border-0 border-b-2 border-transparent px-4 py-2 after:hidden data-active:border-primary">Templates</TabsTrigger>
+				<TabsTrigger value="templates" className="h-auto flex-none rounded-none border-0 border-b-2 border-transparent px-4 py-2 after:hidden data-active:border-primary">Templates (Coming soon)</TabsTrigger>
 			</TabsList>
 			<TabsContent value="proposals" className="mt-4 space-y-4">
 				<ProposalsToolbar
@@ -48,7 +49,12 @@ export default function ProposalsView() {
 				<ContractsView />
 			</TabsContent>
 			<TabsContent value="templates" className="mt-4">
-				<p className="text-muted-foreground">Templates coming soon.</p>
+				<div className="flex flex-col items-center justify-center gap-3 rounded-xl border bg-muted p-12 text-center">
+					<ClipboardPen className="mb-2 h-12 w-12 text-muted-foreground" />
+					<h2 className="text-xl font-semibold">Templates</h2>
+					<p className="text-muted-foreground">Uhh Pass..</p>
+					<p className="max-w-sm text-sm text-muted-foreground">Come back to me later.</p>
+				</div>
 			</TabsContent>
 		</Tabs>
 	);
