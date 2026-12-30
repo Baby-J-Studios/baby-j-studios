@@ -1,10 +1,11 @@
-import { CreditCard, Download, Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { InvoiceStatus } from "../invoices-data";
 import type { InvoiceDetails } from "./invoice-details-data";
+import RecordPaymentDialog from "./RecordPaymentDialog";
 
 const statusStyles: Record<InvoiceStatus, string> = {
 	Draft: "bg-slate-100 text-slate-700",
@@ -42,7 +43,7 @@ export default function PaymentScheduleCard({ payments }: { payments: InvoiceDet
 					</Table>
 				</div>
 				<div className="flex flex-wrap gap-2">
-					<Button type="button" aria-disabled="true"><CreditCard aria-hidden="true" />Record Payment</Button>
+					<RecordPaymentDialog />
 					<Button type="button" variant="outline" aria-disabled="true"><Mail aria-hidden="true" />Send Reminder</Button>
 					<Button type="button" variant="outline" aria-disabled="true"><Download aria-hidden="true" />Download PDF</Button>
 				</div>

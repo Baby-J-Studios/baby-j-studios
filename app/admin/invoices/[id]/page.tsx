@@ -45,9 +45,9 @@ async function InvoiceDetailsContent({ params }: { params: Promise<{ id: string 
 					<BreadcrumbItem><BreadcrumbPage>{invoice.number}</BreadcrumbPage></BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>
-			<InvoiceDetailHeader invoice={invoice} project={details.project} />
+			<InvoiceDetailHeader key={invoice.number} invoice={invoice} project={details.project} />
 			<div className="grid gap-4 lg:grid-cols-3">
-				<InvoiceDetailsCard invoice={invoice} details={details} />
+				<InvoiceDetailsCard key={invoice.number} invoice={invoice} details={details} />
 				<PaymentScheduleCard payments={details.payments} />
 			</div>
 		</div>
